@@ -870,8 +870,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (hover: hover) { .tools li:hover { background: var(--surface-2); border-color: transparent; } }
 .about__ai .ai__kicker { margin-top: 0; }
 .about__ai .ai__lead { margin-top: 24px; }
-.about__block .ai__points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-self: stretch; }
-.about__block .ai__points h3 { margin-top: auto; padding-top: 32px; }
+.about__block .ai__points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-self: center; }
+.about__block .ai__points h3 { margin-top: 0; padding-top: 48px; }
 @media (max-width: 1024px) { .about__block { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .about__block .ai__points { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .about__block .about__facts > div { grid-template-columns: 1fr; gap: 8px; } }
