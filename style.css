@@ -1051,3 +1051,6 @@ html.lenis, html.lenis body { height: auto; }
   .more-work__row::-webkit-scrollbar { display: none; }
   .more-work__card { scroll-snap-align: start; }
 }
+
+.bento__text + .bento__text { margin-top: -8px; }
+.about__ai .ai__lead + .ai__lead { margin-top: 16px; }
