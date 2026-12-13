@@ -392,14 +392,12 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 /* Pause / play for looping motion (WCAG 2.2.2) */
 .motion-btn {
   flex: none; display: grid; place-items: center;
-  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: #fff; color: var(--ink);
   cursor: pointer;
   transition: background-color .3s var(--ease-out), border-color .3s var(--ease-out), transform .3s var(--ease-out);
 }
-.motion-btn::before { content: ""; position: absolute; inset: -6px; } /* 44px touch target */
-.motion-btn { position: relative; }
-.motion-btn svg { width: 14px; height: 14px; }
+.motion-btn svg { width: 16px; height: 16px; }
 .motion-btn__play, .motion-btn[aria-pressed="true"] .motion-btn__pause { display: none; }
 .motion-btn[aria-pressed="true"] .motion-btn__play { display: block; }
 @media (hover: hover) { .motion-btn:hover { background: var(--surface-2); } }
