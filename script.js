@@ -1,912 +1,375 @@
 /* =========================================================
-   script.js — explainer scroll, hero parallax, hover videos
+   Ilian Bosserez — Portfolio 2026
+   Dependency-free motion: reveals, word scrub, stage parallax,
+   hover videos, nav. Everything respects reduced motion and
+   pauses when off-screen.
    ========================================================= */
 (() => {
   'use strict';
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const lerp = (a, b, t) => a + (b - a) * t;
 
-  /* ---------- Explainer: auto <span> + smooth reveal ---------- */
-  const explainerEl = document.getElementById('explainer');
-  if (explainerEl) {
-    const txt = explainerEl.textContent.trim().replace(/\s+/g, ' ');
-    explainerEl.innerHTML = txt.split(' ').map(w => `<span class="word">${w}</span>`).join(' ');
+  /* ---------- A note for whoever opens the inspector ---------- */
+  console.log('%cFollow the white rabbit 🐇', 'font: 600 15px/1.6 Inter, system-ui, sans-serif');
+  console.log('%cCurious how this was built? Say hi at il.bosserez@gmail.com', 'font: 13px/1.6 Inter, system-ui, sans-serif; color: #6b7076');
+  const clamp01 = v => Math.max(0, Math.min(1, v));
 
-    if (window.gsap && window.ScrollTrigger && !prefersReduced) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.set('.explainer .word', {
-        color: '#cfcfcf',
-        y: '0.5em',
-        opacity: 0.35,
-        filter: 'blur(0.6px)',
-        scale: 0.96
-      });
-      gsap.to('.explainer .word', {
-        color: '#1d1d1d',
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        scale: 1,
-        stagger: {
-          each: 0.035,
-          from: "start"
-        },
-        ease: "expo.out",
-        duration: 1.2,
-        scrollTrigger: {
-          trigger: explainerEl,
-          start: 'top 80%',
-          toggleActions: "play reverse play reverse", // animate in/out on scroll
-          once: false
-        }
-      });
-    } else {
-      explainerEl.querySelectorAll('.word').forEach(w => w.style.color = '#1d1d1d');
-    }
+  /* ---------- Smooth scroll (Lenis), desktop + motion allowed ---------- */
+  let lenis = null;
+  if (window.Lenis && !reduced && finePointer) {
+    lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), anchors: { offset: -88 } });
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
   }
 
-  /* ---------- Hero blobs: parallax on wrapper (much more noticeable + animated in) ---------- */
-  const blobsWrap = document.querySelector('.blobs');
-  if (blobsWrap && !prefersReduced) {
-    // Animate blobs in on load
-    gsap.set('.blob', { scale: 0.7, opacity: 0, y: 60 });
-    gsap.to('.blob', {
-      scale: 1,
-      opacity: 1,
-      y: 0,
-      duration: 1.2,
-      ease: "expo.out",
-      stagger: 0.08,
-      delay: 0.1
-    });
-
-    // Stronger, snappier parallax
-    let tx = 0,
-      ty = 0,
-      targetX = 0,
-      targetY = 0;
-    const damp = 0.18,         // less damping for snappier motion
-      strength = 120;      // much stronger for more visible movement
-
-    function loop() {
-      tx += (targetX - tx) * damp;
-      ty += (targetY - ty) * damp;
-      blobsWrap.style.transform = `translate(${tx}px,${ty}px)`;
-      requestAnimationFrame(loop);
-    }
-    window.addEventListener('mousemove', e => {
-      const nx = e.clientX / innerWidth - 0.5,
-        ny = e.clientY / innerHeight - 0.5;
-      targetX = nx * strength;
-      targetY = ny * strength;
-    }, {
-      passive: true
-    });
-    loop();
-
-    // Subtle floating for each blob (always moving)
-    document.querySelectorAll('.blob').forEach((blob, i) => {
-      gsap.to(blob, {
-        y: `+=${18 + i * 8}`,
-        x: `+=${12 - i * 6}`,
-        duration: 3.5 + i,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: i * 0.2
-      });
-    });
-  }
-
-  /* ---------- Projects: hover video (desktop) / tap to open (mobile) ---------- */
-  (function setupHoverVideos() {
-    // 'any-hover' catches hybrid/touch laptops better than 'hover'
-    const canHover = window.matchMedia('(any-hover: hover)').matches;
-
-    document.querySelectorAll('.video-preview').forEach(preview => {
-      const thumb = document.getElementById(preview.dataset.thumb);
-      const video = document.getElementById(preview.dataset.video);
-      const link = preview.querySelector('a.thumb');
-      if (!thumb || !video) return;
-
-      // autoplay-friendly settings
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-
-      // prewarm when near viewport
-      const io = new IntersectionObserver(entries => {
-        if (entries.some(en => en.isIntersecting)) {
-          try {
-            video.preload = 'auto';
-          } catch (_) {}
-          io.disconnect();
-        }
-      }, {
-        rootMargin: '300px'
-      });
-      io.observe(preview);
-
-      if (canHover && !prefersReduced) {
-        // Only fade, don't pause/reset
-        preview.addEventListener('mouseenter', () => {
-          preview.classList.add('playing');
-          video.play();
-        });
-        preview.addEventListener('mouseleave', () => {
-          preview.classList.remove('playing');
-          // Don't pause or reset video.currentTime!
-        });
-      } else {
-        // mobile / no hover
-        preview.addEventListener('click', () => {
-          if (link && link.href) location.href = link.href;
-        });
-      }
-    });
-  })();
-
-  // Page load: fade in hero, navbar, explainer, projects grid
-  if (window.gsap && !prefersReduced) {
-    gsap.set(".navbar, .hero, .explainer-wrap, .projects__grid", {
-      opacity: 0,
-      y: 40
-    });
-    window.addEventListener("DOMContentLoaded", () => {
-      gsap.to(".navbar", {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "expo.out"
-      });
-      gsap.to(".hero", {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        delay: 0.1,
-        ease: "expo.out"
-      });
-      gsap.to(".explainer-wrap", {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        delay: 0.25,
-        ease: "expo.out"
-      });
-      gsap.to(".projects__grid", {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        delay: 0.45,
-        ease: "expo.out"
-      });
-    });
-  }
-
-  if (window.gsap && document.body.classList.contains('case-page')) {
-    gsap.set([
-      ".navbar",
-      ".case-hero",
-      ".explainer-wrap",
-      ".case-info",
-      ".olc",
-      ".enjoy-more",
-      ".footer"
-    ], { opacity: 0, y: 80 });
-
-    window.addEventListener("DOMContentLoaded", () => {
-      gsap.to(".navbar", { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" });
-      gsap.to(".case-hero", { opacity: 1, y: 0, duration: 0.9, delay: 0.1, ease: "expo.out" });
-      gsap.to(".explainer-wrap", { opacity: 1, y: 0, duration: 0.9, delay: 0.2, ease: "expo.out" });
-      gsap.to(".case-info", { opacity: 1, y: 0, duration: 0.9, delay: 0.3, ease: "expo.out" });
-      gsap.to(".olc", { opacity: 1, y: 0, duration: 0.9, delay: 0.4, ease: "expo.out" });
-      gsap.to(".enjoy-more", { opacity: 1, y: 0, duration: 0.9, delay: 0.5, ease: "expo.out" });
-      gsap.to(".footer", { opacity: 1, y: 0, duration: 0.9, delay: 0.6, ease: "expo.out" });
-    });
-  }
-
-
-
-  /* ----- Magnetic buttons (removed) ----- */
-  (() => {
-    // Clean any leftover transforms and exit (no hover JS at all)
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.style.transform = 'none';
-    });
-  })();
-
-  /* ----- Subtle breathing on hero background ----- */
-  (() => {
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
-    let t = 0;
-
-    function loop() {
-      t += 0.003;
-      hero.style.setProperty('filter', `saturate(${1.1+Math.sin(t)*.05})`);
-      requestAnimationFrame(loop);
-    }
-    loop();
-  })();
-
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('.navbar');
-    if (window.scrollY > 24) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+  /* ---------- Split headings into masked lines ---------- */
+  document.querySelectorAll('.section-head h2, .footer__title, .enjoy-more h3').forEach(h => {
+    const parts = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = parts.map((p, i) => `<span class="line-mask" style="--li:${i}"><span>${p.trim()}</span></span>`).join('');
+    if (h.hasAttribute('data-reveal')) h.setAttribute('data-reveal', 'lines');
+    else h.classList.add('line-host');
   });
-
-  // ----- Glass menu open/close -----
-  (function () {
-    const burger = document.querySelector('.burger');
-    const panel = document.querySelector('.nav-links');
-    const scrim = document.querySelector('.nav-overlay');
-    const closeBtn = document.querySelector('.close-menu');
-
-    if (!burger || !panel || !scrim) return;
-
-    const open = () => {
-      burger.classList.add('open');
-      panel.classList.add('open');
-      scrim.classList.add('show');
-      document.body.classList.add('nav-open');
-      burger.setAttribute('aria-expanded', 'true');
-    };
-    const close = () => {
-      burger.classList.remove('open');
-      panel.classList.remove('open');
-      scrim.classList.remove('show');
-      document.body.classList.remove('nav-open');
-      burger.setAttribute('aria-expanded', 'false');
-    };
-    const toggle = () => (panel.classList.contains('open') ? close() : open());
-
-    burger.addEventListener('click', toggle);
-    scrim.addEventListener('click', close);
-    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') close();
-    });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 800) close();
-    });
-  })();
-})();
-
-// ===== Projects header line: add .in-view when visible
-(() => {
-  const line = document.querySelector('.linebody.about-line');
-  const projectsLine = document.querySelector('.newsection .linebody'); // generic
-  const lines = [line, projectsLine].filter(Boolean);
-  if (!('IntersectionObserver' in window) || lines.length === 0) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => en.isIntersecting && en.target.classList.add('in-view'));
-  }, { threshold: 0.25 });
-  lines.forEach(el => io.observe(el));
-})();
-
-gsap.registerPlugin(ScrollTrigger);
-
-/* section divider line */
-ScrollTrigger.create({
-  trigger: ".js-line",
-  start: "top 85%",
-  once: true,
-  onEnter: () => document.querySelectorAll(".js-line")
-              .forEach(el => el.classList.add("is-inview"))
-});
-
-/* journey line + cards */
-(() => {
-  const wrap = document.querySelector(".journey");
-  if (!wrap) return;
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: wrap,
-      start: "top 75%",
-      once: true
-    }
-  });
-
-  tl.to(".journey__line", { scaleX: 1, duration: 1.1, ease: "power3.out" })
-    .from(".journey .node", {
-      y: 24, opacity: 0, scale: 0.96, duration: .7, ease: "power3.out",
-      stagger: 0.12, clearProps: "all"
-    }, "-=0.4");
-
-  // gentle floating for glass cards (iOS vibe)
-  document.querySelectorAll(".journey .node").forEach((card, i) => {
-    gsap.to(card, {
-      y: "+=8",
-      duration: 2 + Math.random(),
-      repeat: -1, yoyo: true,
-      ease: "sine.inOut",
-      delay: i * 0.08
-    });
-  });
-
-  // magnetic icon movement
-  const rMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!rMotion) {
-    document.querySelectorAll(".journey .node").forEach(card => {
-      const icon = card.querySelector(".node__icon");
-      card.addEventListener("mousemove", e => {
-        const r = card.getBoundingClientRect();
-        const mx = e.clientX - r.left, my = e.clientY - r.top;
-        gsap.to(icon, {
-          x: (mx - r.width/2) / 12,
-          y: (my - r.height/2) / 12,
-          duration: .25, ease: "power2.out"
-        });
-      });
-      card.addEventListener("mouseleave", () =>
-        gsap.to(icon, { x:0, y:0, duration:.35, ease:"power2.out" })
-      );
-    });
-  }
-})();
-
-
-
-  // Animate "About" section line if using .js-tl-line
-  const aboutLine = document.querySelector('.linebody.js-tl-line');
-  if (aboutLine){
-    gsap.fromTo(aboutLine, { '--w': '0%' }, {
-      duration: 0.9,
-      ease: 'power2.out',
-      '--w': '100%',
-      scrollTrigger: { trigger: aboutLine, start: 'top 85%', once: true },
-      onUpdate(self){
-        aboutLine.style.setProperty('--w', (self.progress*100|0) + '%');
-      }
-    });
-    aboutLine.style.position = 'relative';
-    aboutLine.style.overflow = 'hidden';
-    const s = document.createElement('style');
-    s.textContent = `.linebody.js-tl-line::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:#1d1d1d;border-radius:12px;}`;
-    document.head.appendChild(s);
-  };
-
-
-
-  // ===== Animate section line when in view =====
-  const line = document.querySelector('.js-animate-line');
-  if (line) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          line.classList.add('in-view');
-          io.unobserve(line);
-        }
-      });
-    }, { threshold: .6 });
-    io.observe(line);
-  };
-
-  /* ===== Expertise: reveal + stronger bg parallax (Matteo-style) ===== */
-  (() => {
-    const wrap = document.querySelector('.xp-grid');
-    if (!wrap || !window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const isiOS = /iP(hone|ad|od)/.test(navigator.userAgent)
-      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    const PARALLAX_FRAC = isiOS ? 0.28 : 0.85;   // increase from 0.6 to 0.85
-    const PARALLAX_MAX  = isiOS ? 90   : 420;    // increase from 320 to 420
-
-    function build(){
-      ScrollTrigger.getAll().forEach(t => t.trigger?.closest('.xp') && t.kill());
-
-      document.querySelectorAll('.xp').forEach(card => {
-        const img = card.querySelector('.xp__bg img');
-        if (!img) return;
-
-        const h = card.getBoundingClientRect().height || card.offsetHeight;
-        const travel = Math.min(PARALLAX_MAX, h * PARALLAX_FRAC);
-
-        gsap.fromTo(img, { y: -travel }, {
-          y: travel, ease: "none", force3D: true,
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        });
-      });
-
-      ScrollTrigger.refresh();
-    }
-
-    // reveal once
-    gsap.set('.xp', { y: 40, opacity: 0 });
-    gsap.to('.xp', {
-      y: 0, opacity: 1, duration: 0.9, ease: "expo.out",
-      stagger: 0.16,
-      scrollTrigger: {
-        trigger: '.xp-grid',
-        start: "top 78%",
-        toggleActions: "play reverse play reverse" // animate in/out
-      }
-    });
-
-    const start = () => build();
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start);
-
-    if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-
-    let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 120); });
-    window.addEventListener("orientationchange", () => setTimeout(() => ScrollTrigger.refresh(), 100));
-  })();
-/* =========================================================
-script.js — awwwards polish (keeps your existing logic)
-========================================================= */
-(() => {
-  'use strict';
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* =====================
-     0) Page transition in
-     ===================== */
-  const curtain = document.querySelector('.page-transition');
-  if (curtain && window.gsap && !prefersReduced) {
-    gsap.set(curtain, { yPercent: 0 });
-    window.addEventListener('load', () => {
-      gsap.to(curtain, { yPercent: -100, duration: 0.9, ease: 'power2.inOut', delay: 0.05, onComplete(){
-        curtain.style.display = 'none';
-      }});
-    });
-  }
-
-  /* =====================================
-     1) Explainer — auto span + reveal (kept)
-     ===================================== */
-  const explainerEl = document.getElementById('explainer');
-  if (explainerEl) {
-    const txt = explainerEl.textContent.trim().replace(/\s+/g, ' ');
-    explainerEl.innerHTML = txt.split(' ').map(w => `<span class="word">${w}</span>`).join(' ');
-
-    if (window.gsap && window.ScrollTrigger && !prefersReduced) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.set('.explainer .word', {
-        color: '#cfcfcf', y: '0.5em', opacity: 0.35, filter: 'blur(0.6px)', scale: 0.96
-      });
-      gsap.to('.explainer .word', {
-        color: '#1d1d1d', y: 0, opacity: 1, filter: 'blur(0px)', scale: 1,
-        stagger: { each: 0.035, from: 'start' }, ease: 'expo.out', duration: 1.2,
-        scrollTrigger: { trigger: explainerEl, start: 'top 80%', toggleActions: 'play none none reverse', once: false }
-      });
-    } else {
-      explainerEl.querySelectorAll('.word').forEach(w => w.style.color = '#1d1d1d');
-    }
-  }
-
-  /* ==========================================
-     2) Hero — parallax + letter & subtitle intro
-     ========================================== */
-  const blobsWrap = document.querySelector('.blobs');
-  if (blobsWrap && !prefersReduced) {
-    let tx = 0, ty = 0, targetX = 0, targetY = 0;
-    const damp = 0.085, strength = 26; // stronger than 18 so it’s noticeable
-    function loop(){ tx += (targetX - tx) * damp; ty += (targetY - ty) * damp; blobsWrap.style.transform = `translate(${tx}px,${ty}px)`; requestAnimationFrame(loop); }
-    window.addEventListener('mousemove', e => {
-      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-      targetX = nx * strength; targetY = ny * strength;
-    }, { passive: true });
-    loop();
-  }
-
-
-
-})();
-
-// Enhanced GSAP page load and section animations
-(() => {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Hero headline split animation
-  const heroTitle = document.querySelector('.herotext h1');
-  if (heroTitle) {
-    // Split text into spans per letter
-    heroTitle.innerHTML = heroTitle.textContent.split('').map(char =>
-      `<span class="char">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
-    gsap.set(heroTitle.querySelectorAll('.char'), { y: 80, opacity: 0, rotate: 8, scale: 1.2 });
-  }
-
-  // Timeline for initial load
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-
-  tl.to(".navbar", { opacity: 1, y: 0, duration: 0.7 })
-    .to(".hero", { opacity: 1, y: 0, duration: 0.9 }, "-=0.5")
-    .to(".herotext h1 .char", {
-      y: 0,
-      opacity: 1,
-      rotate: 0,
-      scale: 1,
-      stagger: { each: 0.035, from: "start" },
-      duration: 1.1
-    }, "-=0.7")
-    .from(".herotext .subtitle", {
-      opacity: 0,
-      y: 40,
-      duration: 0.7
-    }, "-=0.8")
-    .from(".btn--pill", {
-      opacity: 0,
-      y: 40,
-      duration: 0.7
-    }, "-=0.6")
-    .to(".explainer-wrap", { opacity: 1, y: 0, duration: 0.9 }, "-=0.4")
-    .to(".projects__grid", { opacity: 1, y: 0, duration: 1 }, "-=0.7");
-
-
-
-  // Enhanced projects grid animation
-  gsap.from(".projects__grid .card", {
-    opacity: 0,
-    y: 80,
-    rotate: 6,
-    scale: 0.96,
-    duration: 1.2,
-    stagger: {
-      each: 0.13,
-      from: "start"
-    },
-    ease: "expo.out",
-    scrollTrigger: {
-      trigger: ".projects__grid",
-      start: "top 85%",
-      toggleActions: "play reverse play reverse"
-    }
-  });
-
-
-  // Animate footer CTA and note
-  gsap.from(".footer__row, .footer__note, .footer__copy", {
-    opacity: 0,
-    y: 60,
-    duration: 1,
-    stagger: 0.18,
-    ease: "expo.out",
-    scrollTrigger: {
-      trigger: ".footer",
-      start: "top 90%",
-      toggleActions: "play none none reverse"
-    }
-  });
-})();
-
-// Animate about-photo: slide in from left with GSAP
-if (window.gsap && window.ScrollTrigger) {
-  gsap.set('.about-photo', { x: -80, opacity: 0 });
-  gsap.to('.about-photo', {
-    x: 0,
-    opacity: 1,
-    duration: 1.1,
-    ease: "expo.out",
-    scrollTrigger: {
-      trigger: '.explainer-wrap',
-      start: "top 85%",
-      toggleActions: "play reverse play reverse"
-    }
-  });
-}
-
-
-// ---- Work page micro-parallax (reuses GSAP + ScrollTrigger) ----
-(() => {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  gsap.utils.toArray('.case [data-parallax]').forEach(el => {
-    const travel = parseFloat(el.getAttribute('data-parallax')) || 20;
-    gsap.fromTo(el, { y: -travel }, {
-      y: travel,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-  });
-})();
-
-
-
-/* ===== Smooth Olivier-style Cards Parallax ===== */
-(function cardsParallaxSmooth(){
-  const section = document.querySelector('[data-olc-cards]');
-  if (!section) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 720;
-
-  const main  = section.querySelector('.olc__main');
-  const cards = Array.from(section.querySelectorAll('.olc__card'));
-  if (!cards.length) return;
-
-  if (isDesktop && !prefersReduced) {
-    cards.forEach((card, i) => {
-      card.style.setProperty('--offset', `${i * 25}px`);
-      card.style.zIndex = String(100 + i);
-    });
-
-    let start = 0, end = 1;
-    const DPR = window.devicePixelRatio || 1;
-    const MIN_SCALE = DPR > 1.25 ? 0.992 : 1;      // op retina kleine scale toegestaan, anders geen scale
-    const STEP      = DPR > 1.25 ? 0.03  : 0;      // minder stacking-blur
-    const clamp01 = v => Math.max(0, Math.min(1, v));
-    const map = (v, a, b, c, d) => c + (d - c) * (Math.max(0, Math.min(1, (v - a) / Math.max(1e-6, b - a))));
-    const snap = v => Math.round(v * DPR * 1000) / (DPR * 1000);  // snap op DPR → minder resample-blur
-
-    const measure = () => {
-      const r = main.getBoundingClientRect();
-      const y = window.scrollY || window.pageYOffset;
-      start = r.top + y;
-      end   = start + main.offsetHeight - window.innerHeight;
-    };
-
-    let target = 0, smooth = 0;
-    const render = () => {
-      const y = window.scrollY || window.pageYOffset;
-      target = clamp01((y - start) / Math.max(1, end - start));
-      smooth += (target - smooth) * 0.13;
-
-      cards.forEach((card, i) => {
-        const n = cards.length;
-        const targetScale = Math.max(MIN_SCALE, 1 - (n - i) * STEP);
-        const rangeStart  = i / n;
-        const s = (smooth <= rangeStart) ? 1 : map(smooth, rangeStart, 1, 1, targetScale);
-        const sSnap = snap(s);
-        const fade = sSnap < 0.995 ? map(sSnap, targetScale, 0.995, 0, 1) : 1;
-        card.style.transform = `scale3d(${sSnap},${sSnap},1)`;   // 3D scale + snapped
-        card.style.opacity = fade;
-      });
-
-      requestAnimationFrame(render);
-    };
-
-    measure();
-    render();
-    window.addEventListener('resize', measure);
-    return;
-  }
-
-  // Mobile / tablets: no sticky → per-card reveal + gentle inner parallax
-  if (window.gsap && window.ScrollTrigger && !prefersReduced) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    cards.forEach((card) => {
-      // reveal card
-      gsap.from(card, {
-        y: 20, scale: 0.985, opacity: 0,
-        duration: 0.6, ease: 'power2.out',
-        scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' }
-      });
-
-      // subtle inner parallax for media
-      const media = card.querySelector('img,video');
-      if (media) {
-        gsap.fromTo(media, { y: -8 }, {
-          y: 8, ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
-        });
-      }
-    });
-
-    // make sure layout is measured with fonts
-    if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
-})();
-
-// Perf: lazy media on homepage project grid + pause offscreen videos
-(() => {
-  const grid = document.querySelector('.projects__grid');
-  if (!grid) return;
-
-  grid.querySelectorAll('img').forEach(img => {
-    img.loading = img.loading || 'lazy';
-    img.decoding = 'async';
-  });
-
-  const vids = Array.from(grid.querySelectorAll('video'));
-  vids.forEach(v => { v.preload = 'metadata'; v.muted = true; v.playsInline = true; });
-
-  if ('IntersectionObserver' in window) {
+  // headings not inside another revealed block observe themselves
+  document.querySelectorAll('.line-host').forEach(h => { if (!h.closest('[data-reveal]')) h.setAttribute('data-reveal', 'lines'); });
+
+  /* ---------- Reveal on scroll (once) ---------- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        const v = en.target;
-        if (en.isIntersecting) v.play().catch(()=>{});
-        else v.pause();
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.5, rootMargin: '150px' });
-    vids.forEach(v => io.observe(v));
-  }
-})();
-
-/* Loader fade-out is already implemented; ensure hero “breathing” loop pauses offscreen */
-(() => {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  let t = 0, raf = null, running = false;
-  const step = () => {
-    if (!running) return;
-    t += 0.003;
-    hero.style.setProperty('filter', `saturate(${1.1 + Math.sin(t)*.05})`);
-    raf = requestAnimationFrame(step);
-  };
-
-  const start = () => { if (!running) { running = true; raf = requestAnimationFrame(step); } };
-  const stop  = () => { running = false; if (raf) cancelAnimationFrame(raf); };
-
-  // pause when hero not visible
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(([en]) => en && (en.isIntersecting ? start() : stop()), { threshold: 0.1 });
-    io.observe(hero);
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
   } else {
-    start();
+    revealEls.forEach(el => el.classList.add('is-in'));
   }
 
-  // pause when tab hidden
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-})();
+  /* ---------- Explainer: words light up as you scroll ---------- */
+  const explainer = document.getElementById('explainer');
+  if (explainer && !reduced && !document.body.classList.contains('case-page')) {
+    const words = explainer.textContent.trim().split(/\s+/);
+    explainer.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+    const spans = explainer.querySelectorAll('.word');
+    let active = false, last = -1;
 
-/* ===== On-brand Awwwards-style loader (percent + line) ===== */
-(() => {
-  const root = document.getElementById('site-loader');
-  if (!root || root.dataset.ready) return;
-  root.dataset.ready = '1';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'loader-wrap';
-
-  const percent = document.createElement('div');
-  percent.className = 'loader-percent';
-  percent.textContent = '0%';
-
-  const progress = document.createElement('div');
-  progress.className = 'progress';
-
-  const bar = document.createElement('div');
-  bar.className = 'progress__bar';
-  progress.appendChild(bar);
-
-  const msg = document.createElement('div');
-  msg.className = 'loader-msg';
-  msg.setAttribute('aria-live','polite');
-  msg.textContent = ['Designing the moment…','Polishing pixels…','Smoothing motion…','Refining the flow…','Almost there…'][Math.floor(Math.random()*5)];
-
-  wrap.append(percent, progress, msg);
-  root.appendChild(wrap);
-
-  let current = 0, target = 90, done = false;
-  (function tick(){
-    if (done) return;
-    current += (target - current) * 0.08 + 0.4;
-    if (current > target) current = target;
-    bar.style.width = current.toFixed(2) + '%';
-    percent.textContent = Math.round(current) + '%';
-    requestAnimationFrame(tick);
-  })();
-
-  window.addEventListener('load', () => {
-    done = true;
-    let x = current;
-    (function finish(){
-      x += (100 - x) * 0.2 + 1;
-      if (x >= 99.6) {
-        bar.style.width = '100%';
-        percent.textContent = '100%';
-        setTimeout(() => {
-          root.setAttribute('aria-busy','false');
-          root.classList.add('hide');
-          root.addEventListener('transitionend', () => { root.style.display = 'none'; }, { once:true });
-        }, 350);
-      } else {
-        bar.style.width = x.toFixed(2) + '%';
-        percent.textContent = Math.round(x) + '%';
-        requestAnimationFrame(finish);
+    const paint = () => {
+      if (!active) return;
+      const r = explainer.getBoundingClientRect();
+      const vh = innerHeight;
+      // 0 when the block's top hits 90% of the viewport, 1 once its top reaches 45%
+      const p = clamp01((vh * 0.9 - r.top) / (vh * 0.45));
+      const lit = Math.round(p * spans.length);
+      if (lit !== last) {
+        spans.forEach((s, i) => { s.style.opacity = i < lit ? 1 : 0.18; });
+        last = lit;
       }
-    })();
-  });
-})();
+      requestAnimationFrame(paint);
+    };
+    spans.forEach(s => { s.style.opacity = 0.18; s.style.transition = 'opacity .35s'; });
+    new IntersectionObserver(([en]) => {
+      active = en.isIntersecting;
+      if (active) requestAnimationFrame(paint);
+    }).observe(explainer);
+  }
 
-/* ===== Case pages: dynamic Next Project (matches homepage order) ===== */
-(() => {
-  if (!document.body.classList.contains('case-page')) return;
+  /* ---------- Hero: content lifts away, marble drifts slower (scroll parallax) ---------- */
+  const hero = document.querySelector("[data-hero]");
+  if (hero && !reduced) {
+    const inner = hero.querySelector(".hero__inner");
+    const canvas = hero.querySelector("canvas");
+    let sp = 0, running = false;
+    const tick = () => {
+      const tsp = clamp01(scrollY / hero.offsetHeight);
+      sp = lerp(sp, tsp, 0.18);
+      inner.style.transform = `translate3d(0, ${(-sp * 90).toFixed(1)}px, 0)`;
+      inner.style.opacity = String(1 - sp * 1.2);
+      if (canvas) canvas.style.transform = `translate3d(0, ${(sp * 25).toFixed(2)}%, 0) scale(${1 + sp * 0.08})`;
+      if (Math.abs(sp - tsp) > 0.0005) requestAnimationFrame(tick); else running = false;
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+    addEventListener("scroll", kick, { passive: true });
+    kick();
+  }
 
-  // DOM order on index: Physio → FYNK → SWEAR → Respire → Hoppin → Brains → Blender
-  const order = [
-    'project-physio.html',
-    'project-fynk.html',
-    'project-swear.html',
-    'project-respire.html',
-    'project-hoppin.html',
-    'project-brainscoffee.html',
-    'project-blender.html'
-  ].map(s => s.toLowerCase());
+  /* ---------- Hero: clean marble shader (WebGL, falls back to the marble photo) ---------- */
+  const marble = document.querySelector('canvas[data-marble]');
+  if (marble) initMarble(marble);
 
-  const current = location.pathname.split('/').pop().toLowerCase();
-  const i = order.indexOf(current);
-  if (i === -1) return;
+  /* Footer: the same ice as one still frame, drawn once when it comes near */
+  const still = document.querySelector('canvas[data-marble-still]');
+  if (still) {
+    const sio = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      sio.disconnect();
+      initMarble(still, true);
+    }, { rootMargin: '600px 0px' });
+    sio.observe(still);
+  }
 
-  const nextHref = order[(i + 1) % order.length];
+  function initMarble(canvas, frozen = false) {
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) { canvas.remove(); return; }
 
-  // Update button/link if present
-  const nextBtn = document.getElementById('nextProjectLink') ||
-                  document.querySelector('.enjoy-more a[href]');
-  if (nextBtn) nextBtn.href = nextHref;
-})();
+    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `precision mediump float;
+      uniform vec2 r; uniform float t; uniform vec2 m; uniform float mi;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
+      float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);
+        for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.03;a*=.5;}return v;}
+      float rid(vec2 p){return 1.-abs(2.*fbm(p)-1.);}           /* ridged noise: sharp ice folds */
+      void main(){
+        vec2 uv=gl_FragCoord.xy/r;
+        vec2 p=(gl_FragCoord.xy-.5*r)/r.y*1.3;
+        vec2 d=p-m; float L=exp(-dot(d,d)*5.)*mi;               /* cursor acts like a soft lens */
+        p-=d*L*.3;
+        float T=t*.03;
+        vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
+        vec2 w=vec2(fbm(p+2.4*q+vec2(1.7,9.2)+T),fbm(p+2.4*q+vec2(8.3,2.8)-T*.7));
+        float f=fbm(p+2.*w);
+        vec2 ip=p*1.1+w*1.6;
+        float A=rid(ip), B=rid(ip+vec2(.012,.018));
+        float edge=pow(A,14.);                                   /* bright ribbon edges */
+        float sheet=smoothstep(.62,.95,A);                       /* translucent ice sheets */
+        float relief=clamp((A-B)*9.,-1.,1.);                     /* light from the top left */
+        float crack=pow(rid(p*3.2+w*2.5+3.1),38.)*smoothstep(.4,.8,f);
+        vec2 g=p*18.+w*2., gi=floor(g), gf=fract(g);
+        float bub=step(.94,h(gi))*(1.-smoothstep(.04,.09,length(gf-(.2+.6*vec2(h(gi+3.1),h(gi+7.7))))))*smoothstep(.45,.75,f);
+        /* palette from the ice close-ups: night navy, deep teal, steel blue, ice white */
+        vec3 night=vec3(.015,.03,.045), deep=vec3(.035,.11,.15), teal=vec3(.08,.26,.32), steel=vec3(.42,.58,.67), ice=vec3(.86,.93,.97);
+        vec3 c=mix(night,deep,smoothstep(.2,.8,f));
+        c=mix(c,teal,smoothstep(.45,.95,length(w)-.15)*.6);
+        c=mix(c,steel,smoothstep(.55,.92,fbm(p*.7+q*1.4))*smoothstep(.25,.95,uv.x)*.5); /* lighter ice drifts in from the right, text side stays dark */
+        float zone=smoothstep(.36,.62,fbm(p*.45+q*.8+3.7))*mix(.35,1.,smoothstep(.15,.75,uv.x)); /* ice only in calm patches, quieter behind the text */
+        c=mix(c,steel,sheet*.28*zone);
+        c+=relief*.05*zone;
+        c=mix(c,ice,pow(A,18.)*.62*zone);
+        c=mix(c,ice,crack*.12*zone);
+        float spec=step(.978,h(gi+11.))*(1.-smoothstep(.015,.045,length(gf-(.2+.6*vec2(h(gi+5.3),h(gi+9.1))))));
+        c=mix(c,ice,(spec*.4+bub*.1)*zone);                              /* tiny suspended specks, like the photos */
+        c+=steel*L*.08;
+        c+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
+        gl_FragColor=vec4(c,1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uM = gl.getUniformLocation(prog, 'm'), uMI = gl.getUniformLocation(prog, 'mi');
 
-// OLC cards — smooth stack: translateY + tiny scale (snap op DPR) + fade
-(() => {
-  const section = document.querySelector('[data-olc-cards]');
-  if (!section) return;
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1); // soft image: 1x is plenty and keeps the GPU cool
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uR, canvas.width, canvas.height);
+      if (frozen) drawStill();
+    };
+    function drawStill() {
+      gl.uniform1f(uT, 95); gl.uniform2f(uM, 0, 0); gl.uniform1f(uMI, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      canvas.classList.add('is-drawn');
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    if (frozen) return;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const desktop = matchMedia('(hover:hover) and (pointer:fine)').matches && innerWidth > 820;
-  if (!desktop || reduced) return;
-
-  const main  = section.querySelector('.olc__main');
-  const cards = Array.from(section.querySelectorAll('.olc__card'));
-  if (!cards.length || !main) return;
-
-  // z-index en offsets
-  cards.forEach((card, i) => {
-    card.style.setProperty('--offset', `${i * 24}px`);
-    card.style.zIndex = String(100 + (cards.length - i));
-  });
-
-  const DPR = devicePixelRatio || 1;
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  const snap = v => Math.round(v * DPR * 1000) / (DPR * 1000);
-
-  let start = 0, end = 1;
-  const measure = () => {
-    const r = main.getBoundingClientRect();
-    const y = scrollY || pageYOffset;
-    start = r.top + y;
-    end   = start + main.offsetHeight - innerHeight;
-  };
-
-  let target = 0, smooth = 0;
-  const tick = () => {
-    const y = scrollY || pageYOffset;
-    target = clamp01((y - start) / Math.max(1, end - start));
-    smooth += (target - smooth) * 0.13;
-
-    const step = 1 / cards.length;
-    cards.forEach((card, i) => {
-      const from   = i * step;
-      const local  = clamp01((smooth - from) / step); // 0..1 per kaart
-      const ty     = -local * 28;                     // zachte verticale glide
-      const sc     = snap(1 - local * 0.004);         // max 0.4% scale → geen blur
-      const op     = 1 - local * 0.15;
-
-      card.style.transform = `translateY(${ty}px) scale(${sc})`;
-      card.style.opacity   = op;
+    let mx = 0, my = 0, cx = 0, cy = 0, mi = 0, ci = 0, visible = true, raf = 0;
+    const start = performance.now() - 40000; // start mid-flow, not at a blank state
+    const host = canvas.parentElement;
+    if (finePointer) host.addEventListener('pointermove', e => {
+      const r = host.getBoundingClientRect();
+      // same space as the shader's p: centred, scaled by height
+      mx = (e.clientX - r.left - r.width / 2) / r.height * 1.3;
+      my = (r.height / 2 - (e.clientY - r.top)) / r.height * 1.3;
+      mi = 1;
     });
+    if (finePointer) host.addEventListener('pointerleave', () => { mi = 0; });
+    let paused = false, pausedAt = 0, offset = 0;
+    const frame = now => {
+      cx = lerp(cx, mx, 0.06); cy = lerp(cy, my, 0.06); ci = lerp(ci, mi, 0.03);
+      gl.uniform1f(uT, ((paused ? pausedAt : now) - start - offset) / 1000);
+      gl.uniform2f(uM, cx, cy);
+      gl.uniform1f(uMI, ci);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (visible && !reduced && !paused) raf = requestAnimationFrame(frame);
+    };
+    canvas.setPaused = p => {
+      const now = performance.now();
+      if (p === paused) return;
+      paused = p;
+      if (p) { pausedAt = now; cancelAnimationFrame(raf); }
+      else { offset += now - pausedAt; if (visible) raf = requestAnimationFrame(frame); }
+    };
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible && !paused) raf = requestAnimationFrame(frame);
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden && visible && !paused) raf = requestAnimationFrame(frame);
+    });
+    requestAnimationFrame(frame); // reduced motion: one static frame
+  }
 
-    requestAnimationFrame(tick);
-  };
+  /* ---------- Expertise: background parallax (only while visible) ---------- */
+  const pImgs = [...document.querySelectorAll('img[data-parallax]')];
+  if (pImgs.length && !reduced) {
+    const live = new Set();
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = innerHeight;
+      live.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 … 1
+        img.style.transform = `translate3d(0, ${(p * 11).toFixed(2)}%, 0)`;
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    const pio = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? live.add(en.target) : live.delete(en.target));
+      queue();
+    }, { rootMargin: '100px 0px' });
+    pImgs.forEach(img => pio.observe(img));
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+  }
 
-  measure();
-  requestAnimationFrame(tick);
-  addEventListener('resize', measure, { passive: true });
+  /* ---------- Photos: light follows the cursor ---------- */
+  if (finePointer && !reduced) {
+    document.querySelectorAll('.media, .ai__media').forEach(el => {
+      const host = el.closest('.card, li') || el;
+      host.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--gx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--gy', `${e.clientY - r.top}px`);
+        el.style.setProperty('--glow', '1');
+      });
+      host.addEventListener('pointerleave', () => el.style.setProperty('--glow', '0'));
+    });
+  }
+
+  /* ---------- Project cards: video on hover (desktop only, lazy src) ---------- */
+  if (finePointer && !reduced) {
+    document.querySelectorAll('.video-preview').forEach(preview => {
+      const video = preview.querySelector('video');
+      const card = preview.closest('.card') || preview;
+      if (!video) return;
+      card.addEventListener('mouseenter', () => {
+        if (!video.src && video.dataset.src) video.src = video.dataset.src;
+        const p = video.play();
+        if (p) p.then(() => preview.classList.add('playing')).catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        preview.classList.remove('playing');
+        video.pause();
+      });
+    });
+  }
+
+  /* ---------- Case pages: lazy autoplay videos only while visible ---------- */
+  const autoVids = document.querySelectorAll('video[data-autoplay]');
+  if (autoVids.length && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(entries => {
+      entries.forEach(({ target: v, isIntersecting }) => {
+        if (isIntersecting) {
+          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          if (!reduced) v.play().catch(() => {});
+        } else v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    autoVids.forEach(v => vio.observe(v));
+  }
+
+  /* ---------- Navbar: glass on scroll, hide on scroll down ---------- */
+  const nav = document.querySelector('.navbar');
+  if (nav) {
+    let lastY = scrollY, ticking = false;
+    const update = () => {
+      const y = scrollY;
+      nav.classList.toggle('scrolled', y > 24);
+      if (!document.body.classList.contains('nav-open')) {
+        nav.classList.toggle('is-hidden', y > lastY && y > 400);
+      }
+      lastY = y; ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* ---------- Local time in Belgium (nav) ---------- */
+  const clock = document.querySelector('[data-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('nl-BE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
+    const tickClock = () => { clock.textContent = `BE ${fmt.format(new Date())}`; };
+    tickClock();
+    setInterval(tickClock, 30000);
+  }
+
+  /* ---------- About bento: local time in Brussels ---------- */
+  const localClock = document.querySelector('[data-clock-local]');
+  if (localClock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
+    const tick = () => { localClock.textContent = `${fmt.format(new Date())} in Brussels`; };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* ---------- Pause / play for looping motion ---------- */
+  document.querySelectorAll('[data-motion-toggle]').forEach(btn => {
+    const label = btn.getAttribute('aria-label').replace(/^Pause /, '');
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', `${on ? 'Play' : 'Pause'} ${label}`);
+      if (btn.dataset.motionToggle === 'hero') marble?.setPaused?.(on);
+      if (btn.dataset.motionToggle === 'tools') btn.closest('.bento__tools')?.classList.toggle('is-paused', on);
+    });
+  });
+
+  /* ---------- Mobile menu ---------- */
+  const burger = document.querySelector('.burger');
+  const panel = document.querySelector('.nav-links');
+  const scrim = document.querySelector('.nav-overlay');
+  if (burger && panel && scrim) {
+    const setOpen = open => {
+      if (lenis) open ? lenis.stop() : lenis.start();
+      burger.classList.toggle('open', open);
+      panel.classList.toggle('open', open);
+      scrim.classList.toggle('show', open);
+      document.body.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      if (open) panel.querySelector('a')?.focus({ preventScroll: true });
+    };
+    burger.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    scrim.addEventListener('click', () => setOpen(false));
+    panel.querySelector('.close-menu')?.addEventListener('click', () => { setOpen(false); burger.focus(); });
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); burger.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 800) setOpen(false); });
+  }
+
+  /* ---------- Case pages: next project (homepage order) ---------- */
+  if (document.body.classList.contains('case-page')) {
+    const order = ['project-physio.html', 'project-fynk.html', 'project-swear.html', 'project-respire.html',
+      'project-hoppin.html', 'project-brainscoffee.html', 'project-blender.html'];
+    const current = location.pathname.split('/').pop().toLowerCase() || '';
+    const i = order.findIndex(p => current === p || current + '.html' === p);
+    const next = document.getElementById('nextProjectLink');
+    if (i > -1 && next) next.href = order[(i + 1) % order.length];
+  }
 })();

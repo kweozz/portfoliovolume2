@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_moodboard.html
+Disallow: /_template-concept.html
+
+Sitemap: https://ilianbosserez.com/sitemap.xml

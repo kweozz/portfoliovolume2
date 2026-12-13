@@ -2,363 +2,325 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilian Bosserez | UI/UX & product designer</title>
+  <meta name="description" content="Ilian Bosserez, UI/UX and product designer at Humix in Belgium with a coding background. Concept design, AI prototyping in code, design systems and WCAG accessibility">
+  <meta name="theme-color" content="#07131a">
+  <link rel="canonical" href="https://ilianbosserez.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ilian Bosserez | UI/UX & product designer">
+  <meta property="og:description" content="UI/UX and product designer at Humix. Design systems, accessibility and AI prototyping in code">
+  <meta property="og:url" content="https://ilianbosserez.com/">
+  <meta property="og:image" content="https://ilianbosserez.com/img/opt/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ilianbosserez.com/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ilianbosserez.com/#ilian","name":"Ilian Bosserez","url":"https://ilianbosserez.com/","image":"https://ilianbosserez.com/img/opt/me.webp","jobTitle":"UI/UX and product designer","worksFor":{"@type":"Organization","name":"Humix"},"address":{"@type":"PostalAddress","addressCountry":"BE"},"sameAs":["https://www.linkedin.com/in/ilian-bosserez/"],"knowsAbout":["UI design","UX design","Product design","Interaction design","Concept design","Interactive prototyping","AI prototyping","Design systems","Design tokens","Accessibility","WCAG","Motion design","User research","Usability testing","Frontend development","HTML","CSS","JavaScript","Figma","Claude Code"]},{"@type":"WebSite","@id":"https://ilianbosserez.com/#site","url":"https://ilianbosserez.com/","name":"Ilian Bosserez","inLanguage":"en","publisher":{"@id":"https://ilianbosserez.com/#ilian"}}]}</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
-
-    <title>Portfolio Ilian Bosserez</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="work.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
-<body>
-    <div id="site-loader" class="site-loader" aria-label="Loading" aria-busy="true"></div>
-    <div class="scroll-progress" aria-hidden="true"></div>
+<body class="hero-dark">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <nav class="navbar padding">
-        <div class="nav-logo">
-            <a href="index.html">
-                <span class="portfolio-title">Portfolio</span>
-                <span class="linenav"></span>
-                <span class="year">2025</span>
-            </a>
+  <nav class="navbar padding" aria-label="Main">
+    <div class="nav-logo">
+      <a href="index.html">Ilian Bosserez <span class="year">©2026</span></a>
+      <span class="nav-status" aria-label="Current role">[ UI/UX designer @ Humix ]</span>
+      <span class="nav-status nav-time" aria-hidden="true" data-clock>BE --:--</span>
+    </div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="mobile-menu">
+      <li><button class="close-menu" aria-label="Close menu">&times;</button></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="Ilian-Bosserez-CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li class="nav-cta"><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-overlay" aria-hidden="true"></div>
+  </nav>
+
+  <header class="hero" data-hero>
+    <canvas data-marble aria-hidden="true"></canvas>
+    <div class="hero__inner padding">
+      <h1 class="hero__title">
+        <span class="line"><span>Ilian Bosserez</span></span>
+      </h1>
+      <p class="hero__role" data-reveal style="--d:.3s">UI/UX designer with a coding background</p>
+      <div class="hero__ctas" data-reveal style="--d:.45s">
+        <a href="#contact" class="btn btn--light btn--lg">Say hello
+          <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </a>
+        <div class="hero__aside"><p class="hero__note">Not a Pensieve, just a shader I wrote</p><button type="button" class="motion-btn" data-motion-toggle="hero" aria-pressed="false" aria-label="Pause background animation"><svg class="motion-btn__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="motion-btn__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="about padding" aria-label="About">
+      <div class="about__row">
+        <div class="about-photo" data-reveal>
+          <img src="img/opt/me.webp" alt="Portrait of Ilian Bosserez" width="866" height="1225" loading="lazy" decoding="async">
         </div>
-        <button class="burger" aria-label="Open menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="mobile-menu">
-            <li>
-                <button class="close-menu" aria-label="Close menu"
-                    style="background:none;border:0;font-size:2rem;line-height:1.2;position:absolute;top:24px;right:24px;z-index:1200;cursor:pointer;">&times;</button>
-            </li>
-            <li><a href="IlianBosserezCurriculumVitaeFinal.pdf" target="_blank" rel="noopener">Curriculum Vitae</a>
-            </li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#expertise">Expertise</a></li>
-            <li><a href="#contact">Contact</a></li>
+        <p class="explainer" id="explainer">I’m a UI/UX designer at Humix with a background in code. I’m at my best in concept design and interactive prototyping, turning rough ideas into something you can click, test and build on</p>
+      </div>    </section>
+
+    <section id="work" class="section padding">
+      <div class="section-label" data-reveal>
+        <h2>Projects</h2><span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="projects__grid">
+        <article class="card card--a" data-reveal="card">
+          <div class="media video-preview">
+            <a href="project-physio.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/physiothumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/physiotherapist-animation-prev.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>Website</span><span>UX &amp; UI</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-physio.html">Physiotherapist Brussels</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--b" data-reveal="card" style="--d:.08s">
+          <div class="media video-preview">
+            <a href="project-fynk.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/fynkthumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/fynkvideo.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>Social study app</span><span>Design &amp; build</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-fynk.html">FYNK</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--c" data-reveal="card">
+          <div class="media video-preview">
+            <a href="project-swear.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/swearthumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/swearvideo.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>3D sneaker store</span><span>Design &amp; build</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-swear.html">SWEAR</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--d" data-reveal="card" style="--d:.08s">
+          <div class="media video-preview">
+            <a href="project-respire.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/respirethumb.webp" alt="" width="837" height="1172" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/respire.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>Marketplace app</span><span>UX &amp; UI</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-respire.html">Respire</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--e" data-reveal="card">
+          <div class="media video-preview">
+            <a href="project-hoppin.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/hoppinthumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/hoppin.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>App rebrand</span><span>UX research &amp; UI</span><span>2024</span></div>
+          <div class="meta">
+            <h3><a href="project-hoppin.html">Hoppin</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--half" data-reveal="card">
+          <div class="media video-preview">
+            <a href="project-brainscoffee.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/brainsthumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/brainscoffeevideo.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>Creative brand</span><span>Branding &amp; web</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-brainscoffee.html">Brains Coffee</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card card--half" data-reveal="card" style="--d:.08s">
+          <div class="media video-preview">
+            <a href="project-blender.html" tabindex="-1" aria-hidden="true">
+              <img src="img/opt/blenderthumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="img/opt/blendersushi.mp4"></video>
+            </a>
+          </div>
+          <div class="card-tags"><span>3D &amp; motion</span><span>3D modelling</span><span>2025</span></div>
+          <div class="meta">
+            <h3><a href="project-blender.html">Blender Sushi Kiosk</a></h3>
+            <span class="meta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="expertise" class="section padding">
+      <div class="section-label" data-reveal>
+        <h2>Expertise</h2><span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="xp-grid">
+        <article class="xp xp--a" data-tone="light" data-reveal>
+          <div class="xp__bg"><img src="img/opt/xp-design.webp" alt="" width="1851" height="1234" loading="lazy" decoding="async" data-parallax></div>
+          <div class="xp__top">
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+          </div>
+          <div class="xp__body">
+            <h3 class="xp__title">Design systems &amp; accessibility</h3>
+            <p>Tokens, components and documentation that keep design and code in sync. Contrast, focus states and semantics are part of every component from the start</p>
+            <div class="xp__tags"><span>Design tokens</span><span>Components</span><span>WCAG</span></div>
+          </div>
+        </article>
+
+        <article class="xp xp--b" data-tone="dark" data-reveal style="--d:.1s">
+          <div class="xp__bg"><img src="img/opt/xp-development.webp" alt="" width="979" height="1476" loading="lazy" decoding="async" data-parallax></div>
+          <div class="xp__top">
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+          </div>
+          <div class="xp__body">
+            <h3 class="xp__title">Concept &amp; interactive prototyping</h3>
+            <p>From a rough idea to a clickable prototype in real code, with AI speeding up every step. Concepts get tested with users before anyone writes a spec</p>
+            <div class="xp__tags"><span>Concept design</span><span>Prototyping in code</span><span>Motion</span></div>
+          </div>
+        </article>
+
+        <article class="xp xp--c" data-tone="mid" data-reveal>
+          <div class="xp__bg"><img src="img/opt/xp-marketing.webp" alt="" width="1848" height="924" loading="lazy" decoding="async" data-parallax></div>
+          <div class="xp__top">
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></span>
+          </div>
+          <div class="xp__body">
+            <h3 class="xp__title">Product &amp; business</h3>
+            <p>My background in marketing and branding helps me link what users need to what the business needs, from positioning to content and conversion</p>
+            <div class="xp__tags"><span>Product thinking</span><span>Branding</span><span>Content architecture</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="ai" class="section ai padding" aria-labelledby="ai-title">
+      <div class="section-label" data-reveal>
+        <h2 id="ai-title">About me</h2><span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="bento">
+        <figure class="bento__card bento__photo ai__media" data-reveal>
+          <img src="img/opt/me.webp" alt="Portrait of Ilian Bosserez" width="866" height="1225" loading="lazy" decoding="async" data-parallax>
+        </figure>
+        <div class="bento__intro" data-reveal style="--d:.06s">
+          <p class="bento__hello">Hi, I’m Ilian<br><span class="muted">Nice to meet you</span></p>
+          <p class="bento__text">Outside of work you’ll find me watching films, gaming, doing sports or hanging out with friends and family. I love anything creative, and minimal, clean design most of all. If you couldn’t tell</p>
+          <p class="bento__focus"><span class="bento__label">Focus</span>Concept design, AI prototyping, design systems, accessibility and motion design</p>
+        </div>
+        <div class="bento__card bento__loc" data-reveal style="--d:.12s">
+          <p class="bento__label">Based in</p>
+          <p class="bento__big">Belgium</p>
+          <p class="bento__meta"><span class="bento__pulse" aria-hidden="true"></span><span data-clock-local>Brussels</span></p>
+          <p class="bento__foot">Designing at Humix</p>
+        </div>
+        <div class="bento__card bento__tools" data-reveal style="--d:.12s">
+          <div class="bento__head"><p class="bento__label">Toolbox</p><button type="button" class="motion-btn" data-motion-toggle="tools" aria-pressed="false" aria-label="Pause toolbox animation"><svg class="motion-btn__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="motion-btn__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
+          <div class="marquee">
+            <ul class="tools marquee__track"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v11l-7 7H5z"/><path d="M12 21v-7h7"/></svg>FigJam</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg>Miro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>VS Code</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg>Claude Code</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 2H22v20zM9.4 2H2v20zM12 9.4 16.7 22h-3.1l-1.4-3.5H8.8z"/></svg>Adobe</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.126 16.547c-1.5013-1.4881-1.5013-3.9009 0-5.389l4.0778-4.042c1.2692-1.258 3.205-1.4525 4.6803-.5836.4564.2687.4524.8852.077 1.2573-.3753.372-.988.34-1.4975.1923-.6524-.1891-1.386-.0287-1.9006.4813l-4.0777 4.0419a1.8935 1.8935 0 0 0 0 2.6945c.7506.744 1.9678.744 2.7184 0l8.1555-8.0836c1.5014-1.4882 3.9355-1.4882 5.437 0l4.0778 4.0418c1.5013 1.4881 1.5013 3.901 0 5.389-1.5014 1.4882-3.9356 1.4882-5.437 0l-1.3593-1.3472-1.699 1.684c-1.2692 1.258-3.205 1.4526-4.6804.5837-.4563-.2687-.4523-.8852-.077-1.2573.3754-.372.988-.34 1.4975-.1923.6524.1892 1.386.0287 1.9006-.4813l1.7476-1.7322c.724-.7175 1.8975-.7175 2.6214 0l1.4078 1.3954c.7507.744 1.9678.744 2.7186 0a1.8936 1.8936 0 0 0 0-2.6945l-4.0779-4.0419c-.7507-.744-1.9678-.744-2.7185 0L6.563 16.5471c-1.5014 1.4882-3.9356 1.4881-5.437 0"/></svg>Maze</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 16 2.3-6.7L19.5 11z"/></svg>Useberry</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365</li></ul>
+            <ul class="tools marquee__track" aria-hidden="true"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v11l-7 7H5z"/><path d="M12 21v-7h7"/></svg>FigJam</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg>Miro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>VS Code</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg>Claude Code</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 2H22v20zM9.4 2H2v20zM12 9.4 16.7 22h-3.1l-1.4-3.5H8.8z"/></svg>Adobe</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.126 16.547c-1.5013-1.4881-1.5013-3.9009 0-5.389l4.0778-4.042c1.2692-1.258 3.205-1.4525 4.6803-.5836.4564.2687.4524.8852.077 1.2573-.3753.372-.988.34-1.4975.1923-.6524-.1891-1.386-.0287-1.9006.4813l-4.0777 4.0419a1.8935 1.8935 0 0 0 0 2.6945c.7506.744 1.9678.744 2.7184 0l8.1555-8.0836c1.5014-1.4882 3.9355-1.4882 5.437 0l4.0778 4.0418c1.5013 1.4881 1.5013 3.901 0 5.389-1.5014 1.4882-3.9356 1.4882-5.437 0l-1.3593-1.3472-1.699 1.684c-1.2692 1.258-3.205 1.4526-4.6804.5837-.4563-.2687-.4523-.8852-.077-1.2573.3754-.372.988-.34 1.4975-.1923.6524.1892 1.386.0287 1.9006-.4813l1.7476-1.7322c.724-.7175 1.8975-.7175 2.6214 0l1.4078 1.3954c.7507.744 1.9678.744 2.7186 0a1.8936 1.8936 0 0 0 0-2.6945l-4.0779-4.0419c-.7507-.744-1.9678-.744-2.7185 0L6.563 16.5471c-1.5014 1.4882-3.9356 1.4881-5.437 0"/></svg>Maze</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 16 2.3-6.7L19.5 11z"/></svg>Useberry</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365</li></ul>
+          </div>
+          <div class="marquee marquee--rev">
+            <ul class="tools marquee__track" aria-hidden="true"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v11l-7 7H5z"/><path d="M12 21v-7h7"/></svg>FigJam</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg>Miro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>VS Code</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg>Claude Code</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 2H22v20zM9.4 2H2v20zM12 9.4 16.7 22h-3.1l-1.4-3.5H8.8z"/></svg>Adobe</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.126 16.547c-1.5013-1.4881-1.5013-3.9009 0-5.389l4.0778-4.042c1.2692-1.258 3.205-1.4525 4.6803-.5836.4564.2687.4524.8852.077 1.2573-.3753.372-.988.34-1.4975.1923-.6524-.1891-1.386-.0287-1.9006.4813l-4.0777 4.0419a1.8935 1.8935 0 0 0 0 2.6945c.7506.744 1.9678.744 2.7184 0l8.1555-8.0836c1.5014-1.4882 3.9355-1.4882 5.437 0l4.0778 4.0418c1.5013 1.4881 1.5013 3.901 0 5.389-1.5014 1.4882-3.9356 1.4882-5.437 0l-1.3593-1.3472-1.699 1.684c-1.2692 1.258-3.205 1.4526-4.6804.5837-.4563-.2687-.4523-.8852-.077-1.2573.3754-.372.988-.34 1.4975-.1923.6524.1892 1.386.0287 1.9006-.4813l1.7476-1.7322c.724-.7175 1.8975-.7175 2.6214 0l1.4078 1.3954c.7507.744 1.9678.744 2.7186 0a1.8936 1.8936 0 0 0 0-2.6945l-4.0779-4.0419c-.7507-.744-1.9678-.744-2.7185 0L6.563 16.5471c-1.5014 1.4882-3.9356 1.4881-5.437 0"/></svg>Maze</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 16 2.3-6.7L19.5 11z"/></svg>Useberry</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365</li></ul>
+            <ul class="tools marquee__track" aria-hidden="true"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v11l-7 7H5z"/><path d="M12 21v-7h7"/></svg>FigJam</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg>Miro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>VS Code</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg>Claude Code</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 2H22v20zM9.4 2H2v20zM12 9.4 16.7 22h-3.1l-1.4-3.5H8.8z"/></svg>Adobe</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.126 16.547c-1.5013-1.4881-1.5013-3.9009 0-5.389l4.0778-4.042c1.2692-1.258 3.205-1.4525 4.6803-.5836.4564.2687.4524.8852.077 1.2573-.3753.372-.988.34-1.4975.1923-.6524-.1891-1.386-.0287-1.9006.4813l-4.0777 4.0419a1.8935 1.8935 0 0 0 0 2.6945c.7506.744 1.9678.744 2.7184 0l8.1555-8.0836c1.5014-1.4882 3.9355-1.4882 5.437 0l4.0778 4.0418c1.5013 1.4881 1.5013 3.901 0 5.389-1.5014 1.4882-3.9356 1.4882-5.437 0l-1.3593-1.3472-1.699 1.684c-1.2692 1.258-3.205 1.4526-4.6804.5837-.4563-.2687-.4523-.8852-.077-1.2573.3754-.372.988-.34 1.4975-.1923.6524.1892 1.386.0287 1.9006-.4813l1.7476-1.7322c.724-.7175 1.8975-.7175 2.6214 0l1.4078 1.3954c.7507.744 1.9678.744 2.7186 0a1.8936 1.8936 0 0 0 0-2.6945l-4.0779-4.0419c-.7507-.744-1.9678-.744-2.7185 0L6.563 16.5471c-1.5014 1.4882-3.9356 1.4881-5.437 0"/></svg>Maze</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 16 2.3-6.7L19.5 11z"/></svg>Useberry</li><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="about__block">
+        <div class="about__ai" data-reveal>
+          <p class="ai__kicker">What’s inspiring me now</p>
+          <h3 class="ai__title">AI doesn’t replace designers<br><span class="muted">It lets one designer do more</span></h3>
+          <p class="ai__lead">AI is one of the biggest shifts in design right now, so I want to be clear about where I stand. For me it is the chance to be more than a UI designer. I use it to research faster, explore more concepts and build prototypes in real code, so my focus shifts from pushing pixels to solving the right problem</p>
+        </div>
+        <ul class="ai__points">
+          <li data-reveal style="--d:0s"><span class="ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6 3h12l4 6-10 13L2 9Z"/><path pathLength="1" d="M11 3 8 9l4 13 4-13-3-6"/><path pathLength="1" d="M2 9h20"/></svg></span><h3>Same quality</h3><p>Craft, accessibility and judgment stay with me. AI does the heavy lifting, I make the calls</p></li>
+          <li data-reveal style="--d:.08s"><span class="ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h3>Faster delivery</h3><p>Concepts that used to take a week of static screens are clickable in a day</p></li>
+          <li data-reveal style="--d:.16s"><span class="ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="m12 2 10 5-10 5L2 7z"/><path pathLength="1" d="m2 12 10 5 10-5"/><path pathLength="1" d="m2 17 10 5 10-5"/></svg></span><h3>Broader skills</h3><p>Research, copy, prototyping and frontend become part of my design process instead of hand-offs</p></li>
         </ul>
-        <!-- scrim behind the panel -->
-        <div class="nav-overlay" aria-hidden="true"></div>
-    </nav>
+      </div>
+      <p class="ai__aside" data-reveal>With great tools comes great responsibility</p>
+    </section>
 
-    <header class="hero">
-        <div class="blobs">
-            <div class="blob blob1"></div>
-            <div class="blob blob2"></div>
-            <div class="blob blob3"></div>
-            <div class="blob blob4"></div>
-        </div>
-        <div class="container">
-            <div class="herotext">
-                <h1>ILIAN BOSSEREZ</h1>
-                <p class="subtitle">Product designer/developer</p>
-            </div>
-            <a href="#contact" class="btn btn--pill">
-                <span class="pill__icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17L17 7"></path>
-                        <path d="M7 7h10v10"></path>
-                    </svg>
-                </span>
-                <span>Hire</span>
-            </a>
-        </div>
-    </header>
+  </main>
 
-    <main>
-        <section class="explainer-wrap padding">
-            <div class="about-photo">
-                <img src="img/ME.jpg" alt="Ilian Bosserez" loading="lazy" decoding="async" />
-            </div>
-            <h2 class="explainer" id="explainer">
-                I design digital products at the crossroads of UI/UX, frontend, and marketing. Basically, I speak both
-                “pixels” and “business.”
-            </h2>
-        </section>
-        <section id="work" class="projects padding ">
-            <div class="newsection section-space">
-                <p>Projects</p>
-                <div class="linebody animate "></div>
-            </div>
-            <section id="work" class="projects">
-                <div class="projects__grid">
-
-                    <!-- A — Physiotherapist Brussels Website (NEW, first, top-left) -->
-                    <article class="card card--a card--physio">
-                         <div class="media video-preview" data-thumb="thumbA" data-video="videoA">
-                          <a id="thumbA" class="thumb" href="project-physio.html">
-                            <img src="img/physiothumb.png" alt="Physiotherapist Brussels Website — Accessible UX" loading="lazy">
-                          </a>
-                          <a id="videoA-link" class="video-link" href="project-physio.html">
-                            <video id="videoA" class="preview-video" muted loop playsinline>
-                              <source src="img/physiotherapist-animation-prev.mp4" type="video/mp4">
-                            </video>
-                          </a>
-                        </div>
-                        <div class="card-tags">
-                          <span class="tag--new">New</span>
-                          <span>Accessibility</span><span>UX</span><span>Frontend</span><span>Healthcare</span>
-                        </div>
-                        <div class="meta"><span class="line"></span>
-                          <p>Physiotherapist Brussels Website — 2025</p>
-                        </div>
-                    </article>
-
-                    <!-- B — FYNK (moves to right column) -->
-                    <article class="card card--b">
-                        <div class="media video-preview" data-thumb="thumbA" data-video="videoA">
-                          <a id="thumbA" class="thumb" href="project-fynk.html">
-                            <img src="img/fynkthumb.png" alt="FYNK" loading="lazy">
-                          </a>
-                          <a id="videoA-link" class="video-link" href="project-fynk.html">
-                            <video id="videoA" class="preview-video" muted loop playsinline>
-                              <source src="img/fynkvideo.mp4" type="video/mp4">
-                            </video>
-                          </a>
-                        </div>
-                        <div class="card-tags">
-                          <span>UI/UX</span><span>App Development</span><span>Concept thinking</span>
-                          <span>Prototyping</span><span>Branding</span>
-                        </div>
-                        <div class="meta"><span class="line"></span>
-                          <p>FYNK – social study app</p>
-                        </div>
-                    </article>
-
-                    <!-- C — SWEAR (3D Sneakerstore) -->
-                    <article class="card card--c">
-                        <div class="media video-preview" data-thumb="thumbC" data-video="videoC">
-                            <a id="thumbC" class="thumb" href="project-swear.html">
-                                <img src="img/swearthumb.png" alt="SWEAR" loading="lazy">
-                            </a>
-                            <a id="videoC-link" class="video-link" href="project-swear.html">
-                                <video id="videoC" class="preview-video" muted loop playsinline>
-                                    <source src="img/swearvideo.mp4" type="video/mp4">
-                                </video>
-                            </a>
-                        </div>
-                        <div class="card-tags">
-                            <span>Frontend</span>
-                            <span>Backend</span>
-                            <span>Three.js</span>
-                            <span>Vue.js</span>
-                            <span>Configurator</span>
-                        </div>
-                        <div class="meta"><span class="line"></span>
-                            <p>SWEAR – 3D sneakerstore</p>
-                        </div>
-                    </article>
-
-                    <!-- D — RESPIRE -->
-                    <article class="card card--d">
-                        <div class="media video-preview" data-thumb="thumbD" data-video="videoD">
-                            <a id="thumbD" class="thumb" href="project-respire.html">
-                                <img src="img/respirethumb.png" alt="RESPIRE" loading="lazy">
-                            </a>
-                            <a id="videoD-link" class="video-link" href="project-respire.html">
-                                <video id="videoD" class="preview-video" muted loop playsinline>
-                                    <source src="img/respire.mp4" type="video/mp4">
-                                </video>
-                            </a>
-                        </div>
-                        <div class="card-tags">
-                            <span>UI/UX</span>
-                            <span>Visual design</span>
-                            <span>Prototyping</span>
-                            <span>Marketplace</span>
-                        </div>
-                        <div class="meta"><span class="line"></span>
-                            <p>RESPIRE</p>
-                        </div>
-                    </article>
-
-                    <!-- E — HOPPIN -->
-                    <article class="card card--e">
-                        <div class="media video-preview" data-thumb="thumbE" data-video="videoE">
-                            <a id="thumbE" class="thumb" href="project-hoppin.html">
-                                <img src="img/hoppinthumb.png" alt="HOPPIN">
-                            </a>
-                            <a id="videoE-link" class="video-link" href="project-hoppin.html">
-                                <video id="videoE" class="preview-video" muted loop playsinline>
-                                    <source src="img/hoppin.mp4" type="video/mp4">
-                                </video>
-                            </a>
-                        </div>
-                        <div class="card-tags">
-                            <span>UI/UX</span>
-                            <span>Wireframes</span>
-                            <span>Mobile app</span>
-                            <span>Accessibility</span>
-                        </div>
-                        <div class="meta"><span class="line"></span>
-                            <p>HOPPIN</p>
-                        </div>
-                    </article>
-
-                    <!-- Final row: Brains + Blender side-by-side -->
-                    <article class="card card--half card--brains">
-                      <div class="media video-preview" data-thumb="thumbBrains" data-video="videoBrains">
-                        <a id="thumbBrains" class="thumb" href="project-brainscoffee.html">
-                          <img src="img/brainsthumb.png" alt="Brains Coffee" loading="lazy">
-                        </a>
-                        <a id="videoBrains-link" class="video-link" href="project-brainscoffee.html">
-                          <video id="videoBrains" class="preview-video" muted loop playsinline>
-                            <source src="img/brainscoffeevideo.mp4" type="video/mp4">
-                          </video>
-                        </a>
-                      </div>
-                      <div class="card-tags">
-                        <span>Brand Identity</span><span>Packaging</span><span>Landing Page</span><span>Figma</span>
-                      </div>
-                      <div class="meta"><span class="line"></span>
-                        <p>Brains Coffee — creative brand</p>
-                      </div>
-                    </article>
-
-                    <article class="card card--half card--blender">
-                      <div class="media video-preview" data-thumb="thumbBL" data-video="videoBL">
-                        <a id="thumbBL" class="thumb" href="project-blender.html">
-                          <img src="img/blenderthumb.png" alt="Blender Sushi Kiosk" loading="lazy">
-                        </a>
-                        <a id="videoBL-link" class="video-link" href="project-blender.html">
-                          <video id="videoBL" class="preview-video" muted loop playsinline>
-                            <source src="img/blendersushi.mp4" type="video/mp4">
-                          </video>
-                        </a>
-                      </div>
-                      <div class="card-tags">
-                        <span>Blender</span><span>Modeling</span><span>Lighting</span><span>Motion design</span>
-                      </div>
-                      <div class="meta"><span class="line"></span>
-                        <p>Blender Sushi Kiosk</p>
-                      </div>
-                    </article>
-
-                </div>
-            </section>
-        </section>
-        <section id="expertise" class="expertise padding">
-            <div class="newsection section-space">
-                <p>Expertise</p>
-                <div class="linebody js-animate-line"></div>
-            </div>
-
-            <div class="xp-grid">
-                <!-- A — DESIGN -->
-                <article class="xp xp--a" data-tone="light" data-parallax="220">
-                    <div class="xp__bg">
-                        <img src="img/xp-design.png" alt="" loading="lazy" decoding="async">
-                    </div>
-                    <header class="xp__head">
-                        <h3 class="xp__title">Design</h3>
-                    </header>
-                    <div class="xp__icon"><i class="fa-solid fa-pen-nib"></i></div>
-                    <div class="xp__body">
-                        <p>I design clear and user-friendly digital products and brand identities, with experience in
-                            UI/UX, graphic design, and web design using tools like Figma and Adobe Creative Suite.</p>
-                        <div class="xp__tags">
-                            <span>UI/UX</span><span>Graphic Design</span><span>Brand Design</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- B — DEVELOPMENT -->
-                <article class="xp xp--b" data-tone="dark" data-parallax="320">
-                    <div class="xp__bg">
-                        <img src="img/xp-development.png" alt="" loading="lazy" decoding="async">
-                    </div>
-                    <header class="xp__head">
-                        <h3 class="xp__title">Development</h3>
-                    </header>
-                    <div class="xp__icon"><i class="fa-solid fa-code"></i></div>
-                    <div class="xp__body">
-                        <p>I build modern web and mobile applications with clean code and a focus on performance,
-                            accessibility, and engaging interactions such as animations and micro-interactions.</p>
-                        <div class="xp__tags">
-                            <span>Frontend</span><span>Backend</span><span>Interactions</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- C — MARKETING -->
-                <article class="xp xp--c" data-tone="mid" data-parallax="260">
-                    <div class="xp__bg">
-                        <img src="img/xp-marketing.png" alt="" loading="lazy" decoding="async">
-                    </div>
-                    <header class="xp__head">
-                        <h3 class="xp__title">Marketing &amp; Business</h3>
-                    </header>
-                    <div class="xp__icon"><i class="fa-solid fa-lightbulb"></i></div>
-                    <div class="xp__body">
-                        <p>I support businesses with digital marketing and branding, focusing on campaign development,
-                            brand positioning, and content architecture.</p>
-                        <div class="xp__tags">
-                            <span>Digital Marketing</span><span>Campaigns</span><span>Content Architecture</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-    </main>
-    <footer id="contact" class="footer padding">
-        <!-- label + line (reuse .newsection / .linebody) -->
-        <div class="newsection">
-            <p>Contact</p>
-            <div class="linebody js-animate-line"></div>
-        </div>
-
-        <!-- main row: giant title + CTA -->
+  <footer id="contact" class="footer padding">
+    <div class="section-label" data-reveal>
+      <h2>Contact</h2><span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__card" data-reveal>
+        <canvas class="footer__shader" data-marble-still aria-hidden="true"></canvas>
+        <p class="footer__title">Say hello<br><span class="muted">or talk design</span></p>
         <div class="footer__row">
-            <h2 class="footer__title">Let's Work</h2>
-
-            <a class="btn btn--pill footer__cta" href="mailto:il.bosserez@gmail.com">
-                <span class="pill__icon" aria-hidden="true">
-                    <!-- arrow up-right in circle -->
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17L17 7"></path>
-                        <path d="M7 7h10v10"></path>
-                    </svg>
-                </span>
-                <span>Mail me</span>
+          <p>Always happy to talk design systems, accessibility or AI prototyping</p>
+          <div class="footer__links">
+            <a class="btn btn--light" href="mailto:il.bosserez@gmail.com">Mail me
+              <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-        </div>
-
-        <!-- note (avatar + sentence) -->
-        <div class="footer__note">
-            <a href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener" aria-label="LinkedIn"
-                style="display:inline-flex;align-items:center;gap:0.5em;text-decoration:none;">
-                <i class="fa-brands fa-linkedin" style="font-size:2rem;color:#0077b5;border-radius:8px;"></i>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener">LinkedIn
+              <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-            <p>Always happy to chat. Tell me what you’re building.</p>
+          </div>
         </div>
-
-        <!-- thin rule + copyright -->
-
-        <div class="footer__copy">
-            <span>2025</span>
-            <span class="dot">•</span>
-            <span>Ilian Bosserez</span>
-            <div class="linebody js-animate-line"></div>
-        </div>
-
-
-    </footer>
-
-    <!-- Minimal page transition curtain -->
-    <div class="page-transition" aria-hidden="true"></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="script.js"></script>
+      </div>
+    </div>
+    <div class="footer__cols">
+      <div>
+        
+        <p class="footer__sub">UI/UX designer at Humix<br>Design systems, accessibility, AI prototyping</p>
+      </div>
+      <nav aria-label="Sitemap">
+        <h3>Sitemap</h3>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="Ilian-Bosserez-CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+      <div>
+        <h3>Socials</h3>
+        <a href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <a href="mailto:il.bosserez@gmail.com">il.bosserez@gmail.com</a>
+      </div>
+    </div>
+    <p class="footer__wordmark" aria-hidden="true" data-reveal><span>Ilian Bosserez</span></p>
+    <div class="footer__copy">
+      <span>© 2026 Ilian Bosserez</span>
+      <span class="footer__credits">Written, directed and built by Ilian</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 
 </html>

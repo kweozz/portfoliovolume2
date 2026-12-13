@@ -2,100 +2,88 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Respire — Case</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respire: Marketplace App | Ilian Bosserez</title>
+  <meta name="description" content="Respire is a platform designed to encourage the sharing and discovery of second-hand outfits, with a focus on style and community engagement. The…">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://ilianbosserez.com/project-respire.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Respire: Marketplace App | Ilian Bosserez">
+  <meta property="og:description" content="Respire is a platform designed to encourage the sharing and discovery of second-hand outfits, with a focus on style and community engagement. The…">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-    <!-- Your main stylesheet -->
-    <link rel="stylesheet" href="style.css" />
-    <!-- Case / project styles -->
-    <link rel="stylesheet" href="work.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="work.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body class="case-page">
-  <div id="site-loader" class="site-loader" aria-label="Loading" aria-busy="true"></div>
-    <!-- ...rest of your content... -->
-    <!-- Top progress (already in your site – optional) -->
-    <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navbar -->
-    <nav class="navbar padding ">
-        <div class="nav-logo">
-            <a href="index.html">
-                <span class="portfolio-title">Portfolio</span>
-                <span class="linenav"></span>
-                <span class="year">2025</span>
-            </a>
-        </div>
-        <button class="burger" aria-label="Open menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="mobile-menu">
-            <li><button class="close-menu" aria-label="Close menu">&times;</button></li>
-            <li><a href="IlianBosserezCurriculumVitaeFinal.pdf" target="_blank" rel="noopener">Curriculum Vitae</a>
-            </li>
-            <li><a href="index.html#work">Work</a></li>
-            <li><a href="index.html#expertise">Expertise</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-        </ul>
-        <div class="nav-overlay" aria-hidden="true"></div>
-    </nav>
+  <nav class="navbar padding" aria-label="Main">
+    <div class="nav-logo">
+      <a href="index.html">Ilian Bosserez <span class="year">©2026</span></a>
+      <span class="nav-status" aria-label="Current role">[ UI/UX designer @ Humix ]</span>
+      <span class="nav-status nav-time" aria-hidden="true" data-clock>BE --:--</span>
+    </div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="mobile-menu">
+      <li><button class="close-menu" aria-label="Close menu">&times;</button></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#expertise">Expertise</a></li>
+      <li><a href="Ilian-Bosserez-CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li class="nav-cta"><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-overlay" aria-hidden="true"></div>
+  </nav>
 
-    <!-- HERO -->
-    <header class="case-hero">
-      <div class="case padding">
-        <figure class="case-hero__media">
-          <div class="case-nav">
-            <a class="wako-btn wako-btn--ghost no-arrow" href="index.html" aria-label="Back to home">
-              <span class="wb-inner"><span class="wb-label">← Home</span></span>
-              <span class="wb-fill"></span>
-            </a>
-          </div>
-          <img src="img/Mockup.jpg" alt="Respire hero" loading="eager" decoding="async" fetchpriority="high" />
-          <figcaption class="case-hero__caption">
-            <h1>Respire: <span class="soft-break">Marketplace App</span></h1>
-            <p class="subtitle">A fresh take on second-hand shopping</p>
-          </figcaption>
-        </figure>
-      </div>
-    </header>
+  <header class="case-hero padding">
+    <a class="back-link" href="index.html#work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+    <div class="case-hero__head">
+      <h1>Respire: <span class="soft-break">Marketplace App</span></h1>
+      <p class="subtitle">A fresh take on second-hand shopping</p>
+    </div>
+    <figure class="case-hero__media">
+      <img src="img/opt/mockup.webp" alt="Respire hero" width="1725" height="1006" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
 
-    <main>
-        <!-- Explainer -->
-        <section class="explainer-wrap padding explainer-flex">
-            <div class="explainer" id="explainer">
-                Respire is a platform designed to encourage the sharing and discovery of second-hand outfits, with a
+  <main id="main">
+    <section class="explainer-wrap padding">
+      <span class="eyebrow">Overview</span>
+            <p class="explainer" data-reveal>Respire is a platform designed to encourage the sharing and discovery of second-hand outfits, with a
                 focus on style and community engagement. The platform distinguishes itself by allowing users to share
                 their outfits and express their personal style without necessarily buying or selling items, making it
-                more than just a marketplace.
-            </div>
-            <div class="explainer-cta">
+                more than just a marketplace.</p>
+            <div class="explainer-cta" data-reveal style="--d:.1s">
                 <a class="wako-btn wako-btn--solid has-arrow"
                     href="https://www.figma.com/design/T3oxiZitmf2KdoAEfKaHhm/Respire?node-id=1-113&t=VowcND1IC6T4AaVt-1"
                     target="_blank" rel="noopener">
                     <span class="wb-inner">
-                        <span class="wb-label"><i class="fa-brands fa-figma"></i> Figma</span>
-                        <span class="wb-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="wb-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg> Figma</span>
+                        <span class="wb-arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     </span>
                     <span class="wb-fill"></span>
                 </a>
             </div>
         </section>
 
-        <!-- Info grid -->
-        <section class="case-info padding">
-            <div class="case-info__row">
+    <section class="case-info padding">
+            <div class="case-info__row" data-reveal>
                 <div class="case-info__label">Year</div>
                 <div class="case-info__value">2025</div>
             </div>
-            <div class="case-info__row">
+            <div class="case-info__row" data-reveal>
                 <div class="case-info__label">Deliverables</div>
                 <div class="case-info__value">
                     Branding & logo<br>
@@ -106,7 +94,7 @@
                     Website Development<br>
                 </div>
             </div>
-            <div class="case-info__row">
+            <div class="case-info__row" data-reveal>
                 <div class="case-info__label">Stack</div>
                 <div class="case-info__value case-info__tags">
                     <span>Figma</span>
@@ -116,7 +104,7 @@
                     <span>Web</span>
                 </div>
             </div>
-            <div class="case-info__row">
+            <div class="case-info__row" data-reveal>
                 <div class="case-info__label">Features</div>
                 <div class="case-info__value">
                     Clean, modern UI<br>
@@ -129,80 +117,87 @@
             </div>
         </section>
 
-        <!-- Cards Parallax (Olivier-style) -->
-        <section class="olc padding" data-olc-cards>
+    <section class="olc padding" data-olc-cards>
             <div class="olc__main">
                 <div class="olc__card-container">
-                    <figure class="olc__card"><video src="img/respireblender.mp4" alt="respire blender Video" autoplay
-                            muted loop playsinline></video></figure>
+                    <figure class="olc__card"><video data-src="img/opt/respireblender.mp4" data-autoplay muted loop playsinline preload="none" aria-label="respire blender Video"></video></figure>
                 </div>
 
                 <div class="olc__card-container">
-                    <figure class="olc__card"><video src="img/desktop.mp4" alt="respire" autoplay muted loop
-                            playsinline></video></figure>
+                    <figure class="olc__card"><video data-src="img/opt/desktop.mp4" data-autoplay muted loop playsinline preload="none" aria-label="respire"></video></figure>
                 </div>
 
                 <div class="olc__card-container">
-                    <figure class="olc__card"><img src="img/Mockup.jpg" alt="Respire Brand Sheet"></figure>
+                    <figure class="olc__card"><img src="img/opt/mockup.webp" alt="Respire Brand Sheet" width="1725" height="1006" loading="lazy" decoding="async"></figure>
                 </div>
                 <div class="olc__card-container">
-                    <figure class="olc__card"><img src="img/flowchart.png" alt="Respire App Thumbnail"></figure>
+                    <figure class="olc__card"><img src="img/opt/flowchart.webp" alt="Respire App Thumbnail" width="1301" height="976" loading="lazy" decoding="async"></figure>
                 </div>
             </div>
         </section>
 
-        <!-- Enjoy More Section -->
-        <section class="enjoy-more padding">
+    <section class="enjoy-more padding">
+      <span class="eyebrow">Next up</span>
+      <div>
+        <div>
           <h3>Enjoyed it?</h3>
-          <p>Explore more projects!</p>
-          <a id="nextProjectLink" class="wako-btn wako-btn--solid has-arrow" href="project-hoppin.html">
-            <span class="wb-inner">
-              <span class="wb-label">Next project</span>
-              <span class="wb-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </span>
-            <span class="wb-fill"></span>
-          </a>
-        </section>
+          <p>There’s more where that came from.</p>
+        </div>
+        <a id="nextProjectLink" class="btn" href="index.html#work">Next project
+          <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-        <!-- Footer (reuse) -->
-        <footer id="contact" class="footer padding">
-            <div class="newsection">
-                <p>Contact</p>
-                <div class="linebody js-animate-line"></div>
-            </div>
-            <div class="footer__row">
-                <h2 class="footer__title">Let’s Work</h2>
-                <a class="btn btn--pill footer__cta" href="mailto:il.bosserez@gmail.com">
-                    <span class="pill__icon" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M7 17L17 7"></path>
-                            <path d="M7 7h10v10"></path>
-                        </svg>
-                    </span>
-                    <span>Mail me</span>
-                </a>
-            </div>
-         <div class="footer__note">
-                <a href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display:inline-flex;align-items:center;gap:0.5em;text-decoration:none;">
-                    <i class="fa-brands fa-linkedin" style="font-size:2rem;color:#0077b5;border-radius:8px;"></i>
-                </a>
-                <p>Always happy to chat. Tell me what you’re building.</p>
-            </div>
-
-            </div>
-            <div class="footer__copy">
-                <span>2025</span><span class="dot">•</span><span>Ilian Bosserez</span>
-                <div class="linebody js-animate-line" style="margin-left:auto;"></div>
-            </div>
-        </footer>
-
-        <!-- Transition (already in your site) -->
-        <div class="page-transition" aria-hidden="true"></div>
-
-        <!-- GSAP + your main script -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-        <script src="script.js"></script>
-    </main>
+  <footer id="contact" class="footer padding">
+    <div class="section-label" data-reveal>
+      <h2>Contact</h2><span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__card" data-reveal>
+        <canvas class="footer__shader" data-marble-still aria-hidden="true"></canvas>
+        <p class="footer__title">Say hello<br><span class="muted">or talk design</span></p>
+        <div class="footer__row">
+          <p>Always happy to talk design systems, accessibility or AI prototyping</p>
+          <div class="footer__links">
+            <a class="btn btn--light" href="mailto:il.bosserez@gmail.com">Mail me
+              <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener">LinkedIn
+              <span class="btn__arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__cols">
+      <div>
+        
+        <p class="footer__sub">UI/UX designer at Humix<br>Design systems, accessibility, AI prototyping</p>
+      </div>
+      <nav aria-label="Sitemap">
+        <h3>Sitemap</h3>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="Ilian-Bosserez-CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+      <div>
+        <h3>Socials</h3>
+        <a href="https://www.linkedin.com/in/ilian-bosserez/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <a href="mailto:il.bosserez@gmail.com">il.bosserez@gmail.com</a>
+      </div>
+    </div>
+    <p class="footer__wordmark" aria-hidden="true" data-reveal><span>Ilian Bosserez</span></p>
+    <div class="footer__copy">
+      <span>© 2026 Ilian Bosserez</span>
+      <span class="footer__credits">Written, directed and built by Ilian</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
+
+</html>
