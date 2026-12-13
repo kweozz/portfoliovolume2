@@ -348,6 +348,7 @@
   if (burger && panel && scrim) {
     const setOpen = open => {
       if (lenis) open ? lenis.stop() : lenis.start();
+      if (open) document.querySelector('.navbar')?.classList.remove('is-hidden'); // a transformed nav would trap the fixed panel
       burger.classList.toggle('open', open);
       panel.classList.toggle('open', open);
       scrim.classList.toggle('show', open);
