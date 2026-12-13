@@ -363,13 +363,4 @@
     addEventListener('resize', () => { if (innerWidth > 800) setOpen(false); });
   }
 
-  /* ---------- Case pages: next project (homepage order) ---------- */
-  if (document.body.classList.contains('case-page')) {
-    const order = ['project-physio.html', 'project-fynk.html', 'project-swear.html', 'project-respire.html',
-      'project-hoppin.html', 'project-brainscoffee.html', 'project-blender.html'];
-    const current = location.pathname.split('/').pop().toLowerCase() || '';
-    const i = order.findIndex(p => current === p || current + '.html' === p);
-    const next = document.getElementById('nextProjectLink');
-    if (i > -1 && next) next.href = order[(i + 1) % order.length];
-  }
 })();
