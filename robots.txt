@@ -3,4 +3,4 @@ Allow: /
 Disallow: /_moodboard.html
 Disallow: /_template-concept.html
 
-Sitemap: https://ilianbosserez.com/sitemap.xml
+Sitemap: https://www.ilianbosserez.com/sitemap.xml
