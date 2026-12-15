@@ -48,7 +48,7 @@
 /* title intro */
 .case-hero__head h1, .case-hero__head .subtitle { animation: fade-up 1s var(--ease-out) both; }
 .case-hero__head .subtitle { animation-delay: .12s; }
-@keyframes fade-up { from { opacity: 0; translate: 0 24px; filter: blur(6px); } }
+@keyframes fade-up { from { opacity: 0; translate: 0 12px; } }
 
 /* ---------- Intro + links ---------- */
 .explainer-wrap {

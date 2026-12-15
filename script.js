@@ -41,7 +41,7 @@
       entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     revealEls.forEach(el => io.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('is-in'));
@@ -234,7 +234,8 @@
       queued = false;
       const vh = innerHeight;
       live.forEach(img => {
-        const r = img.parentElement.getBoundingClientRect();
+        const box = img.parentElement.tagName === "PICTURE" ? img.parentElement.parentElement : img.parentElement;
+        const r = box.getBoundingClientRect();
         const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 … 1
         img.style.transform = `translate3d(0, ${(p * 11).toFixed(2)}%, 0)`;
       });
