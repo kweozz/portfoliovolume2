@@ -42,7 +42,13 @@
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
     }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
-    revealEls.forEach(el => io.observe(el));
+    // Project cards wait until they are really in view, so the wipe is seen instead of finishing below the fold
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    revealEls.forEach(el => (el.dataset.reveal === 'card' ? cio : io).observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('is-in'));
   }

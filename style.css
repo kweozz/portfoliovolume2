@@ -1073,3 +1073,12 @@ picture { display: contents; }
   .about__ai .ai__lead { grid-column: 2; max-width: none; }
   .about__ai .ai__lead:first-of-type { margin-top: 0; }
 }
+
+/* Current role as a soft pill instead of a mono [ code ] label */
+.nav-status.nav-tag {
+  display: inline-flex; align-items: center; gap: 8px; align-self: center;
+  padding: 4px 12px 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font-family: inherit; font-size: .8rem; letter-spacing: 0; text-transform: none;
+}
+.nav-tag__dot { width: 6px; height: 6px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52, 199, 89, .18); }
+.hero-dark .navbar:not(.scrolled) .nav-tag { border-color: rgba(255, 255, 255, .2); }
