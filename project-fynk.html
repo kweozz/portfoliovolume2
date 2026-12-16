@@ -62,8 +62,7 @@
   <main id="main">
     <section class="explainer-wrap padding">
       <span class="eyebrow">Overview</span>
-      <p class="explainer" data-reveal>Fynk helps students beat distraction with science-backed focus sessions, a light XP system (streaks, levels,
-        boosters), and a small social nudge. Minimal UI, fast onboarding, and friendly motion.</p>
+      <p class="explainer" data-reveal>A focus coach for teenagers who struggle to start studying. Science-based focus sessions, light gamification and friendly social motivation in one app.</p>
       <div class="explainer-cta" data-reveal style="--d:.1s">
         <a class="wako-btn wako-btn--solid has-arrow" href="https://github.com/kweozz/fynk-app-2025" target="_blank" rel="noopener">
           <span class="wb-inner">
@@ -83,79 +82,104 @@
     </section>
 
     <section class="case-info padding">
-      <div class="case-info__row" data-reveal>
-        <div class="case-info__label">Year</div>
-        <div class="case-info__value">2025</div>
-      </div>
-      <div class="case-info__row" data-reveal>
-        <div class="case-info__label">Deliverables</div>
-        <div class="case-info__value">
-          Branding & logo<br>
-          Design System<br>
-          Website Design<br>
-          Figma Prototype<br>
-          Full stack App Development
+      <div class="case-info__row" data-reveal><div class="case-info__label">Role</div><div class="case-info__value">Lead UX/UI designer: concept, visual identity, design system, wireframes, high-fidelity prototypes and front-end support</div></div>
+      <div class="case-info__row" data-reveal><div class="case-info__label">Team</div><div class="case-info__value">3 students, final project Digital Experience Design</div></div>
+      <div class="case-info__row" data-reveal><div class="case-info__label">Skills</div><div class="case-info__value case-info__tags"><span>User research</span><span>Usability testing</span><span>User flows</span><span>Wireframing</span><span>Prototyping</span><span>Design system</span><span>Branding</span></div></div>
+      <div class="case-info__row" data-reveal><div class="case-info__label">Tools</div><div class="case-info__value case-info__tags"><span>Figma</span><span>Maze</span><span>Userbrain</span><span>React Native</span></div></div>
+      <div class="case-info__row" data-reveal><div class="case-info__label">Year</div><div class="case-info__value">2025</div></div>
+    </section>
+
+    <section class="case-block padding">
+      <span class="eyebrow">The problem</span>
+      <p class="case-lead" data-reveal>3 in 4 teenagers in our survey (n=53) put off schoolwork. Studying gives no instant feedback, everything else on their phone does.</p>
+    </section>
+
+    <section class="decisions padding" aria-labelledby="decisions-title">
+      <div class="section-label" data-reveal>
+        <h2 id="decisions-title">Key decisions</h2><span class="rule" aria-hidden="true"></span>
+        <div class="carousel__nav">
+          <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+          <button class="carousel__btn" type="button" data-carousel-next aria-label="Next decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      <div class="case-info__row" data-reveal>
-        <div class="case-info__label">Stack</div>
-        <div class="case-info__value case-info__tags">
-          <span>Figma</span>
-          <span>React Native</span>
-          <span>Javascript</span>
-          <span>Express</span>
-          <span>Node.js</span>
-          <span>Expo Go</span>
-        </div>
+      <div class="carousel" data-carousel>
+        <ul class="carousel__track" tabindex="0" aria-label="Key design decisions">
+          <li class="carousel__item" data-reveal style="--d:0.00s">
+            <button class="carousel__open" type="button" aria-haspopup="dialog" aria-label="Not a school app: read more">
+              <figure class="carousel__media"><img src="img/opt/fynk-2.webp" alt="Choosing a focus mode with the FYNK brain mascot" width="1251" height="938" loading="lazy" decoding="async"></figure>
+              <span class="carousel__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <h3>Not a school app</h3>
+            <p>User research showed teens avoid anything that feels like school. FYNK got a playful identity and a brain mascot.</p>
+            <template class="carousel__more"><p>In our survey, teens said school platforms remind them of obligations. So we avoided anything that felt like one: soft shapes, friendly copy and a 3D brain mascot, the visual style that scored best with our target group.</p></template>
+          </li>
+          <li class="carousel__item" data-reveal style="--d:0.08s">
+            <button class="carousel__open" type="button" aria-haspopup="dialog" aria-label="Calm by design: read more">
+              <figure class="carousel__media"><img src="img/opt/fynk-4.webp" alt="FYNK logo, colour palette and typography on a tablet" width="953" height="1271" loading="lazy" decoding="async"></figure>
+              <span class="carousel__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <h3>Calm by design</h3>
+            <p>A soft pastel palette with dark navy for contrast. Less overstimulating for users with ADHD.</p>
+            <template class="carousel__more"><p>Dark navy builds trust and contrast. Lavender and blue tones are recommended for neurodivergent users because they reduce overstimulation. Even the signal colours stay soft pastels, so feedback never feels alarming.</p></template>
+          </li>
+          <li class="carousel__item" data-reveal style="--d:0.16s">
+            <button class="carousel__open" type="button" aria-haspopup="dialog" aria-label="Seven focus modes: read more">
+              <figure class="carousel__media"><video data-src="img/opt/fynkvideo.mp4" data-autoplay muted loop playsinline preload="none" aria-label="FYNK app walkthrough"></video></figure>
+              <span class="carousel__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <h3>Seven focus modes</h3>
+            <p>From a 25-minute Pomodoro to 90 minutes of deep work, each explained in plain language.</p>
+            <template class="carousel__more"><p>Every mode is based on a proven method: the Pomodoro technique, deep work and ultradian rhythms. Onboarding asks how your day looks and when you focus best, then recommends a mode.</p></template>
+          </li>
+          <li class="carousel__item" data-reveal style="--d:0.24s">
+            <button class="carousel__open" type="button" aria-haspopup="dialog" aria-label="Motivation without competition: read more">
+              <figure class="carousel__media"><img src="img/opt/fynk-3.webp" alt="StudyBuddies feed showing friends who are focusing" width="1500" height="1125" loading="lazy" decoding="async"></figure>
+              <span class="carousel__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <h3>Motivation without competition</h3>
+            <p>XP and streaks, but no leaderboard. Friends can only cheer each other on.</p>
+            <template class="carousel__more"><p>Studying rarely gives instant feedback, so XP, levels and streaks do. StudyBuddies can see who is focusing and send a cheer. No rankings, no pressure, just studying together.</p></template>
+          </li>
+        </ul>
       </div>
-      <div class="case-info__row" data-reveal>
-        <div class="case-info__label">Features</div>
-        <div class="case-info__value">
-          Science-based focus sessions<br>
-          XP & streak system<br>
-          Social accountability<br>
-          Minimal, distraction-free UI<br>
-          Fast onboarding<br>
-          Friendly motion & micro-interactions
+      <dialog class="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox__inner">
+          <figure class="lightbox__media"></figure>
+          <div class="lightbox__text">
+            <h3 id="lightbox-title"></h3>
+            <div class="lightbox__body"></div>
+          </div>
+          <button class="lightbox__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
+      </dialog>
+    </section>
+
+    <section class="case-section padding" aria-labelledby="tests-title">
+      <div class="section-label" data-reveal><h2 id="tests-title">Usability testing</h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="tests">
+        <ul class="tests__methods">
+          <li class="tests__card" data-reveal><div class="tests__top"><span class="tests__num">1</span><span class="tests__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div><h3>In-person test</h3><p>A 17-year-old student who struggles to study</p></li>
+          <li class="tests__card" data-reveal style="--d:.08s"><div class="tests__top"><span class="tests__num">2</span><span class="tests__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div><h3>Think-aloud tests</h3><p>Recorded on Userbrain</p></li>
+          <li class="tests__card" data-reveal style="--d:.16s"><div class="tests__top"><span class="tests__num">7</span><span class="tests__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.126 16.547c-1.5013-1.4881-1.5013-3.9009 0-5.389l4.0778-4.042c1.2692-1.258 3.205-1.4525 4.6803-.5836.4564.2687.4524.8852.077 1.2573-.3753.372-.988.34-1.4975.1923-.6524-.1891-1.386-.0287-1.9006.4813l-4.0777 4.0419a1.8935 1.8935 0 0 0 0 2.6945c.7506.744 1.9678.744 2.7184 0l8.1555-8.0836c1.5014-1.4882 3.9355-1.4882 5.437 0l4.0778 4.0418c1.5013 1.4881 1.5013 3.901 0 5.389-1.5014 1.4882-3.9356 1.4882-5.437 0l-1.3593-1.3472-1.699 1.684c-1.2692 1.258-3.205 1.4526-4.6804.5837-.4563-.2687-.4523-.8852-.077-1.2573.3754-.372.988-.34 1.4975-.1923.6524.1892 1.386.0287 1.9006-.4813l1.7476-1.7322c.724-.7175 1.8975-.7175 2.6214 0l1.4078 1.3954c.7507.744 1.9678.744 2.7186 0a1.8936 1.8936 0 0 0 0-2.6945l-4.0779-4.0419c-.7507-.744-1.9678-.744-2.7185 0L6.563 16.5471c-1.5014 1.4882-3.9356 1.4881-5.437 0"/></svg></span></div><h3>Unmoderated tests</h3><p>Teens aged 14 to 18 on Maze</p></li>
+        </ul>
+        <div class="tests__card tests__quote" data-reveal>
+          <blockquote>“Everything is where I expected it.”</blockquote>
+          <p>Userbrain tester</p>
+        </div>
+        <div class="tests__card tests__fixes" data-reveal style="--d:.08s">
+          <h3>What we changed</h3>
+          <ul>
+            <li>A clearer navigation icon, testers missed the brain as a menu item</li>
+            <li>A notification badge, so friend requests are easy to find</li>
+          </ul>
+        </div>
+        <p class="tests__nod" data-reveal>Nielsen says 5 users find most problems. We tested with 10, just to be sure</p>
       </div>
     </section>
 
-    <section class="olc padding" data-olc-cards>
-      <div class="olc__main">
-
-        <!-- Fynk video card (added) -->
-        <div class="olc__card-container">
-          <figure class="olc__card">
-            <video data-src="img/opt/fynkvideo.mp4" data-autoplay muted loop playsinline preload="none"></video>
-          </figure>
-        </div>
-
-        <div class="olc__card-container">
-          <figure class="olc__card"><img src="img/opt/fynk-landingspage.webp" alt="" width="1772" height="1329" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="olc__card-container">
-          <figure class="olc__card"><img src="img/opt/fynk-2.webp" alt="" width="1251" height="938" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="olc__card-container">
-          <figure class="olc__card"><img src="img/opt/fynk-3.webp" alt="" width="1500" height="1125" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="olc__card-container">
-          <figure class="olc__card"><img src="img/opt/fynk-4.webp" alt="" width="953" height="1271" loading="lazy" decoding="async"></figure>
-        </div>
-
-        <!-- NEW — MoSCoW, Flowchart, Personas (met srcset + data-doc) -->
-        <div class="olc__card-container" data-doc>
-          <figure class="olc__card">
-            <img src="img/opt/moscowfynk.webp" alt="Fynk MoSCoW: Must/Should/Could/Won’t" width="2000" height="1171" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="olc__card-container" data-doc>
-          <figure class="olc__card">
-            <img src="img/opt/flowchartfynk.webp" alt="Fynk user flow / sitemap" width="2000" height="1413" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </div>
+    <section class="case-section padding" aria-labelledby="result-title">
+      <div class="section-label" data-reveal><h2 id="result-title">Result</h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="case-lead case-lead--wide" data-reveal>A user-tested MVP with a full brand identity, design system and high-fidelity prototype, built in React Native.</p>
     </section>
 
     <section class="more-work padding" aria-labelledby="more-work-title">
@@ -169,7 +193,7 @@
           <span class="more-work__meta"><span class="more-work__title">SWEAR</span><span class="more-work__tag">3D sneaker store</span></span>
         </a>
         <a class="more-work__card" href="project-respire.html" data-reveal style="--d:0.08s">
-          <span class="more-work__media"><img src="img/opt/respirethumb.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></span>
+          <span class="more-work__media"><picture><source media="(max-width: 680px)" srcset="img/opt/respirethumb-43-800.webp"><img src="img/opt/respirethumb-43.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></picture></span>
           <span class="more-work__meta"><span class="more-work__title">Respire</span><span class="more-work__tag">Marketplace app</span></span>
         </a>
         <a class="more-work__card" href="project-hoppin.html" data-reveal style="--d:0.16s">

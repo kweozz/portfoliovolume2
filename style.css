@@ -545,9 +545,10 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 
 @media (min-width: 681px) {
   .card { grid-column: span 6; }
-  .card--d { grid-column: 7 / span 6; grid-row: span 2; }
-  .card--c, .card--e { grid-column: 1 / span 6; }
-  .card--d .media { flex: 1; aspect-ratio: auto; }
+  /* last card runs full width; the transparent mockup sits centred on the grey */
+  .card--wide { grid-column: 1 / -1; }
+  .card--wide .media { aspect-ratio: 21 / 9; }
+  .card--wide .media img { object-fit: contain; }
 }
 
 /* ---------- Expertise (your stone & fluid close-ups, with parallax) ---------- */
@@ -736,7 +737,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 .nav-time { font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .nav-time { display: none; } }
-@media (max-width: 800px) { .nav-status { display: none; } }
+@media (max-width: 1024px) { .nav-status { display: none; } }
+.navbar .brand, .navbar a { white-space: nowrap; }
 
 /* ---------- Footer: image + card, columns, wordmark ---------- */
 .footer { container-type: inline-size; }
@@ -1061,9 +1063,13 @@ html.lenis, html.lenis body { height: auto; }
 .bento__text + .bento__text { margin-top: -8px; }
 .about__ai .ai__lead + .ai__lead { margin-top: 16px; }
 
-/* Respire: portrait mockup on a transparent background, shown whole in the landscape card on phones */
-@media (max-width: 680px) {
-  .media img.media__contain { object-fit: contain; padding-top: 24px; }
-}
 
 picture { display: contents; }
+
+/* AI block stacked (tablet): title left, text right, so the row fills like the cards below */
+@media (min-width: 701px) and (max-width: 1024px) {
+  .about__ai { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-lg); align-items: start; }
+  .about__ai .ai__title { grid-column: 1; grid-row: 1 / span 3; }
+  .about__ai .ai__lead { grid-column: 2; max-width: none; }
+  .about__ai .ai__lead:first-of-type { margin-top: 0; }
+}

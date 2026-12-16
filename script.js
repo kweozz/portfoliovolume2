@@ -282,6 +282,94 @@
     });
   }
 
+  /* ---------- Carousel arrows (scroll-snap does the rest) ---------- */
+  document.querySelectorAll('[data-carousel]').forEach(car => {
+    const track = car.querySelector('.carousel__track');
+    const sec = car.closest('section');
+    const prev = sec.querySelector('[data-carousel-prev]');
+    const next = sec.querySelector('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+    const step = () => (track.querySelector('.carousel__item')?.offsetWidth || 300) + parseFloat(getComputedStyle(track).columnGap || 24);
+    const sync = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  });
+
+  /* ---------- Carousel lightbox: open a decision, show its image whole ---------- */
+  const lb = document.querySelector('.lightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    const lbMedia = lb.querySelector('.lightbox__media');
+    const lbTitle = lb.querySelector('#lightbox-title');
+    const lbBody = lb.querySelector('.lightbox__body');
+    let opener = null;
+    document.querySelectorAll('.carousel__open').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.carousel__item');
+        const src = item.querySelector('.carousel__media img, .carousel__media video');
+        lbMedia.innerHTML = '';
+        if (src.tagName === 'VIDEO') {
+          const v = document.createElement('video');
+          v.src = src.currentSrc || src.dataset.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !reduced;
+          v.setAttribute('aria-label', src.getAttribute('aria-label') || '');
+          lbMedia.append(v);
+        } else {
+          const im = document.createElement('img');
+          im.src = src.currentSrc || src.src; im.alt = src.alt;
+          lbMedia.append(im);
+        }
+        lbTitle.textContent = item.querySelector('h3').textContent;
+        lbBody.replaceChildren(item.querySelector('.carousel__more').content.cloneNode(true));
+        opener = btn;
+        lb.showModal();
+        lenis?.stop();
+      });
+    });
+    lb.querySelector('.lightbox__close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', () => { lbMedia.innerHTML = ''; lenis?.start(); opener?.focus(); });
+  }
+
+  /* ---------- Case pages: cards parallax (stack scales back, image zooms in) ---------- */
+  document.querySelectorAll("[data-olc-cards]").forEach(section => {
+    const rows = [...section.querySelectorAll(".olc__card-container")];
+    const cards = rows.map(r => r.querySelector(".olc__card"));
+    const media = cards.map(c => c.querySelector("img, video"));
+    const n = cards.length;
+    cards.forEach((c, i) => c.style.setProperty("--i", i));
+    const desktop = matchMedia("(min-width: 721px)");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp = v => Math.min(1, Math.max(0, v));
+    let ticking = false;
+    const reset = () => { cards.forEach(c => c.style.transform = ""); media.forEach(m => m && (m.style.transform = "")); };
+    const update = () => {
+      ticking = false;
+      if (!desktop.matches || calm.matches) return reset();
+      const vh = innerHeight;
+      const s = section.getBoundingClientRect();
+      const p = clamp(-s.top / Math.max(1, s.height - vh));
+      cards.forEach((card, i) => {
+        const target = 1 - (n - 1 - i) * 0.02;
+        const start = i / n;
+        const k = clamp((p - start) / (1 - start));
+        card.style.transform = `scale(${1 - (1 - target) * k})`;
+        const r = rows[i].getBoundingClientRect();
+        const q = clamp(1 - r.top / vh);
+        if (media[i]) media[i].style.transform = `scale(${1.2 - 0.2 * q})`;
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    desktop.addEventListener?.("change", onScroll);
+    update();
+  });
+
   /* ---------- Case pages: lazy autoplay videos only while visible ---------- */
   const autoVids = document.querySelectorAll('video[data-autoplay]');
   if (autoVids.length && 'IntersectionObserver' in window) {
