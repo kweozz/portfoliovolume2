@@ -1076,7 +1076,7 @@ picture { display: contents; }
 
 /* Current role as a glass pill instead of a mono [ code ] label */
 .nav-status.nav-tag {
-  display: inline-flex; align-items: center; align-self: center;
+  align-items: center; align-self: center;
   padding: 6px 14px; border-radius: 999px;
   font-family: inherit; font-size: .8rem; letter-spacing: 0; text-transform: none;
   color: var(--ink);
@@ -1091,3 +1091,4 @@ picture { display: contents; }
   border-color: rgba(255, 255, 255, .18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
 }
+@media (min-width: 1025px) { .nav-status.nav-tag { display: inline-flex; } }
