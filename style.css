@@ -783,6 +783,23 @@ html.lenis, html.lenis body { height: auto; }
   .footer__cols > :first-child { grid-column: 1 / -1; }
 }
 
+/* ---------- Footer: faint square grid behind the columns and wordmark ---------- */
+.footer { position: relative; isolation: isolate; }
+.footer__cells {
+  --l: rgba(22, 23, 24, .055);
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background:
+    linear-gradient(to right, var(--l) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
+    linear-gradient(to top, var(--l) 1px, transparent 1px) 0 100% / var(--cell) var(--cell);
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--cell) * 3), transparent calc(var(--cell) * 5));
+  mask-image: linear-gradient(to top, #000 calc(var(--cell) * 3), transparent calc(var(--cell) * 5));
+}
+.footer__cells i {
+  position: absolute; left: calc(var(--c) * var(--cell)); bottom: calc(var(--r) * var(--cell));
+  width: var(--cell); height: var(--cell);
+  background: rgba(22, 23, 24, .025);
+}
+
 /* ---------- What about AI (text only, like a quiet chapter) ---------- */
 .ai .about__personal { margin-top: var(--space-lg); color: var(--ink-2); font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.5; max-width: 48ch; }
 .ai__kicker {

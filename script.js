@@ -406,6 +406,27 @@
     update();
   }
 
+  /* ---------- Footer: square grid, always whole squares across ---------- */
+  const footer = document.querySelector('.footer');
+  if (footer) {
+    const cells = document.createElement('div');
+    cells.className = 'footer__cells';
+    cells.setAttribute('aria-hidden', 'true');
+    footer.prepend(cells);
+    let cols = 0;
+    const layout = () => {
+      const n = footer.clientWidth > 860 ? 12 : 6;
+      cells.style.setProperty('--cell', footer.clientWidth / n + 'px');
+      if (n === cols) return;
+      cols = n;
+      // a few quiet filled cells: column, row from the bottom
+      cells.innerHTML = (n === 12 ? [[1, 0], [8, 2], [11, 1]] : [[4, 0], [5, 3]])
+        .map(([c, r]) => `<i style="--c:${c};--r:${r}"></i>`).join('');
+    };
+    layout();
+    new ResizeObserver(layout).observe(footer);
+  }
+
   /* ---------- Local time in Belgium (nav) ---------- */
   const clock = document.querySelector('[data-clock]');
   if (clock) {
