@@ -105,46 +105,51 @@
     const $ = (e, s) => e.querySelector(s), mix = (a, b, t) => a + (b - a) * t, set = (e, v) => { if (e.textContent !== v) e.textContent = v; };
     const part = (t, a, b) => { const v = Math.min(1, Math.max(0, (t - a) / (b - a))); return v * v * v * (v * (v * 6 - 15) + 10); };
     const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-    const INK = [25, 53, 155], line = (e, v) => { e.style.strokeDashoffset = 1 - v; e.style.opacity = v > .001 ? 1 : 0; };
+    const INK = [25, 53, 155];
 
     /* a form field: its edge becomes strong enough to see, then it takes the focus. The number is the real contrast of that edge */
     const field = card => {
       const box = $(card, '.field'), caret = $(box, 'i'), head = $(card, '.panel__head'), value = $(head, 'b');
-      return [4.4, t => {
-        const c = [212, 216, 222].map((v, i) => Math.round(mix(v, INK[i], part(t, .9, 2.5)))), k = 1.05 / (light(c) + .05), f = part(t, 2.9, 3.6);
+      return [3.1, t => {
+        const c = [212, 216, 222].map((v, i) => Math.round(mix(v, INK[i], part(t, 0, 1.5)))), k = 1.05 / (light(c) + .05), f = part(t, 1.9, 2.6);
         box.style.borderColor = `rgb(${c})`; box.style.boxShadow = `0 0 0 ${(f * 4).toFixed(2)}px rgba(25, 53, 155, ${(f * .24).toFixed(3)})`; caret.style.opacity = f;
         set(value, k.toFixed(1) + ':1'); head.classList.toggle('is-low', k < 3);
       }];
     };
-    /* a sketch that becomes a working screen: one drag of the grip, one press on the button. It ends half and half, so it also reads when it stands still */
-    const proto = card => {
-      const lines = [...card.querySelectorAll('.sketch path')], real = $(card, '.p-real'), idea = $(card, '.p-idea'), grip = $(card, '.p-grip'), btn = $(card, '.p-btn'), touch = $(card, '.p-touch'), label = $(card, '.p-label');
-      return [4.2, t => {
-        lines.forEach((e, i) => line(e, part(t, .1 + i * .12, .9 + i * .12)));
-        const x = mix(304, 160, part(t, 1.7, 3)), press = part(t, 3.2, 3.5) * (1 - part(t, 3.6, 4));
-        real.setAttribute('x', x); real.setAttribute('width', 312 - x); idea.setAttribute('width', x - 8);
-        grip.setAttribute('transform', `translate(${(x - 160).toFixed(2)} 0)`); grip.style.opacity = part(t, 1.3, 1.6);
-        touch.setAttribute('opacity', press); touch.setAttribute('r', mix(26, 18, press)); btn.style.scale = 1 - .05 * press; set(label, t > 3.6 ? 'Started' : 'Start');
+    /* one screen that grows from grey wireframe shapes into the finished interface, every shape in its own place. Then one press on the button */
+    const build = card => {
+      const shapes = ['.build__img', '.build__title', '.build__text', '.build__btn'].map(s => $(card, s)), btn = shapes[3];
+      return [3, t => {
+        shapes.forEach((e, i) => e.style.setProperty('--done', part(t, .3 + i * .2, 1.3 + i * .2).toFixed(4)));
+        const press = part(t, 2.1, 2.35) * (1 - part(t, 2.4, 2.95));
+        btn.style.scale = 1 - .04 * press; btn.style.setProperty('--ring', press.toFixed(3));
       }];
     };
-    /* two lines that become one, in one movement */
-    const meet = card => {
-      const p = [...card.querySelectorAll('.meet path')], l = [...card.querySelectorAll('.meet span')], end = $(card, '.meet i');
-      return [3.6, t => {
-        const way = 1.5 * part(t, .5, 3), one = Math.min(1, way), two = Math.min(1, Math.max(0, (way - 1) * 2));
-        line(p[0], one); line(p[1], one); line(p[2], two); end.style.scale = part(t, 2.2, 2.9);
-        l.forEach((e, i) => { e.classList.add('words'); e.style.setProperty('--words', (i < 2 ? part(t, .1, .8) : part(t, 2.1, 2.9)).toFixed(3)); });
+    /* a price that switches to yearly billing: 12 x 10 = 120 a month at a time, 12 x 8 = 96 a year, so 24 less */
+    const price = card => {
+      const well = $(card, '.price'), sum = $(card, '.price__sum .roll');
+      return [1.9, t => {
+        well.style.setProperty('--yearly', part(t, .3, 1).toFixed(4)); well.style.setProperty('--roll', part(t, .5, 1.3).toFixed(4)); well.style.setProperty('--save', part(t, 1.1, 1.8).toFixed(4));
+        sum.style.width = mix(sum.firstElementChild.offsetWidth, sum.lastElementChild.offsetWidth, part(t, .5, 1.3)) + 'px';
+        if (t >= 1.9) sum.style.width = '';
       }];
     };
 
+    let paused = false; addEventListener('motion', e => { paused = e.detail; });
     const live = new Map(demos.map(card => {
-      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? proto : meet)(card);
-      let t = 0, last = 0;
-      const step = now => { t = Math.min(length, t + Math.min(.05, (now - last) / 1000)); last = now; draw(t); if (t < length) requestAnimationFrame(step); };
+      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? build : price)(card);
+      let t = 0, last = 0, raf = 0, begun = false;
+      const step = now => { t = Math.min(length, t + Math.min(.05, (now - last) / 1000)); last = now; draw(t); raf = t < length ? requestAnimationFrame(step) : 0; };
+      const play = () => { begun = true; if (paused) { t = length; return; } last = performance.now(); raf = requestAnimationFrame(step); };
       draw(0);
-      return [card, () => { last = performance.now(); requestAnimationFrame(step); }];
+      /* the pause button in the hero: nothing moves, and every card shows its finished state */
+      addEventListener('motion', e => {
+        if (e.detail) { cancelAnimationFrame(raf); raf = 0; if (begun) t = length; draw(length); }
+        else if (!begun) draw(0);
+      });
+      return [card, play];
     }));
-    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); setTimeout(live.get(e.target.closest('.xp')), 400 + i * 500); }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
+    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); setTimeout(live.get(e.target.closest('.xp')), i * 250); }), { threshold: .35 });
     demos.forEach(card => dio.observe($(card, '.demo')));
   }
 
