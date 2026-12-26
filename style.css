@@ -563,6 +563,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  clip-path: inset(0 round var(--radius-l));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -573,7 +574,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   color: var(--ink);
   background: var(--surface-2);
 }
-.xp__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.xp__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
 .xp__bg img {
   position: absolute;
   left: 0; top: -15%;
@@ -584,6 +585,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .xp::after {                 /* scrim → keeps text ≥ 4.5:1 */
   content: "";
   position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;      /* its own round corners: the card alone does not always clip it while things move */
   pointer-events: none;
 }
 .xp[data-tone="light"]::after { background: linear-gradient(180deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.35) 45%, rgba(255,255,255,.82) 100%); }
