@@ -100,7 +100,7 @@
     if (only !== '.footer__card') { part.parentElement.style.display = 'block'; style(`${only} { width: min(656px, calc(100vw - 48px)); } .xp--c { width: calc(100vw - 48px) !important; }`); }
     else style('.footer__card { width: calc(100vw - 48px) !important; max-width: none; } footer, footer * { background-image: none; } footer::before, footer::after { display: none; }');
     style('html { scrollbar-width: none; scroll-behavior: auto; } body { min-height: 0; background: #fff; } .skip-link { display: none; }');
-    const tell = () => { const r = part.getBoundingClientRect(); parent !== window && parent.postMessage({ card: r.height + 48, wide: r.width + 48 }, location.origin); };
+    const tell = () => { parent !== window && parent.postMessage({ card: part.offsetHeight + 48, wide: part.offsetWidth + 48 }, location.origin); };
     new ResizeObserver(tell).observe(part);
     addEventListener('message', e => { if (e.origin === location.origin && e.data === 'again') location.reload(); });
   }
