@@ -9,7 +9,7 @@
   display: inline-flex; align-items: center; gap: 8px;
   margin-bottom: var(--space-md);
   padding: 8px 16px 8px 12px;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-c);
   border: 1px solid var(--line);
   font-size: var(--fs-ui); text-decoration: none; color: var(--ink-2);
   transition: background .3s, color .3s, border-color .3s;

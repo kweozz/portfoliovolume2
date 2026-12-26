@@ -16,10 +16,10 @@
   --line: rgba(22, 23, 24, .12);
   --night: #101214;
 
-  /* corners: 4, 8, 12 or 16, never more. Only icons (round buttons, dots) are free of it */
+  /* corners: 4, 8 or 16, never more. Only buttons and icons are fully round */
   --radius-xs: 4px;          /* focus ring */
   --radius-s: 8px;           /* tags, fields, what lies inside a card */
-  --radius-c: 12px;          /* buttons and the menu */
+  --radius-c: 999px;         /* buttons, and the menu bar around them */
   --radius-m: 16px;          /* icon tiles */
   --radius-l: 16px;          /* every card and photo, the largest */
   --pad: 24px;
@@ -92,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 3000;
-  background: var(--ink); color: #fff; padding: 8px 16px; border-radius: var(--radius-s);
+  background: var(--ink); color: #fff; padding: 8px 16px; border-radius: var(--radius-c);
   text-decoration: none; font-size: .9rem; transition: top .2s;
 }
 .skip-link:focus { top: 12px; }
@@ -259,7 +259,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   margin: 0;
   padding: 4px;
   list-style: none;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-c);
   background: rgba(255, 255, 255, .5);
   border: 1px solid rgba(255, 255, 255, .7);
   -webkit-backdrop-filter: blur(14px);
