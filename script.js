@@ -98,61 +98,6 @@
     kick();
   }
 
-  /* ---------- Expertise: one large drawing per card. It plays once, when it comes into view, and then stays at rest.
-     Each takes less than five seconds, so nobody needs a button to stop it (WCAG 2.2.2). One clock per card draws everything ---------- */
-  const demos = [...document.querySelectorAll('.xp:has(.glyph)')];
-  if (demos.length && !reduced && 'IntersectionObserver' in window) {
-    const $ = (e, s) => e.querySelector(s), $$ = (e, s) => [...e.querySelectorAll(s)], mix = (a, b, t) => a + (b - a) * t;
-    const part = (t, a, b) => { const v = Math.min(1, Math.max(0, (t - a) / (b - a))); return v * v * v * (v * (v * 6 - 15) + 10); };
-    const line = (e, v) => { e.style.strokeDashoffset = 1 - v; e.style.opacity = v > .001 ? 1 : 0; };
-    const pop = (e, v) => { e.style.opacity = Math.min(1, v * 1.5); e.style.scale = mix(.8, 1, v); };
-
-    /* loose blocks that click together; the last one is a person, who opens the arms */
-    const blocks = card => {
-      const all = $$(card, '.g-block'), arms = $$(card, '.g-arm'), from = [[-28, -28], [28, -28], [-28, 28], [28, 28]];
-      return [2.6, t => {
-        all.forEach((e, i) => { const v = part(t, i * .15, .9 + i * .15); e.style.opacity = Math.min(1, v * 2); e.style.translate = from[i].map(n => (n * (1 - v)).toFixed(2) + 'px').join(' '); });
-        arms.forEach((e, i) => e.setAttribute('transform', `rotate(${((i ? 58 : -58) * (1 - part(t, 1.3, 2.4))).toFixed(1)} 180 171)`));
-      }];
-    };
-    /* an outline that fills up into a screen, and a cursor that presses its button */
-    const screen = card => {
-      const sketch = $(card, '.g-sketch'), wipe = $(card, '.g-wipe'), ring = $(card, '.g-ring'), cursor = $$(card, '.g-cursor');
-      return [3.6, t => {
-        const go = part(t, 1.5, 2.4), press = part(t, 2.5, 2.7) * (1 - part(t, 2.75, 3.05)), wave = part(t, 2.6, 3.5);
-        line(sketch, part(t, 0, 1)); if (t > 2.2) sketch.style.opacity = 0;
-        wipe.setAttribute('width', (216 * part(t, .8, 1.8)).toFixed(1));
-        cursor.forEach(e => { e.setAttribute('transform', `translate(${(44 * (1 - go)).toFixed(1)} ${(52 * (1 - go)).toFixed(1)}) translate(172 152) scale(${(1 - .12 * press).toFixed(3)}) translate(-172 -152)`); e.style.opacity = part(t, 1.5, 1.9); });
-        ring.setAttribute('r', mix(10, 48, wave).toFixed(1)); ring.setAttribute('opacity', wave > 0 && wave < 1 ? (.8 * (1 - wave)).toFixed(2) : 0);
-      }];
-    };
-    /* a person and a briefcase that become one product. No words, so there is nothing to read */
-    const meet = card => {
-      const from = $$(card, '.g-from'), lines = $$(card, '.g-line'), one = $(card, '.g-one');
-      return [2.6, t => {
-        from.forEach((e, i) => pop(e, part(t, i * .2, .8 + i * .2)));
-        lines.forEach(e => line(e, part(t, .8, 1.8))); pop(one, part(t, 1.6, 2.6));
-      }];
-    };
-
-    let paused = false; addEventListener('motion', e => { paused = e.detail; });
-    const live = new Map(demos.map(card => {
-      const [length, draw] = (card.classList.contains('xp--a') ? blocks : card.classList.contains('xp--b') ? screen : meet)(card);
-      let t = 0, last = 0, raf = 0, begun = false;
-      const step = now => { t = Math.min(length, t + Math.min(.05, (now - last) / 1000)); last = now; draw(t); raf = t < length ? requestAnimationFrame(step) : 0; };
-      const play = () => { begun = true; if (paused) { t = length; return; } last = performance.now(); raf = requestAnimationFrame(step); };
-      draw(0);
-      /* the pause button in the hero: nothing moves, and every card shows its finished state */
-      addEventListener('motion', e => {
-        if (e.detail) { cancelAnimationFrame(raf); raf = 0; if (begun) t = length; draw(length); }
-        else if (!begun) draw(0);
-      });
-      return [card, play];
-    }));
-    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); setTimeout(live.get(e.target.closest('.xp')), i * 250); }), { threshold: .35 });
-    demos.forEach(card => dio.observe($(card, '.glyph')));
-  }
-
   /* ---------- Expertise: background parallax (only while visible) ---------- */
   const pImgs = [...document.querySelectorAll('img[data-parallax]')];
   if (pImgs.length && !reduced) {

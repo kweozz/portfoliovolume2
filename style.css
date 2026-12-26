@@ -593,12 +593,12 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   .card--wide .media img { object-fit: contain; }
 }
 
-/* ---------- Expertise: three equal photo cards, one large white drawing each (your stone & fluid close-ups, with parallax) ---------- */
+/* ---------- Expertise: three equal photo cards, one large drawing in white dots each (your stone & fluid close-ups, with parallax) ---------- */
 .xp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .xp {
   position: relative; isolation: isolate; overflow: hidden;
   clip-path: inset(0 round var(--radius-l));
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; gap: 24px;
   min-height: clamp(480px, 42vw, 640px);
   padding: var(--space-md);
   border-radius: var(--radius-l);
@@ -615,15 +615,12 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .xp__body { max-width: 40ch; }
 .xp__body p { font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, .86); }
 
-/* The drawing. The markup is how it ends, so it also reads without script or motion; script.js starts it from nothing */
-.glyph { width: min(64%, 240px); aspect-ratio: 1; margin: auto; overflow: visible; pointer-events: none; }
-.glyph :is(.g-block, .g-from, .g-one) { transform-box: fill-box; transform-origin: center; }
-.g-sketch, .g-line { stroke-dasharray: 1; }
+/* the drawing: one pixel is one dot, so it is never scaled */
+.xp__ink { width: 240px; height: 240px; max-width: none; margin-block: auto; align-self: center; image-rendering: pixelated; }
 
 @media (max-width: 860px) {
   .xp-grid { grid-template-columns: minmax(0, 1fr); }
-  .xp { min-height: 440px; }
-  .glyph { width: 200px; }
+  .xp { min-height: 480px; }
 }
 
 /* ---------- Footer / contact ---------- */

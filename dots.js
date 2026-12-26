@@ -13,6 +13,7 @@
 
   pics.forEach(img => {
     let S = null, raf = 0, last = 0, still = 0;
+    const INK = img.dataset.dots === '#fff' ? 0xffffffff : 0xff9b3519;          // white on the photo cards, else #19359b
     const cur = { x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0, inside: false };
 
     /* the picture taken apart: where every dot belongs and how loose it is */
@@ -62,7 +63,7 @@
       for (let i = 0; i < n; i++) {
         const x0 = dots[i * 2] + EDGE, y0 = dots[i * 2 + 1] + EDGE, fx = look(px, x0 / C, y0 / C) * loose[i], fy = look(py, x0 / C, y0 / C) * loose[i], b = turn[i] * Math.min(1, (Math.abs(fx) + Math.abs(fy)) / 9);
         const x = Math.round((x0 + fx - fy * b) * u), y = Math.round((y0 + fy + fx * b) * u); if (x < 0 || y < 0 || x > row - u || y > H * u - u) continue;
-        for (let q = 0; q < u; q++) ink.fill(0xff9b3519, (y + q) * row + x, (y + q) * row + x + u);          // #19359b
+        for (let q = 0; q < u; q++) ink.fill(INK, (y + q) * row + x, (y + q) * row + x + u);
       }
       S.g.putImageData(S.out, 0, 0);
     };
