@@ -155,7 +155,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 0 rgba(25, 53, 155, .4);
-  animation: live 2.4s var(--ease-out) infinite;
+  animation: live 2.4s var(--ease-out) 2;
 }
 @keyframes live { 70% { box-shadow: 0 0 0 8px rgba(25, 53, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(25, 53, 155, 0); } }
 
@@ -1119,7 +1119,7 @@ html.lenis, html.lenis body { height: auto; }
 .bento__pulse {
   width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
   box-shadow: 0 0 0 0 rgba(25, 53, 155, .4);
-  animation: live 2.4s var(--ease-out) infinite;
+  animation: live 2.4s var(--ease-out) 2;
 }
 /* Toolbox: two slow logo bands, pause on hover */
 .marquee {
