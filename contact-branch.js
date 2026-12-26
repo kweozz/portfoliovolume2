@@ -86,7 +86,7 @@
       screen[i] = .06 + .88 * ((BAYER[(l & 7) * 8 + (q & 7)] + .5) / 64 * .78 + noise * .22); stray[i] = noise * 2 - 1;
     }
     const g = branch.getContext('2d'), im = g.createImageData(branch.width, branch.height), G = 8, gc = Math.ceil(cols / G) + 2, gr = Math.ceil(rows / G) + 2, field = () => new Float32Array(gc * gr);
-    twig = { map, tone, S, cols, rows, cell, dpr, pad, bw, bh, n, at, give, sag, hold, leaf, rx, ry, screen, stray, g, im, soft: bw * cell / dpr / 408, sway: map.leaves.map(() => 0), swing: map.leaves.map(() => 0), px: new Uint32Array(im.data.buffer), G, gc, gr, ox: field(), oy: field(), vx: field(), vy: field(), top: y0, left: W - branch.width / dpr, floor: wide ? card.clientHeight - 40 : row.offsetTop - 6, img };
+    twig = { map, tone, S, cols, rows, cell, dpr, pad, bw, bh, n, at, give, sag, hold, leaf, rx, ry, screen, stray, g, im, soft: bw * cell / dpr / 408, sway: map.leaves.map(() => 0), swing: map.leaves.map(() => 0), px: new Uint32Array(im.data.buffer), G, gc, gr, ox: field(), oy: field(), vx: field(), vy: field(), top: y0, left: W - branch.width / dpr, floor: row.offsetTop - (wide ? BIRD.css * BIRD.h / BIRD.w + 8 : 6), img };
     /* on the narrowest phones there is no room for the robin between the title and the twig */
     const words = document.createRange(), walk = document.createTreeWalker(card.querySelector('.footer__title'), 4), c0 = card.getBoundingClientRect(), title = card.querySelector('.footer__title');
     let right = 0;
@@ -152,7 +152,7 @@
     return { x: r.left + scrollX + (twig.pad + x * twig.bw) * c + (bend * k + dip) * .2, y: r.top + scrollY + (twig.pad + y * twig.bh) * c + bend * k + dip };
   };
 
-  /* now and then one leaf lets go. It leaves from behind its twin on the twig, sways down and dissolves before it touches anything */
+  /* now and then one leaf lets go. It leaves from behind its twin on the twig, sways down and dissolves in the open air, above the robin and the buttons */
   const drop = Object.assign(document.createElement('canvas'), { className: 'footer__leaf' }); drop.setAttribute('aria-hidden', 'true'); branch.after(drop);
   let falling = null, until = 5;
   const letGo = () => {

@@ -131,10 +131,10 @@
     };
     /* two lines that become one, in one movement */
     const meet = card => {
-      const p = [...card.querySelectorAll('.demo--meet path')], l = [...card.querySelectorAll('.demo--meet span')];
+      const p = [...card.querySelectorAll('.meet path')], l = [...card.querySelectorAll('.meet span')], end = $(card, '.meet i');
       return [3.6, t => {
         const way = 1.5 * part(t, .5, 3), one = Math.min(1, way), two = Math.min(1, Math.max(0, (way - 1) * 2));
-        line(p[0], one); line(p[1], one); line(p[2], two);
+        line(p[0], one); line(p[1], one); line(p[2], two); end.style.scale = part(t, 2.2, 2.9);
         l.forEach((e, i) => { e.classList.add('words'); e.style.setProperty('--words', (i < 2 ? part(t, .1, .8) : part(t, 2.1, 2.9)).toFixed(3)); });
       }];
     };
