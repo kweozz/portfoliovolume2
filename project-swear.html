@@ -27,6 +27,7 @@
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="contact-branch.js" defer></script>
+  <script src="dots.js" defer></script>
   <script src="robin.js" defer></script>
 </head>
 
@@ -61,7 +62,7 @@
       <p class="subtitle">Immersive e-commerce experience with Three.js</p>
     </div>
     <figure class="case-hero__media">
-      <img src="img/opt/swear-1.webp" alt="Swear 3D Sneaker Store hero" width="2000" height="1500" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 680px)" srcset="img/opt/swear-cover-m.webp"><img src="img/opt/swear-1.webp" alt="Swear 3D Sneaker Store hero" width="2000" height="1500" fetchpriority="high" decoding="async"></picture>
     </figure>
   </header>
 
@@ -92,7 +93,8 @@
                     <span class="wb-fill"></span>
                 </a>
             </div>
-        </section>
+      <img class="explainer__ink" data-dots src="img/opt/ink-sneaker.png" alt="" width="280" height="176" decoding="async">
+    </section>
 
     <section class="case-info padding">
             <div class="case-info__row" data-reveal>
@@ -138,17 +140,14 @@
             <div class="olc__main">
 
                 <div class="olc__card-container">
-                    <figure class="olc__card"><video data-src="img/opt/swearvideo.mp4" data-autoplay muted loop playsinline preload="none" aria-label="SWEAR Sneaker Store Video"></video></figure>
-                </div>
-                <div class="olc__card-container">
-                    <figure class="olc__card"><img src="img/opt/swear-1.webp" alt="SWEAR Sneaker Store Render 1" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+                    <figure class="olc__card"><video data-src="img/opt/swearvideo.mp4" poster="img/opt/swearvideo-still.webp" data-autoplay muted loop playsinline preload="none" aria-label="SWEAR Sneaker Store Video"></video></figure>
                 </div>
                 <div class="olc__card-container">
                     <figure class="olc__card"><img src="img/opt/swear-3.webp" alt="SWEAR Sneaker Store Render 3" width="1500" height="1125" loading="lazy" decoding="async"></figure>
                 </div>
 
                 <div class="olc__card-container">
-                    <figure class="olc__card"><img src="img/opt/swear-2.webp" alt="SWEAR Sneaker Store Render 2" width="1074" height="806" loading="lazy" decoding="async"></figure>
+                    <figure class="olc__card olc__card--fit"><img src="img/opt/swear-2.webp" alt="SWEAR Sneaker Store Render 2" width="1074" height="806" loading="lazy" decoding="async"></figure>
                 </div>
 
 

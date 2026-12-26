@@ -318,8 +318,8 @@
       entries.forEach(({ target: v, isIntersecting }) => {
         if (isIntersecting) {
           if (!v.src && v.dataset.src) {
-            if (reduced) { v.controls = true; v.preload = 'metadata'; }          // less motion: one still, and a play button
-            v.src = v.dataset.src + (reduced ? '#t=1.5' : '');
+            if (reduced) { v.controls = true; v.preload = 'none'; }          // less motion: the still from the video, and a play button
+            v.src = v.dataset.src;
           }
           if (!reduced) v.play().catch(() => {});
         } else v.pause();

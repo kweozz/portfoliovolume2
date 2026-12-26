@@ -27,6 +27,7 @@
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="contact-branch.js" defer></script>
+  <script src="dots.js" defer></script>
   <script src="robin.js" defer></script>
 </head>
 
@@ -61,7 +62,7 @@
       <p class="subtitle">Logo, colors, typography & landing page design</p>
     </div>
     <figure class="case-hero__media">
-      <img src="img/opt/brainshero.webp" alt="Brains Coffee hero visual" width="2000" height="1333" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 680px)" srcset="img/opt/brains-cover-m.webp"><img src="img/opt/brainshero.webp" alt="Brains Coffee hero visual" width="2000" height="1333" fetchpriority="high" decoding="async"></picture>
     </figure>
   </header>
 
@@ -78,7 +79,8 @@
                     <span class="wb-fill"></span>
                 </a>
             </div>
-        </section>
+      <img class="explainer__ink" data-dots src="img/opt/ink-coffee.png" alt="" width="215" height="264" decoding="async">
+    </section>
 
     <section class="case-info padding">
             <div class="case-info__row" data-reveal>
@@ -119,7 +121,7 @@
             <div class="olc__main">
                 <div class="olc__card-container">
                     <figure class="olc__card">
-                        <video data-src="img/opt/brainscoffeevideo.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Brains Coffee website, animated"></video>
+                        <video data-src="img/opt/brainscoffeevideo.mp4" poster="img/opt/brainscoffeevideo-still.webp" data-autoplay muted loop playsinline preload="none" aria-label="Brains Coffee website, animated"></video>
                     </figure>
                 </div>
                 <!-- Cleaned duplicate alt attributes; kept your filenames -->

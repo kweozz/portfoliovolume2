@@ -27,6 +27,7 @@
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="contact-branch.js" defer></script>
+  <script src="dots.js" defer></script>
   <script src="robin.js" defer></script>
 </head>
 
@@ -61,7 +62,7 @@
       <p class="subtitle">Accessible UX for a healthcare audience</p>
     </div>
     <figure class="case-hero__media">
-      <img src="img/opt/physio-mockup.webp" alt="Physiotherapist Brussels Website hero" width="2000" height="1500" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 680px)" srcset="img/opt/physio-cover-m.webp"><img src="img/opt/physio-mockup.webp" alt="Physiotherapist Brussels Website hero" width="2000" height="1500" fetchpriority="high" decoding="async"></picture>
     </figure>
   </header>
 
@@ -81,6 +82,7 @@
         </a>
       </div>
       -->
+      <img class="explainer__ink" data-dots src="img/opt/ink-spine.png" alt="" width="76" height="296" decoding="async">
     </section>
 
     <section class="case-info padding">
@@ -120,13 +122,10 @@
       <div class="olc__main">
         <div class="olc__card-container">
           <figure class="olc__card">
-            <video data-src="img/opt/physiotherapist-animation-prev.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Physiotherapist Brussels website, animated"></video>
+            <video data-src="img/opt/physiotherapist-animation-prev.mp4" poster="img/opt/physiotherapist-animation-prev-still.webp" data-autoplay muted loop playsinline preload="none" aria-label="Physiotherapist Brussels website, animated"></video>
           </figure>
         </div>
         <!-- Replace filenames below with your final assets -->
-        <div class="olc__card-container">
-          <figure class="olc__card"><img src="img/opt/physio-mockup.webp" alt="Hero composition on laptop" width="2000" height="1500" loading="lazy" decoding="async"></figure>
-        </div>
         <div class="olc__card-container">
           <figure class="olc__card"><img src="img/opt/physiopart1.webp" alt="Specialisations UI" width="2000" height="1163" loading="lazy" decoding="async"></figure>
         </div>

@@ -16,9 +16,12 @@
   --line: rgba(22, 23, 24, .12);
   --night: #101214;
 
-  --radius-s: 12px;
+  /* corners: 4, 8, 12 or 16, never more. Only icons (round buttons, dots) are free of it */
+  --radius-xs: 4px;          /* focus ring */
+  --radius-s: 8px;           /* tags, fields, what lies inside a card */
+  --radius-c: 12px;          /* buttons and the menu */
   --radius-m: 16px;          /* icon tiles */
-  --radius-l: 28px;          /* every card and photo */
+  --radius-l: 16px;          /* every card and photo, the largest */
   --pad: 24px;
   /* 8-point spacing scale, stepped per breakpoint instead of fluid */
   --space-sm: 16px;
@@ -80,7 +83,7 @@ h1, h2, h3, p { margin: 0; }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
 }
 
 /* content never wider than --maxw, even on 24"+ screens */
@@ -89,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 3000;
-  background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px;
+  background: var(--ink); color: #fff; padding: 8px 16px; border-radius: var(--radius-s);
   text-decoration: none; font-size: .9rem; transition: top .2s;
 }
 .skip-link:focus { top: 12px; }
@@ -170,7 +173,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   align-items: center;
   gap: 8px;
   padding: 16px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-c);
   border: 1px solid var(--b-border);
   background: var(--b-bg);
   color: var(--b-fg);
@@ -256,7 +259,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   margin: 0;
   padding: 4px;
   list-style: none;
-  border-radius: 999px;
+  border-radius: var(--radius-l);
   background: rgba(255, 255, 255, .5);
   border: 1px solid rgba(255, 255, 255, .7);
   -webkit-backdrop-filter: blur(14px);
@@ -265,7 +268,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .nav-links a {
   display: block;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-c);
   font-size: .875rem;
   text-decoration: none;
   color: var(--ink-2);
@@ -304,13 +307,14 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   .nav-links {
     position: fixed;
     z-index: 1200;               /* above the scrim, which shares the navbar's stacking context */
-    top: 8px; right: 8px; bottom: 8px;
+    top: 8px; right: 8px;
     width: min(86vw, 360px);
+    max-height: calc(100dvh - 16px); overflow-y: auto;          /* as tall as what is in it, so nothing stands empty */
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 4px;
-    padding: 24px;
+    padding: 72px 24px 24px;
     border-radius: var(--radius-l);
     background: #fff;
     box-shadow: 0 24px 64px -24px rgba(0, 0, 0, .45);
@@ -319,7 +323,9 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   }
   .nav-links.open { transform: none; }
   .nav-links a { font-size: 1.6rem; letter-spacing: -.02em; padding: 8px 16px; }
-  .nav-links .nav-cta a { font-size: 1rem; text-align: center; padding: 16px; margin-top: 16px; }
+  .nav-links .nav-cta a { font-size: 1rem; text-align: center; padding: 16px; margin-top: 24px; position: relative; }
+  /* the robin of the hero, still, on the edge of the button: the same picture as on the contact card */
+  .nav-links .nav-cta a::before { content: ''; position: absolute; right: 36px; bottom: calc(100% - 2px); width: 52px; height: 44px; background: url("img/opt/robin-small.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
   .close-menu {
     display: grid; place-items: center;
     position: absolute; top: 16px; right: 16px;
@@ -522,7 +528,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .video-preview video { inset: auto; max-width: none; left: var(--x); top: var(--y); width: var(--w); height: auto; aspect-ratio: 16 / 9; transition: opacity .5s; }
 .video-preview.playing img { opacity: 0; }
 .media--device video { clip-path: var(--cut); }
-.media--window video { aspect-ratio: var(--ratio, 16 / 9); object-position: bottom; border-radius: 16px; box-shadow: 0 24px 48px -24px rgba(16, 18, 20, .45), 0 0 0 1px rgba(16, 18, 20, .06); }
+.media--window video { aspect-ratio: var(--ratio, 16 / 9); object-position: bottom; border-radius: var(--radius-s); box-shadow: 0 24px 48px -24px rgba(16, 18, 20, .45), 0 0 0 1px rgba(16, 18, 20, .06); }
 .media--window-wide video { left: 50%; top: 14%; width: auto; height: 78%; translate: -50% 0; }
 @media (hover: hover) {
   .card:hover .media img { transform: scale(1.035); }
@@ -536,7 +542,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 }
 .card-tags span {                      /* glass pills, always visible */
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
   color: var(--ink);
   background: var(--glass-light);
@@ -570,7 +576,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 /* with a mouse the pointer itself becomes the words */
 .pointer { position: fixed; top: 0; left: 0; z-index: 40; pointer-events: none; }
 .pointer span {
-  display: block; padding: 12px 20px; border-radius: 999px;
+  display: block; padding: 12px 20px; border-radius: var(--radius-c);
   font-size: var(--fs-ui); font-weight: 500; line-height: 1.5; white-space: nowrap;
   color: #fff; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16);
   translate: -50% -50%; scale: .2; opacity: 0; transition: opacity .15s, scale .35s var(--ease-out);
@@ -643,7 +649,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .xp__body p { font-size: 1rem; line-height: 1.55; }
 .xp__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .xp__tags span {
-  padding: 8px 16px; border-radius: 999px; font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
+  padding: 8px 16px; border-radius: var(--radius-s); font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
   background: var(--glass-dark);
   border: 1px solid var(--glass-dark-line);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -663,7 +669,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 /* the material: warm, slightly see-through paper that takes a little colour from the photo, with a lighter sheet in it */
 .panel { --real: 1; --words: 1; isolation: isolate; color: var(--ink); font-size: .875rem; line-height: 20px; }
 .panel::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 24px;
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-l);
   opacity: var(--real);
   background: linear-gradient(180deg, rgba(251, 250, 247, .84), rgba(248, 247, 243, .74));
   border: 1px solid rgba(255, 255, 255, .62);
@@ -676,7 +682,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .panel__head b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
 .panel__head svg { width: 20px; height: 20px; }
 .panel__head.is-low path:first-child, .panel__head:not(.is-low) path:last-child { display: none; }
-.panel__well { margin: 0 8px 8px; border-radius: 16px; background: rgba(255, 254, 252, calc(.78 * var(--real))); box-shadow: 0 0 0 1px rgba(22, 23, 24, calc(.05 * var(--real))); }
+.panel__well { margin: 0 8px 8px; border-radius: var(--radius-s); background: rgba(255, 254, 252, calc(.78 * var(--real))); box-shadow: 0 0 0 1px rgba(22, 23, 24, calc(.05 * var(--real))); }
 .words { clip-path: inset(-4px calc(100% - 100% * var(--words)) -4px 0); }          /* uncovered at full strength, never half visible */
 
 .demo--field { width: 344px; max-width: 100%; padding-top: 4px; }
@@ -1003,7 +1009,7 @@ html.lenis, html.lenis body { height: auto; }
 .tools { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tools li {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 12px 4px 8px; border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-s);
   font-size: .875rem; line-height: 1.5;
   transition: background-color .3s var(--ease-out), border-color .3s var(--ease-out);
 }
@@ -1038,7 +1044,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .case-badge {
   display: inline-block; margin-bottom: 16px;
-  padding: 8px 16px; border-radius: 999px;
+  padding: 8px 16px; border-radius: var(--radius-s);
   font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
   border: 1px solid var(--line); background: var(--surface);
 }
@@ -1216,7 +1222,7 @@ picture { display: contents; }
 /* Current role as a glass pill instead of a mono [ code ] label */
 .nav-status.nav-tag {
   align-items: center; align-self: center;
-  padding: 6px 14px; border-radius: 999px;
+  padding: 6px 14px; border-radius: var(--radius-s);
   font-family: inherit; font-size: .8rem; letter-spacing: 0; text-transform: none;
   color: var(--ink);
   background: rgba(255, 255, 255, .55);
@@ -1260,3 +1266,19 @@ picture { display: contents; }
   .hero-light .navbar:not(.scrolled) .nav-links .nav-cta a { background: var(--ink); color: #fff; }
   .hero-light .navbar:not(.scrolled) .nav-links .nav-cta a:hover { background: #2c2f33; }
 }
+
+/* What is inspiring me now: words on the left, the chess knight in the same ink as the hero on the right. One dot is one pixel, so it is never scaled */
+.now {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+.now__title { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; }
+.now__title .muted { color: var(--muted-display); }
+.now__text > p { margin-top: 16px; max-width: 44ch; color: var(--ink-2); font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.55; text-wrap: pretty; }
+.now__text > .now__title + p { margin-top: 32px; }
+.now__knight { justify-self: center; width: 382px; height: 464px; max-width: none; image-rendering: pixelated; }
+@media (max-width: 900px) {
+  .now { grid-template-columns: 1fr; gap: 48px; margin-top: var(--space-xl); }
+}
+@media (max-width: 440px) { .now__knight { margin-left: -48px; } }          /* the shadow may run out of the margin, the knight itself stays centred */

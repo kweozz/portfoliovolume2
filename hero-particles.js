@@ -566,28 +566,16 @@
     al = max(al, dots); o = vec4(rgb * al, al);
   }`;
 
-  /* the hand on the keyboard: how far a dot goes up, in the units of the drawing. The fingers turn in the knuckle, so the tip moves most.
-     tap.x is the finger in front, tap.y the one behind it, tap.z how far the back of the hand sinks between the wrist and the tips; the arm and the laptop stay where they are */
-  const FINGERS = `
-  float fingers(vec2 q) {
-    if (q.x < 1062. || q.x > 1164. || q.y < 745.) return 0.;
-    float under = 778.6 + .022 * (q.x - 1147.) * (q.x - 1147.), between = min(775., 767.5 + .4 * abs(q.x - 1149.));      // along the round underside of the front finger, and just above its outline
-    float turn = pow(smoothstep(1100., 1160., q.x), 1.3) * step(q.y, under) * mix(tap.y, tap.x, step(between, q.y));
-    float sink = smoothstep(1062., 1118., q.x) * (1. - .85 * smoothstep(1128., 1160., q.x)) * step(q.y, 795. - .2 * (q.x - 1100.));      // down into its own shadow, so no gap opens
-    return turn - sink * tap.z;
-  }`;
-
   /* the loose dots: sand, the outline of the figure, dust */
   const DOT_V = HEADER + `
   layout(location=0) in vec2 at; layout(location=1) in vec4 how; layout(location=2) in vec2 dot_;
-  uniform vec2 size, cells; uniform vec3 view, tap; uniform float T, wind, k, dpr, inked; uniform sampler2D field, grass; out vec3 c; out float al;` + WIND + FINGERS + `
+  uniform vec2 size, cells; uniform float T, wind, k, dpr, inked; uniform sampler2D field, grass; out vec3 c; out float al;` + WIND + `
   void main() {
     float z = how.y, z2 = fract(z * 57.31), hide = 0.; vec2 d = vec2(0.);
     if (how.z > 0.) d = how.z * wind * k * vec2(-2.4 * gust(at.x / k, T - z * .3) + .7 * sin(T * 1.6 + z * 6.283), .5 * sin(T * 1.1 + z2 * 6.283)) * smoothstep(.2, .7, z);
     if (how.x > 0.) hide = step(.07, textureLod(grass, vec2(at.x / size.x, 1. - at.y / size.y), 0.).r);       // the ground clears behind a blade
     vec2 f = textureLod(field, (at / dpr / 16. + .5) / cells, 0.).xy * how.w; float loose = smoothstep(.08, .72, how.w); f *= mix(1., .4 + 1.15 * z, loose);
     float a = (z2 - .5) * 1.5 * loose * smoothstep(0., 9., length(f)); f = vec2(f.x * cos(a) - f.y * sin(a), f.x * sin(a) + f.y * cos(a));      // no two grains take the same way
-    if (tap.x + tap.y + tap.z > 0.) d.y -= floor(fingers((at - view.xy) / view.z) * k / dpr + .5) * dpr;            // whole dots, so they stay sharp
     vec2 p = at + d + f * dpr;
     c = vec3(p.x, size.y - p.y, dot_.x); al = dot_.y;
     gl_Position = hide > 0. ? vec4(2., 2., 2., 1.) : vec4(p.x / size.x * 2. - 1., 1. - p.y / size.y * 2., 0., 1.);
@@ -653,7 +641,7 @@
     };
     if (gl) try { G = setup(); } catch (e) { console.warn('Hero motion off:', e.message); G = null; }
     if (G) {
-      cv.style.cssText = s.out.style.cssText; cv.dataset.layer = 'motion';
+      cv.style.cssText = s.out.style.cssText + ';opacity:0;transition:opacity .5s'; cv.dataset.layer = 'motion';
       cv.addEventListener('webglcontextlost', () => { G = null; s.out.style.visibility = ''; cv.remove(); });
     }
 
@@ -770,46 +758,23 @@
       if (key !== rob.key) { rob.key = key; s.paint(deg, br, tail, dip); }
     }
 
-    /* typing: he is already at it when the page opens. As in real typing the whole hand takes part: it rides along softly, the fingers stay close to the keys,
-       and the next one leaves while the last is still down. When the robin lands or flutters up he stops and looks at it, then he goes on */
-    const TYPE = { float: 1.5, raise: [3.2, 2.8], beat: [.13, .24], word: [3, 8], gap: [.22, .5], words: [4, 8], think: [2.2, 4.5], look: 2.6, hand: 2.4 };
-    const some = r => Math.round(rnd(...r)), typing = { next: .1, keys: some(TYPE.word), words: 9, look: 0, on: 1, turn: 0, clock: 0, up: [{ t: 9, h: 1, y: 0 }, { t: 9, h: 1, y: 0 }], hand: 0, place: .4 };
-    function type(dt) {
-      const t = typing, landing = act && goal === ROBIN.home, near = (a, b, speed) => a + (b - a) * (1 - Math.exp(-dt * speed));
-      if (landing) t.near = true; else if (t.near) { t.near = false; t.look = TYPE.look; }            // it just came down on the laptop
-      t.look -= dt; t.next -= dt; t.clock += dt; const busy = t.look <= 0 && !(act && where === ROBIN.home);
-      if (busy && t.next <= 0) {
-        if (Math.random() < .72) t.turn = 1 - t.turn;                                              // mostly the other finger, sometimes the same one again
-        t.up[t.turn].t = 0; t.up[t.turn].h = rnd(.55, 1); t.next = rnd(...TYPE.beat);
-        if (--t.keys <= 0) { t.keys = some(TYPE.word); t.place = Math.random(); t.next += rnd(...TYPE.gap); if (--t.words <= 0) { t.words = some(TYPE.words); t.next += rnd(...TYPE.think); } }      // another word, another place for the hand
-      }
-      t.on = near(t.on, busy && t.next < .9 ? 1 : 0, 6);                                            // at rest the hand lies down again, exactly as it was drawn
-      let press = 0;
-      const [a, b] = t.up.map((f, i) => {
-        f.t += dt; const v = f.t, low = TYPE.float * t.on, up = st(0, .09, v) * (1 - st(.09, .16, v)), down = st(.09, .16, v) * (1 - st(.2, .4, v)); press = Math.max(press, down);
-        return f.y = near(f.y, low * (1 - down) + Math.max(0, TYPE.raise[i] * f.h * t.on - low) * up, 45);      // a small lift, down, a short press, and back above the keys
-      });
-      t.hand = near(t.hand, t.on * TYPE.hand * (.2 + .4 * t.place + .15 * Math.sin(t.clock * 1.7) + .4 * press), 14);
-      return [a, b, Math.max(0, t.hand)];
-    }
-
-    let raf = 0, last = 0, T = 60, ease = 0, shown = 0, tap = [0, 0, 0];
+    let raf = 0, last = 0, T = 60, ease = 0, shown = 0;
     const show = n => {
       const pass = (p, vao) => { gl.useProgram(p.p); gl.bindVertexArray(vao); p.set('T', T); p.set('wind', ease); };
       gl.bindFramebuffer(gl.FRAMEBUFFER, G.fbo); gl.viewport(0, 0, G.tw, G.th); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.blendEquation(gl.MAX); pass(G.blade, G.bladeVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 30, G.blades);
       gl.blendEquation(gl.FUNC_ADD); gl.bindFramebuffer(gl.FRAMEBUFFER, G.ink); gl.viewport(0, 0, w, hh); gl.clear(gl.COLOR_BUFFER_BIT);
-      pass(G.dot, G.dotVao); G.dot.set('tap', ...tap); gl.drawArrays(gl.POINTS, 0, G.dots);
-      if (n) { G.dot.set('tap', 0, 0, 0); gl.bindVertexArray(G.dustVao); gl.bindBuffer(gl.ARRAY_BUFFER, G.dustBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dustData, 0, n * STRIDE); gl.drawArrays(gl.POINTS, 0, n); }
+      pass(G.dot, G.dotVao); gl.drawArrays(gl.POINTS, 0, G.dots);
+      if (n) { gl.bindVertexArray(G.dustVao); gl.bindBuffer(gl.ARRAY_BUFFER, G.dustBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dustData, 0, n * STRIDE); gl.drawArrays(gl.POINTS, 0, n); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clear(gl.COLOR_BUFFER_BIT); pass(G.screen, G.empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!shown) { shown = 1; s.out.after(cv); s.out.style.visibility = 'hidden'; }          // the same picture, so it takes over at once: the hand moves right away and is never seen twice
+      if (!shown) { shown = 1; s.out.after(cv); cv.offsetWidth; cv.style.opacity = 1; setTimeout(() => { if (G && life?.s === s) s.out.style.visibility = 'hidden'; }, 600); }
     };
     const frame = now => {
       raf = requestAnimationFrame(frame);
       const gap = now - last; if (gap < (small.matches ? 30 : 9)) return;        // phones draw 30 times a second, screens 60 to 75
       last = now; const dt = Math.min(gap / 1000, .05);
       ease = Math.min(1, ease + dt / 2.5); T += dt;                               // the wind picks up slowly
-      if (G) { field(dt); if (!small.matches) tap = type(dt); show(dust(dt)); }
+      if (G) { field(dt); show(dust(dt)); }
       robin(dt);
       scene.frames = (scene.frames || 0) + 1;
     };

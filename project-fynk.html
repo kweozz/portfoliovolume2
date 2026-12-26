@@ -27,6 +27,7 @@
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="contact-branch.js" defer></script>
+  <script src="dots.js" defer></script>
   <script src="robin.js" defer></script>
 </head>
 
@@ -61,7 +62,7 @@
       <p class="subtitle">Social study app that makes focus feel fun</p>
     </div>
     <figure class="case-hero__media">
-      <img src="img/opt/fynk-hero.webp" alt="FYNK hero" width="2000" height="1089" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 680px)" srcset="img/opt/fynk-cover-m.webp"><img src="img/opt/fynk-hero.webp" alt="FYNK hero" width="2000" height="1089" fetchpriority="high" decoding="async"></picture>
     </figure>
   </header>
 
@@ -98,6 +99,7 @@
     <section class="case-block padding">
       <h2 class="eyebrow">The problem</h2>
       <p class="case-lead" data-reveal>3 in 4 teenagers in our survey (n=53) put off schoolwork. Studying gives no instant feedback, everything else on their phone does.</p>
+      <img class="case-block__ink" data-dots src="img/opt/ink-timer.png" alt="" width="236" height="240" loading="lazy" decoding="async">
     </section>
 
     <section class="decisions padding" aria-labelledby="decisions-title">
@@ -130,7 +132,7 @@
           </li>
           <li class="carousel__item" data-reveal style="--d:0.16s">
             <button class="carousel__open" type="button" aria-haspopup="dialog" aria-label="Seven focus modes: read more">
-              <figure class="carousel__media"><video data-src="img/opt/fynkvideo.mp4" data-autoplay muted loop playsinline preload="none" aria-label="FYNK app walkthrough"></video></figure>
+              <figure class="carousel__media"><video data-src="img/opt/fynkvideo.mp4" poster="img/opt/fynkvideo-still.webp" data-autoplay muted loop playsinline preload="none" aria-label="FYNK app walkthrough"></video></figure>
               <span class="carousel__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
             </button>
             <h3>Seven focus modes</h3>

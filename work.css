@@ -9,7 +9,7 @@
   display: inline-flex; align-items: center; gap: 8px;
   margin-bottom: var(--space-md);
   padding: 8px 16px 8px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   border: 1px solid var(--line);
   font-size: var(--fs-ui); text-decoration: none; color: var(--ink-2);
   transition: background .3s, color .3s, border-color .3s;
@@ -78,7 +78,7 @@
 .wako-btn {
   display: inline-flex; align-items: center;
   padding: 16px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-c);
   border: 1px solid rgba(22, 23, 24, .2);
   background: transparent;
   color: var(--ink);
@@ -112,7 +112,7 @@
 .case-info__value { font-size: 1rem; line-height: 1.7; }
 .case-info__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .case-info__tags span {
-  padding: 8px 16px; border-radius: 999px;
+  padding: 8px 16px; border-radius: var(--radius-s);
   background: var(--surface); border: 1px solid var(--line);
   font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
 }
@@ -336,3 +336,19 @@
 .tests__wide { grid-column: 1 / -1; }
 .tests__wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
 @media (max-width: 700px) { .tests__wide ul { grid-template-columns: 1fr; } }
+
+/* One quiet drawing per case: beside the text where there is room, under it on a small screen. One dot is one pixel, so it is never scaled */
+.case-block, .explainer-wrap { position: relative; }
+.case-block__ink, .explainer__ink { display: block; max-width: none; margin-top: 16px; image-rendering: pixelated; }
+@media (min-width: 701px) { .case-block__ink, .explainer__ink { grid-column: 2; } }
+@media (min-width: 1100px) {
+  .case-block > .case-lead { grid-column: 2; grid-row: 1; align-self: start; max-width: min(40ch, calc(100% - 300px)); }
+  .case-page .explainer-wrap:has(.explainer__ink) .explainer { max-width: calc(100% - 376px); }
+  .case-block__ink, .explainer__ink { grid-row: 1; justify-self: end; align-self: center; margin-block: -56px; }
+  .explainer-wrap:has(.explainer__ink) .explainer { grid-row: 1; }
+  .explainer-wrap:has(.explainer__ink) .explainer-cta { grid-row: 2; }
+  .explainer__ink { grid-row: 1 / span 2; margin-block: -40px; }
+}
+/* a small picture stays sharp: shown whole on its own background */
+.olc__card--fit { background: #e4fff0; }
+.olc__card--fit img { object-fit: contain; }

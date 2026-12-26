@@ -13,7 +13,7 @@
 
   /* where it may land: the top edge of an element, x from 0 to 1 along it. The last one is where it wants to end */
   const PERCHES = [                                                          // one spot per section, and far apart
-    ['#work .card--c', .66], ['#expertise .section-label .rule', .72], ['#about .ai__points > :last-child', .72],
+    ['#work .card--c', .66], ['#expertise .section-label .rule', .72], ['#about .bento__tools', .62],
   ].map(([s, x]) => ({ el: document.querySelector(s), x })).filter(p => p.el);
   const MAIL = { el: mail, x: .5, button: true };
   const twig = document.querySelector('.footer__branch'), BRANCH = { el: twig, at: () => twig.perch?.() };
