@@ -517,6 +517,9 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 }
 .media video { position: absolute; inset: 0; opacity: 0; }
 .video-preview.playing video { opacity: 1; }
+/* a recording on black: only the phone is cut out (--phone, measured in the video), so the card itself stays light grey */
+.media--phone video { clip-path: var(--phone); }
+.media--phone.playing img { opacity: 0; }
 @media (hover: hover) {
   .card:hover .media img, .card:hover .media video { transform: scale(1.035); }
 }
@@ -550,15 +553,24 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .meta h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* whole card clickable */
 .meta__arrow { width: 20px; height: 20px; color: var(--muted); transition: transform .5s var(--ease-out), color .3s; }
 .meta__arrow svg { width: 100%; height: 100%; }
-/* what a click gives you: the words slide open beside the arrow, on hover and on keyboard focus */
+/* what a click gives you. With the mouse a label follows the pointer (script.js); with the keyboard the words slide open beside the arrow */
 .meta__go { margin-right: -8px; font-size: var(--fs-ui); font-weight: 500; line-height: 20px; white-space: nowrap; color: var(--ink); clip-path: inset(0 0 0 100%); translate: 8px 0; transition: clip-path .5s var(--ease-out), translate .5s var(--ease-out); }
 @media (hover: hover) {
-  .card:hover .meta__go { clip-path: inset(0); translate: none; }
   .card:hover .meta__arrow { transform: translate(3px, -3px); color: var(--ink); }
 }
 .card:has(a:focus-visible) .meta__go { clip-path: inset(0); translate: none; }
 .card:has(a:focus-visible) .meta__arrow { color: var(--ink); }
 @media (hover: none) { .meta__go { display: none; } }
+@media (hover: hover) and (prefers-reduced-motion: reduce) { .card:hover .meta__go { clip-path: inset(0); translate: none; } }
+
+.follow { position: fixed; top: 0; left: 0; z-index: 40; pointer-events: none; }
+.follow span {
+  display: block; padding: 8px 16px; border-radius: 999px;
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.5; white-space: nowrap;
+  color: #fff; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16);
+  opacity: 0; scale: .8; transform-origin: 0 0; transition: opacity .2s, scale .4s var(--ease-out);
+}
+.follow.is-on span { opacity: 1; scale: 1; }
 
 @media (min-width: 681px) {
   .card { grid-column: span 6; }

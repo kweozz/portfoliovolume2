@@ -214,6 +214,32 @@
     });
   }
 
+  /* ---------- Project cards: "View case" floats along with the mouse. The real pointer stays; the label only trails it ---------- */
+  const work = document.querySelector('.projects__grid');
+  if (finePointer && !reduced && work) {
+    const tag = Object.assign(document.createElement('div'), { className: 'follow', innerHTML: '<span>View case</span>' });
+    tag.setAttribute('aria-hidden', 'true'); document.body.append(tag);
+    let mx = 0, my = 0, x = 0, y = 0, on = false, raf = 0, last = 0;
+    const step = now => {
+      const k = 1 - Math.exp(-Math.min(now - last, 50) / 90); last = now;            // the same speed on every screen
+      x += (mx - x) * k; y += (my - y) * k;
+      const still = Math.abs(mx - x) + Math.abs(my - y) < .1;
+      tag.style.transform = `translate3d(${x}px,${y}px,0)`;
+      raf = still ? 0 : requestAnimationFrame(step);
+    };
+    const show = e => {
+      const now = e.pointerType === 'mouse' && !!e.target.closest?.('.card');
+      if (now) {
+        mx = Math.min(e.clientX + 16, innerWidth - tag.offsetWidth - 8); my = Math.min(e.clientY + 20, innerHeight - tag.offsetHeight - 8);
+        if (!on && getComputedStyle(tag.firstChild).opacity < .05) { x = mx; y = my; }           // it appears at the pointer, it never flies in from elsewhere
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+      }
+      if (now !== on) { on = now; tag.classList.toggle('is-on', on); }
+    };
+    work.addEventListener('pointerover', show); work.addEventListener('pointermove', show);
+    work.addEventListener('pointerleave', () => { on = false; tag.classList.remove('is-on'); });
+  }
+
   /* ---------- Carousel arrows (scroll-snap does the rest) ---------- */
   document.querySelectorAll('[data-carousel]').forEach(car => {
     const track = car.querySelector('.carousel__track');
