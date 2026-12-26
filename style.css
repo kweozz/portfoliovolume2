@@ -102,7 +102,6 @@ h1, h2, h3, p { margin: 0; }
 
 /* Cross-document page transitions (Chrome/Edge/Safari 18+) */
 @view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 ::view-transition-old(root) { animation: vt-out .35s var(--ease-inout) both; }
 ::view-transition-new(root) { animation: vt-in .55s var(--ease-out) both; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }

@@ -232,19 +232,6 @@
     addEventListener('pageshow', () => show(false));                                             // back from a case: start clean
   }
 
-  /* ---------- Opening a case: name the photo that was clicked, so it can grow into the opening photo (work.css) ---------- */
-  let chosen = null;
-  document.addEventListener('click', e => {
-    const a = e.target.closest?.('.card a, .more-work__card');
-    chosen = a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey ? (a.closest('.card') || a).querySelector('.media, .more-work__media') : null;
-    if (chosen) sessionStorage.setItem('case', new URL(a.href).pathname);
-  });
-  addEventListener('pageswap', e => {
-    document.documentElement.classList.remove('from-card');
-    if (chosen && e.viewTransition) chosen.style.viewTransitionName = 'case';
-  });
-  addEventListener('pageshow', () => { if (chosen) chosen.style.viewTransitionName = ''; chosen = null; });
-
   /* ---------- Carousel arrows (scroll-snap does the rest) ---------- */
   document.querySelectorAll('[data-carousel]').forEach(car => {
     const track = car.querySelector('.carousel__track');
