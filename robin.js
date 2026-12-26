@@ -12,9 +12,8 @@
   if (!mail || calmer.matches) return;
 
   /* where it may land: the top edge of an element, x from 0 to 1 along it. The last one is where it wants to end */
-  const PERCHES = [
-    ['#work .section-label .rule', .8], ['#work .card--c', .66], ['#work .card--wide', .8],
-    ['#expertise .section-label .rule', .72], ['#expertise .xp--c', .8], ['#about .section-label .rule', .8], ['#about .ai__points > :last-child', .72],
+  const PERCHES = [                                                          // one spot per section, and far apart
+    ['#work .card--c', .66], ['#expertise .section-label .rule', .72], ['#about .ai__points > :last-child', .72],
   ].map(([s, x]) => ({ el: document.querySelector(s), x })).filter(p => p.el);
   const MAIL = { el: mail, x: .5, button: true };
   const twig = document.querySelector('.footer__branch'), BRANCH = { el: twig, at: () => twig.perch?.() };
@@ -320,7 +319,7 @@
     };
 
     let raf = 0, last = 0, y0 = scrollY, speed = 0, drift = 0, idle = 0, paused = false, quiet = 0, came = -1e9;
-    const PAUSE = .8, BETWEEN = 12000;                                                         // seconds you stand still before it comes, and the least time between two visits
+    const PAUSE = .8, BETWEEN = 20000;                                                         // seconds you stand still before it comes, and the least time between two visits
     const ends = p => p === MAIL || p === BRANCH;
     const frame = now => {
       raf = requestAnimationFrame(frame);

@@ -98,38 +98,62 @@
     kick();
   }
 
-  /* ---------- Expertise: one quiet movement per card, once when it comes into view and again when you point at the card ---------- */
+  /* ---------- Expertise: one small product moment per card, once when it comes into view and again when you point at the card.
+     Everything is drawn from one clock per card, so it can always go back or start over without a jump ---------- */
   const demos = [...document.querySelectorAll('.xp:has(.demo)')];
-  if (reduced || !('IntersectionObserver' in window)) demos.forEach(c => c.classList.add('is-on'));
-  else {
-    /* the sketch is drawn by hand first, and then its lines straighten */
-    const lines = [...document.querySelectorAll('.demo--sketch path')].map((el, n) => {
-      const clean = el.getAttribute('d'), length = el.getTotalLength(), steps = Math.max(8, Math.round(length / 3));
-      const points = Array.from({ length: steps + 1 }, (_, i) => {
-        const at = length * i / steps, o = el.getPointAtLength(at), k = at / 13 + n * 7;
-        return [o.x, o.y, Math.sin(k) * 1.7 + Math.sin(k * .43 + 2) * 2.1, Math.cos(k * .9 + 1) * 1.7 + Math.sin(k * .37) * 2.1];
-      });
-      return { el, clean, points };
-    });
-    const rough = v => lines.forEach(({ el, clean, points }) => el.setAttribute('d', v ? 'M' + points.map(([x, y, a, b]) => (x + a * v).toFixed(2) + ' ' + (y + b * v).toFixed(2)).join('L') : clean));
-    let raf = 0;
-    const straighten = () => {
-      cancelAnimationFrame(raf); rough(1); const t0 = performance.now() + 2500;
-      const step = now => { const t = Math.min(1, Math.max(0, (now - t0) / 1600)), v = 1 - t * t * t * (t * (t * 6 - 15) + 10); if (t) rough(t < 1 ? v : 0); if (t < 1) raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step);
+  if (demos.length && !reduced && 'IntersectionObserver' in window) {
+    const $ = (e, s) => e.querySelector(s), mix = (a, b, t) => a + (b - a) * t, set = (e, v) => { if (e.textContent !== v) e.textContent = v; };
+    const part = (t, a, b) => { const v = Math.min(1, Math.max(0, (t - a) / (b - a))); return v * v * v * (v * (v * 6 - 15) + 10); };
+    const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+    const INK = [25, 53, 155], line = (e, v) => { e.style.strokeDashoffset = 1 - v; e.style.opacity = v > .001 ? 1 : 0; };
+
+    /* a form field: its edge becomes strong enough to see, then it takes the focus. The number is the real contrast of that edge */
+    const field = card => {
+      const box = $(card, '.field'), caret = $(box, 'i'), head = $(card, '.panel__head'), value = $(head, 'b');
+      return [4.4, t => {
+        const c = [212, 216, 222].map((v, i) => Math.round(mix(v, INK[i], part(t, .9, 2.5)))), k = 1.05 / (light(c) + .05), f = part(t, 2.9, 3.6);
+        box.style.borderColor = `rgb(${c})`; box.style.boxShadow = `0 0 0 ${(f * 4).toFixed(2)}px rgba(25, 53, 155, ${(f * .24).toFixed(3)})`; caret.style.opacity = f;
+        set(value, k.toFixed(1) + ':1'); head.classList.toggle('is-low', k < 3);
+      }];
     };
-    rough(1);
-    const busy = new Map(), play = (card, wait) => {
-      busy.set(card, performance.now() + wait + (+card.dataset.ms || 4600));
-      setTimeout(() => { card.classList.add('is-on'); if (card.querySelector('.demo--sketch')) straighten(); }, wait);
+    /* a wireframe that turns into a timer, and one drag that sets the time */
+    const timer = card => {
+      const box = $(card, '.demo'), wire = $(box, '.wire'), lines = [...wire.children], arc = $(box, '.dial__set'), knob = $(box, '.dial__knob'), touch = $(box, '.dial__touch'), num = $(box, '.panel__well b');
+      return [6.8, t => {
+        lines.forEach((e, i) => line(e, part(t, .2 + i * .2, 1.3 + i * .2)));
+        const real = part(t, 2.4, 3.3), fill = part(t, 3, 4), drag = part(t, 4.6, 6.1), v = 25 / 60 * fill + 20 / 60 * drag, w = v * Math.PI * 2 - Math.PI / 2, x = (116 + 68 * Math.cos(w)).toFixed(2), y = (136 + 68 * Math.sin(w)).toFixed(2);
+        box.style.setProperty('--real', real.toFixed(3)); box.style.setProperty('--words', part(t, 3.1, 3.6).toFixed(3));
+        wire.style.opacity = 1 - part(t, 2.9, 3.4); wire.style.stroke = `rgb(${[0, 1, 2].map(i => Math.round(mix(255, [198, 203, 212][i], part(t, 2.5, 3))))})`;
+        arc.setAttribute('d', `M116 68A68 68 0 ${v > .5 ? 1 : 0} 1 ${x} ${y}`); arc.style.visibility = knob.style.visibility = fill > .002 ? '' : 'hidden';
+        for (const e of [knob, touch]) { e.setAttribute('cx', x); e.setAttribute('cy', y); }
+        const press = part(t, 4.2, 4.6) * (1 - part(t, 6.2, 6.7)); touch.setAttribute('opacity', press); touch.setAttribute('r', mix(26, 18, press)); set(num, String(Math.round(25 + 20 * drag)));
+      }];
     };
-    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); play(e.target.closest('.xp'), 400 + i * 500); }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
+    /* two lines that become one, in one movement */
+    const meet = card => {
+      const p = [...card.querySelectorAll('.demo--meet path')], l = [...card.querySelectorAll('.demo--meet span')];
+      return [3.6, t => {
+        const way = 1.5 * part(t, .5, 3), one = Math.min(1, way), two = Math.min(1, Math.max(0, (way - 1) * 2));
+        line(p[0], one); line(p[1], one); line(p[2], two);
+        l.forEach((e, i) => { e.classList.add('words'); e.style.setProperty('--words', (i < 2 ? part(t, .1, .8) : part(t, 2.1, 2.9)).toFixed(3)); });
+      }];
+    };
+
+    const live = new Map(demos.map(card => {
+      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? timer : meet)(card), d = { t: 0, on: false, raf: 0, last: 0 };
+      const step = now => {
+        const dt = Math.min(.05, (now - d.last) / 1000); d.last = now;
+        d.t = d.on ? Math.min(length, d.t + dt) : Math.max(0, d.t - dt * length / .9); draw(d.t);
+        d.raf = (d.on ? d.t < length : d.t > 0) ? requestAnimationFrame(step) : 0;
+      };
+      d.go = on => { d.on = on; if (!d.raf) { d.last = performance.now(); d.raf = requestAnimationFrame(step); } };
+      d.done = () => d.on && d.t >= length; draw(0);
+      return [card, d];
+    }));
+    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); setTimeout(live.get(e.target.closest('.xp')).go, 400 + i * 500, true); }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
     demos.forEach(card => {
-      dio.observe(card.querySelector('.demo'));
-      card.addEventListener('pointerenter', e => {
-        if (e.pointerType === 'touch' || !card.classList.contains('is-on') || performance.now() < busy.get(card)) return;
-        card.classList.remove('is-on'); play(card, 1150);                       // back to the beginning first, softly
-      });
+      const d = live.get(card); dio.observe($(card, '.demo'));
+      card.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && d.done()) { d.go(false); setTimeout(d.go, 1200, true); } });          // back to the beginning first, softly
     });
   }
 

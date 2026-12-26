@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="variants.js" defer></script><!-- preview only: other versions of the cards, chosen in the address. Remove once there is a choice -->
   <script src="script.js" defer></script>
   <script src="hero-particles.js" defer></script>
   <script src="contact-branch.js" defer></script>
@@ -201,11 +200,11 @@
         <article class="xp xp--a" data-tone="light" data-reveal>
           <div class="xp__bg"><picture><source media="(max-width: 680px)" srcset="img/opt/xp-design-800.webp"><img src="img/opt/xp-design.webp" alt="" width="1851" height="1234" loading="lazy" decoding="async" data-parallax></picture></div>
           <div class="xp__top">
-            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM17 13a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg></span>
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></svg></span>
           </div>
-          <div class="demo demo--read" aria-hidden="true">
-            <span class="demo__aa">Aa</span>
-            <span class="demo__note"><b>Hard to read</b><b>Easy to read</b></span>
+          <div class="demo panel demo--field" aria-hidden="true">
+            <p class="panel__head"><span>Contrast</span><b>10.4:1</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/><path d="M6 6l8 8M14 6l-8 8"/></svg></p>
+            <div class="panel__well"><span>Email address</span><p class="field">hello@studio.com<i></i></p></div>
           </div>
           <div class="xp__body">
             <h3 class="xp__title">Design systems &amp; accessibility</h3>
@@ -217,9 +216,13 @@
         <article class="xp xp--b" data-tone="dark" data-reveal style="--d:.1s">
           <div class="xp__bg"><img src="img/opt/xp-development.webp" alt="" width="979" height="1476" loading="lazy" decoding="async" data-parallax></div>
           <div class="xp__top">
-            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.9 3.2l15.2 7.3c1.1.5 1 2.1-.2 2.4l-5.6 1.4-2.4 5.3c-.5 1.1-2.1.9-2.4-.2L3.2 4.7c-.2-1 .7-1.9 1.7-1.5z"/></svg></span>
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4.4l14 5.9c.9.4.8 1.7-.1 2l-5.2 1.5-1.8 5.2c-.3.9-1.6 1-2 .1L4 5.6c-.3-.8.4-1.5 1.2-1.2z"/></svg></span>
           </div>
-          <svg class="demo demo--sketch" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M64 4h72a16 16 0 0 1 16 16v160a16 16 0 0 1-16 16H64a16 16 0 0 1-16-16V20A16 16 0 0 1 64 4z"/><path pathLength="1" d="M90 16h20"/><path pathLength="1" d="M62 32h76v64H62z"/><path pathLength="1" d="M62 88l22-24 18 18 12-12 24 24"/><path pathLength="1" d="M62 116h76"/><path pathLength="1" d="M62 130h48"/><path pathLength="1" d="M82 164a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/><path pathLength="1" d="M110 164a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/><path pathLength="1" d="M138 164a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/></svg>
+          <div class="demo panel demo--timer" aria-hidden="true">
+            <p class="panel__head"><span class="words">Focus</span></p>
+            <div class="panel__well"><p class="words"><b>45</b>min</p></div>
+            <svg viewBox="0 0 232 240" fill="none" stroke-linecap="round"><g class="wire"><rect pathLength="1" x=".75" y=".75" width="230.5" height="238.5" rx="24"/><rect pathLength="1" x="8" y="40" width="216" height="192" rx="16"/><path pathLength="1" d="M116 68a68 68 0 1 1 0 136a68 68 0 1 1 0-136"/><path pathLength="1" d="M24 21h42"/><path pathLength="1" d="M92 129h48"/><path pathLength="1" d="M103 153h26"/></g><circle class="dial" cx="116" cy="136" r="68"/><path class="dial__set" d="M116 68A68 68 0 1 1 48 136"/><circle class="dial__touch" cx="48" cy="136" r="20" opacity="0"/><circle class="dial__knob" cx="48" cy="136" r="9"/></svg>
+          </div>
           <div class="xp__body">
             <h3 class="xp__title">Concept &amp; interactive prototyping</h3>
             <p>From a rough idea to a clickable prototype in real code, with AI speeding up every step. Concepts get tested with users before anyone writes a spec.</p>
@@ -230,7 +233,7 @@
         <article class="xp xp--c" data-tone="mid" data-reveal>
           <div class="xp__bg"><picture><source media="(max-width: 680px)" srcset="img/opt/xp-marketing-800.webp"><img src="img/opt/xp-marketing.webp" alt="" width="1848" height="924" loading="lazy" decoding="async" data-parallax></picture></div>
           <div class="xp__top">
-            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zm7.5 0a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z"/></svg></span>
+            <span class="xp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
           </div>
           <div class="demo demo--meet" aria-hidden="true">
             <svg viewBox="0 0 480 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path pathLength="1" d="M1 32C190 32 200 88 320 88"/><path pathLength="1" d="M1 143C190 143 200 88 320 88"/><path pathLength="1" d="M320 88h159"/></svg>

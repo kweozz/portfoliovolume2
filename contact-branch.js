@@ -9,7 +9,7 @@
   const card = document.querySelector('.footer__card--branch');
   if (!card) return;
   const branch = card.querySelector('.footer__branch'), robin = card.querySelector('.footer__robin'), mail = robin.parentElement;
-  const INK = [25, 53, 155], PAPER = '#f3f4f6';
+  const INK = [25, 53, 155], PAPER = '#f2f3f5';
   const BIRD = { w: 240, h: 203, fx: 101, fy: 193, css: 52 };           // feet in the units of its image, and how wide it stands on the page
   const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
   const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
@@ -56,11 +56,10 @@
     const img = await file(map.src);
     /* a leaf is about as long as the robin. Wide: it hangs in the top right corner. Narrow: it takes the room between the title and the text */
     let w, top = 0;
-    const grow = +document.documentElement.dataset.twig || 1;
-    if (wide) w = 408 * cl(W / 1328, .74, 1.1) * grow;
+    if (wide) w = 457 * cl(W / 1328, .74, 1.1);
     else {
       const from = card.querySelector('.footer__title'), a = from.offsetTop + from.offsetHeight, b = row.offsetTop;
-      w = Math.min(190 * Math.min(W / 342, 1.4) * grow, Math.max(0, b - a + 8) * img.width / img.height);
+      w = Math.min(213 * Math.min(W / 342, 1.4), Math.max(0, b - a + 8) * img.width / img.height);
       top = a + (b - a - w * img.height / img.width) / 2 - 2;
       cell = Math.min(cell, 2);                                            // small leaves need finer dots on a phone
     }
