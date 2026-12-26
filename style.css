@@ -102,6 +102,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Cross-document page transitions (Chrome/Edge/Safari 18+) */
 @view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 ::view-transition-old(root) { animation: vt-out .35s var(--ease-inout) both; }
 ::view-transition-new(root) { animation: vt-in .55s var(--ease-out) both; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
@@ -517,11 +518,15 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 }
 .media video { position: absolute; inset: 0; opacity: 0; }
 .video-preview.playing video { opacity: 1; }
-/* a recording on black: only the phone is cut out (--phone, measured in the video), so the card itself stays light grey */
-.media--phone video { clip-path: var(--phone); }
-.media--phone.playing img { opacity: 0; }
+/* every recording fits in the card as a whole, on the card's own light grey. --w, --x and --y give its size and place.
+   A device is cut out of its recording (--cut, measured in the video); a bare recording becomes a window with a soft shadow */
+.video-preview video { inset: auto; max-width: none; left: var(--x); top: var(--y); width: var(--w); height: auto; aspect-ratio: 16 / 9; transition: opacity .5s; }
+.video-preview.playing img { opacity: 0; }
+.media--device video { clip-path: var(--cut); }
+.media--window video { aspect-ratio: var(--ratio, 16 / 9); object-position: bottom; border-radius: 16px; box-shadow: 0 24px 48px -24px rgba(16, 18, 20, .45), 0 0 0 1px rgba(16, 18, 20, .06); }
+.media--window-wide video { left: 50%; top: 14%; width: auto; height: 78%; translate: -50% 0; }
 @media (hover: hover) {
-  .card:hover .media img, .card:hover .media video { transform: scale(1.035); }
+  .card:hover .media img { transform: scale(1.035); }
 }
 
 .card-tags {
@@ -553,7 +558,7 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 .meta h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* whole card clickable */
 .meta__arrow { width: 20px; height: 20px; color: var(--muted); transition: transform .5s var(--ease-out), color .3s; }
 .meta__arrow svg { width: 100%; height: 100%; }
-/* what a click gives you. With the mouse a label follows the pointer (script.js); with the keyboard the words slide open beside the arrow */
+/* what a click gives you. With the mouse the pointer itself becomes the words (script.js); with the keyboard the words slide open beside the arrow */
 .meta__go { margin-right: -8px; font-size: var(--fs-ui); font-weight: 500; line-height: 20px; white-space: nowrap; color: var(--ink); clip-path: inset(0 0 0 100%); translate: 8px 0; transition: clip-path .5s var(--ease-out), translate .5s var(--ease-out); }
 @media (hover: hover) {
   .card:hover .meta__arrow { transform: translate(3px, -3px); color: var(--ink); }
@@ -563,14 +568,17 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 @media (hover: none) { .meta__go { display: none; } }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .card:hover .meta__go { clip-path: inset(0); translate: none; } }
 
-.follow { position: fixed; top: 0; left: 0; z-index: 40; pointer-events: none; }
-.follow span {
-  display: block; padding: 8px 16px; border-radius: 999px;
+/* with a mouse the pointer itself becomes the words */
+.pointer { position: fixed; top: 0; left: 0; z-index: 40; pointer-events: none; }
+.pointer span {
+  display: block; padding: 12px 20px; border-radius: 999px;
   font-size: var(--fs-ui); font-weight: 500; line-height: 1.5; white-space: nowrap;
   color: #fff; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16);
-  opacity: 0; scale: .8; transform-origin: 0 0; transition: opacity .2s, scale .4s var(--ease-out);
+  translate: -50% -50%; scale: .2; opacity: 0; transition: opacity .15s, scale .35s var(--ease-out);
 }
-.follow.is-on span { opacity: 1; scale: 1; }
+.pointer.is-on span { scale: 1; opacity: 1; }
+.pointer.is-on.is-down span { scale: .94; }
+.has-pointer .card, .has-pointer .card a { cursor: none; }
 
 @media (min-width: 681px) {
   .card { grid-column: span 6; }
