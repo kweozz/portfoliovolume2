@@ -105,7 +105,7 @@
     const $ = (e, s) => e.querySelector(s), mix = (a, b, t) => a + (b - a) * t, set = (e, v) => { if (e.textContent !== v) e.textContent = v; };
     const part = (t, a, b) => { const v = Math.min(1, Math.max(0, (t - a) / (b - a))); return v * v * v * (v * (v * 6 - 15) + 10); };
     const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-    const INK = [25, 53, 155];
+    const INK = [25, 53, 155], line = (e, v) => { e.style.strokeDashoffset = 1 - v; e.style.opacity = v > .001 ? 1 : 0; };
 
     /* a form field: its edge becomes strong enough to see, then it takes the focus. The number is the real contrast of that edge */
     const field = card => {
@@ -116,28 +116,32 @@
         set(value, k.toFixed(1) + ':1'); head.classList.toggle('is-low', k < 3);
       }];
     };
-    /* one screen that grows from grey wireframe shapes into the finished interface, every shape in its own place. Then one press on the button */
-    const build = card => {
-      const shapes = ['.build__img', '.build__title', '.build__text', '.build__btn'].map(s => $(card, s)), btn = shapes[3];
-      return [3, t => {
-        shapes.forEach((e, i) => e.style.setProperty('--done', part(t, .3 + i * .2, 1.3 + i * .2).toFixed(4)));
-        const press = part(t, 2.1, 2.35) * (1 - part(t, 2.4, 2.95));
-        btn.style.scale = 1 - .04 * press; btn.style.setProperty('--ring', press.toFixed(3));
+    /* a sketch that becomes a working screen: one drag of the grip, one press on the button. It ends half and half, so it also reads when it stands still */
+    const proto = card => {
+      const lines = [...card.querySelectorAll('.sketch path')], real = $(card, '.p-real'), idea = $(card, '.p-idea'), grip = $(card, '.p-grip'), btn = $(card, '.p-btn'), touch = $(card, '.p-touch'), label = $(card, '.p-label');
+      return [4.2, t => {
+        lines.forEach((e, i) => line(e, part(t, i * .12, .8 + i * .12)));
+        const x = mix(304, 160, part(t, 1.7, 3)), press = part(t, 3.2, 3.5) * (1 - part(t, 3.6, 4));
+        real.setAttribute('x', x); real.setAttribute('width', 312 - x); idea.setAttribute('width', x - 8);
+        grip.setAttribute('transform', `translate(${(x - 160).toFixed(2)} 0)`); grip.style.opacity = part(t, 1.3, 1.6);
+        touch.setAttribute('opacity', press); touch.setAttribute('r', mix(26, 18, press)); btn.style.scale = 1 - .05 * press; set(label, t > 3.6 ? 'Started' : 'Start');
       }];
     };
-    /* a price that switches to yearly billing: 12 x 10 = 120 a month at a time, 12 x 8 = 96 a year, so 24 less */
-    const price = card => {
-      const well = $(card, '.price'), sum = $(card, '.price__sum .roll');
-      return [1.9, t => {
-        well.style.setProperty('--yearly', part(t, .3, 1).toFixed(4)); well.style.setProperty('--roll', part(t, .5, 1.3).toFixed(4)); well.style.setProperty('--save', part(t, 1.1, 1.8).toFixed(4));
-        sum.style.width = mix(sum.firstElementChild.offsetWidth, sum.lastElementChild.offsetWidth, part(t, .5, 1.3)) + 'px';
-        if (t >= 1.9) sum.style.width = '';
+    /* a person and a briefcase, each with a line, that become one product. No words, so there is nothing to read */
+    const meet = card => {
+      const p = [...card.querySelectorAll('.meet__line')], from = [...card.querySelectorAll('.meet__from')], one = $(card, '.meet__one');
+      const pop = (e, v) => { e.style.opacity = Math.min(1, v * 1.5); e.style.scale = mix(.86, 1, v); };
+      return [2.9, t => {
+        const way = 1.5 * part(t, .4, 2.2), both = Math.min(1, way);
+        from.forEach((e, i) => pop(e, part(t, i * .15, .6 + i * .15)));
+        line(p[0], both); line(p[1], both); line(p[2], Math.min(1, Math.max(0, (way - 1) * 2)));
+        pop(one, part(t, 1.8, 2.9));
       }];
     };
 
     let paused = false; addEventListener('motion', e => { paused = e.detail; });
     const live = new Map(demos.map(card => {
-      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? build : price)(card);
+      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? proto : meet)(card);
       let t = 0, last = 0, raf = 0, begun = false;
       const step = now => { t = Math.min(length, t + Math.min(.05, (now - last) / 1000)); last = now; draw(t); raf = t < length ? requestAnimationFrame(step) : 0; };
       const play = () => { begun = true; if (paused) { t = length; return; } last = performance.now(); raf = requestAnimationFrame(step); };
