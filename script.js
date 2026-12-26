@@ -116,17 +116,15 @@
         set(value, k.toFixed(1) + ':1'); head.classList.toggle('is-low', k < 3);
       }];
     };
-    /* a wireframe that turns into a timer, and one drag that sets the time */
-    const timer = card => {
-      const box = $(card, '.demo'), wire = $(box, '.wire'), lines = [...wire.children], arc = $(box, '.dial__set'), knob = $(box, '.dial__knob'), touch = $(box, '.dial__touch'), num = $(box, '.panel__well b');
-      return [4.8, t => {
-        lines.forEach((e, i) => line(e, part(t, .1 + i * .13, 1 + i * .13)));
-        const real = part(t, 1.7, 2.4), fill = part(t, 2.1, 2.9), drag = part(t, 3.2, 4.3), v = 25 / 60 * fill + 20 / 60 * drag, w = v * Math.PI * 2 - Math.PI / 2, x = (116 + 68 * Math.cos(w)).toFixed(2), y = (136 + 68 * Math.sin(w)).toFixed(2);
-        box.style.setProperty('--real', real.toFixed(3)); box.style.setProperty('--words', part(t, 2.2, 2.6).toFixed(3));
-        wire.style.opacity = 1 - part(t, 2.1, 2.5); wire.style.stroke = `rgb(${[0, 1, 2].map(i => Math.round(mix(255, [198, 203, 212][i], part(t, 1.8, 2.2))))})`;
-        arc.setAttribute('d', `M116 68A68 68 0 ${v > .5 ? 1 : 0} 1 ${x} ${y}`); arc.style.visibility = knob.style.visibility = fill > .002 ? '' : 'hidden';
-        for (const e of [knob, touch]) { e.setAttribute('cx', x); e.setAttribute('cy', y); }
-        const press = part(t, 2.9, 3.2) * (1 - part(t, 4.35, 4.75)); touch.setAttribute('opacity', press); touch.setAttribute('r', mix(26, 18, press)); set(num, String(Math.round(25 + 20 * drag)));
+    /* a sketch that becomes a working screen: one drag of the grip, one press on the button. It ends half and half, so it also reads when it stands still */
+    const proto = card => {
+      const lines = [...card.querySelectorAll('.sketch path')], real = $(card, '.p-real'), idea = $(card, '.p-idea'), grip = $(card, '.p-grip'), btn = $(card, '.p-btn'), touch = $(card, '.p-touch'), label = $(card, '.p-label');
+      return [4.2, t => {
+        lines.forEach((e, i) => line(e, part(t, .1 + i * .12, .9 + i * .12)));
+        const x = mix(304, 160, part(t, 1.7, 3)), press = part(t, 3.2, 3.5) * (1 - part(t, 3.6, 4));
+        real.setAttribute('x', x); real.setAttribute('width', 312 - x); idea.setAttribute('width', x - 8);
+        grip.setAttribute('transform', `translate(${(x - 160).toFixed(2)} 0)`); grip.style.opacity = part(t, 1.3, 1.6);
+        touch.setAttribute('opacity', press); touch.setAttribute('r', mix(26, 18, press)); btn.style.scale = 1 - .05 * press; set(label, t > 3.6 ? 'Started' : 'Start');
       }];
     };
     /* two lines that become one, in one movement */
@@ -140,7 +138,7 @@
     };
 
     const live = new Map(demos.map(card => {
-      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? timer : meet)(card);
+      const [length, draw] = (card.classList.contains('xp--a') ? field : card.classList.contains('xp--b') ? proto : meet)(card);
       let t = 0, last = 0;
       const step = now => { t = Math.min(length, t + Math.min(.05, (now - last) / 1000)); last = now; draw(t); if (t < length) requestAnimationFrame(step); };
       draw(0);

@@ -690,19 +690,20 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
 }
 .field i { width: 1.5px; height: 24px; margin-left: 2px; background: var(--accent); }
 
-.demo--timer { width: 232px; height: 240px; }
-.demo--timer .panel__well { display: grid; place-items: center; height: 192px; }
-.demo--timer .panel__well p { display: grid; justify-items: center; line-height: 20px; }
-.demo--timer .panel__well b { font-size: 2.5rem; font-weight: 400; line-height: 44px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.demo--timer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.wire { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 1; opacity: 0; }
-.dial { stroke: rgba(22, 23, 24, .1); stroke-width: 8; opacity: var(--real); }
-.dial__set { stroke: var(--accent); stroke-width: 8; }
-.dial__knob { fill: #fff; stroke: var(--accent); stroke-width: 3; }
-.dial__touch { fill: rgba(22, 23, 24, .1); stroke: rgba(22, 23, 24, .22); }
+/* one small screen: still a sketch on the left, already working on the right */
+.demo--proto { display: flex; flex-direction: column; width: 320px; max-width: 100%; aspect-ratio: 4 / 3; }          /* the panel shrinks together with the drawing */
+.demo--proto .panel__head { flex: 0 0 16.667%; height: auto; justify-content: space-between; }
+.demo--proto .panel__well { flex: 1; }
+.demo--proto > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sketch { stroke: #5f6673; stroke-width: 1.75; }
+.sketch path { stroke-dasharray: 1; }
+.p-title { font-size: 16px; font-weight: 500; fill: var(--ink); }
+.p-sub { font-size: 13px; fill: var(--ink-2); }
+.p-label { font-size: 14px; font-weight: 500; fill: #fff; }
+.p-btn { transform-box: fill-box; transform-origin: center; }
 
 .xp--c .xp__body { margin-top: auto; }
-.demo--meet { position: absolute; top: 50%; right: max(var(--space-md), 25% - 244px); width: 480px; height: 240px; margin: 0; translate: 0 -50%; }          /* its middle is right under the timer */
+.demo--meet { position: absolute; top: 50%; right: max(var(--space-md), 25% - 244px); width: 480px; height: 240px; margin: 0; translate: 0 -50%; }          /* its middle is right under the panel above */
 .demo--meet .panel__well { display: grid; align-items: center; height: 192px; padding-inline: 24px; }
 .meet { position: relative; }
 .meet svg { display: block; width: 100%; height: auto; overflow: visible; }
