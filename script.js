@@ -98,6 +98,21 @@
     kick();
   }
 
+  /* ---------- Expertise: the small example plays once when you point at the card, or when it comes into view on a touch screen ---------- */
+  if (!reduced) {
+    const play = card => {
+      if (card.classList.contains('is-playing')) return;
+      card.classList.add('is-playing');
+      setTimeout(() => card.classList.remove('is-playing'), 4900);          // the last frame is how it looks at rest
+    };
+    const cards = document.querySelectorAll('.xp:has(.demo)');
+    if (matchMedia('(hover: hover)').matches) cards.forEach(c => c.addEventListener('pointerenter', () => play(c)));
+    else if ('IntersectionObserver' in window) {
+      const pio = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { pio.unobserve(e.target); play(e.target.closest('.xp')); } }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+      cards.forEach(c => pio.observe(c.querySelector('.demo')));
+    }
+  }
+
   /* ---------- Expertise: background parallax (only while visible) ---------- */
   const pImgs = [...document.querySelectorAll('img[data-parallax]')];
   if (pImgs.length && !reduced) {
