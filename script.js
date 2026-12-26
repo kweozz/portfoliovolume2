@@ -81,18 +81,16 @@
     }).observe(explainer);
   }
 
-  /* ---------- Hero: content lifts away, marble drifts slower (scroll parallax) ---------- */
+  /* ---------- Hero: content lifts away on scroll, the illustration stays on its ground ---------- */
   const hero = document.querySelector("[data-hero]");
   if (hero && !reduced) {
     const inner = hero.querySelector(".hero__inner");
-    const canvas = hero.querySelector("canvas");
     let sp = 0, running = false;
     const tick = () => {
       const tsp = clamp01(scrollY / hero.offsetHeight);
       sp = lerp(sp, tsp, 0.18);
       inner.style.transform = `translate3d(0, ${(-sp * 90).toFixed(1)}px, 0)`;
       inner.style.opacity = String(1 - sp * 1.2);
-      if (canvas) canvas.style.transform = `translate3d(0, ${(sp * 25).toFixed(2)}%, 0) scale(${1 + sp * 0.08})`;
       if (Math.abs(sp - tsp) > 0.0005) requestAnimationFrame(tick); else running = false;
     };
     const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
@@ -100,10 +98,7 @@
     kick();
   }
 
-  /* ---------- Hero: clean marble shader (WebGL, falls back to the marble photo) ---------- */
-  const marble = document.querySelector('canvas[data-marble]');
-  if (marble) initMarble(marble);
-
+  /* The marble shader: only the footer uses it now */
   /* Footer: the same ice as one still frame, drawn once when it comes near */
   const still = document.querySelector('canvas[data-marble-still]');
   if (still) {
@@ -452,7 +447,7 @@
       const on = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(on));
       btn.setAttribute('aria-label', `${on ? 'Play' : 'Pause'} ${label}`);
-      if (btn.dataset.motionToggle === 'hero') marble?.setPaused?.(on);
+      if (btn.dataset.motionToggle === 'hero') document.querySelector('.hero__scene')?.setPaused?.(on);
       if (btn.dataset.motionToggle === 'tools') btn.closest('.bento__tools')?.classList.toggle('is-paused', on);
     });
   });

@@ -1109,3 +1109,32 @@ picture { display: contents; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
 }
 @media (min-width: 1025px) { .nav-status.nav-tag { display: inline-flex; } }
+
+/* ---------- Particle hero (hero-particles.js) ---------- */
+.hero__scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero__scene canvas { position: absolute; inset: auto; z-index: auto; width: auto; height: auto; will-change: auto; }
+.hero__scene.is-still, html:not(.js) .hero__scene { background: url("img/opt/hero-still.webp") 100% 100% / auto 42.2% no-repeat; }
+@media (min-aspect-ratio: 1001/1000) { .hero__scene.is-still, html:not(.js) .hero__scene { background-image: url("img/opt/hero-still-wide.webp"); background-size: auto 50.7%; } }
+@media (max-width: 1200px) { .hero__role { max-width: 26ch; line-height: 1.4; } }
+@media (max-aspect-ratio: 1/1) {   /* phones and upright tablets: words in the sky, the field below */
+  .hero { padding-top: 112px; }
+  .hero__title { margin-top: 0; }
+  .hero__role { max-width: 26ch; line-height: 1.4; }
+  .hero__ctas { margin-top: 24px; padding-top: 0; }
+}
+
+/* Ink on paper: the light hero. index.html?look=dark shows the dark one, on localhost only */
+.hero-light .hero { background: linear-gradient(180deg, var(--paper, #fafafa) 92%, var(--bg)); color: var(--ink); }
+.hero-light .hero__role { color: var(--ink-2); }
+.hero-light .hero .btn--light { --b-bg: var(--ink); --b-fg: #fff; --b-hover: #2c2f33; }
+.hero-light .hero .btn--light .btn__arrow { background: none; }
+.hero-light .hero .btn--lg { box-shadow: 0 18px 40px -18px rgba(16, 18, 20, .45); }
+.hero-light .hero .motion-btn { background: rgba(255, 255, 255, .6); border-color: rgba(22, 23, 24, .14); color: var(--ink); }
+@media (hover: hover) { .hero-light .hero .motion-btn:hover { background: #fff; } }
+@media (min-width: 801px) {
+  .hero-light .navbar:not(.scrolled) .nav-links { background: rgba(255, 255, 255, .62); border-color: rgba(22, 23, 24, .1); box-shadow: 0 1px 2px rgba(22, 23, 24, .05), inset 0 1px 0 rgba(255, 255, 255, .9); }
+  .hero-light .navbar:not(.scrolled) .nav-links a:hover,
+  .hero-light .navbar:not(.scrolled) .nav-links a:focus-visible { background: rgba(22, 23, 24, .07); }
+  .hero-light .navbar:not(.scrolled) .nav-links .nav-cta a { background: var(--ink); color: #fff; }
+  .hero-light .navbar:not(.scrolled) .nav-links .nav-cta a:hover { background: #2c2f33; }
+}
