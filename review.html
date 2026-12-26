@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Vergelijking Expertise en contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; } body { font: 400 1rem/1.5 Inter, system-ui, sans-serif; color: #161718; background: #fafafa; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1440px; margin: 0 auto; padding: 64px 56px 128px; } h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; } h2 { font-size: 1.75rem; font-weight: 400; letter-spacing: -.03em; } h3 { font-size: 1rem; font-weight: 500; }
+    p { color: #4a4d52; max-width: 68ch; } .intro { margin-top: 16px; } section { margin-top: 80px; scroll-margin-top: 24px; } section > p { margin-top: 8px; } em { font-style: normal; font-weight: 400; color: #19359b; }
+    .bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid rgba(22,23,24,.12); }
+    button { font: 500 .875rem Inter, sans-serif; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: #161718; cursor: pointer; } .bar [aria-pressed="true"] { background: #161718; color: #fff; } :focus-visible { outline: 2px solid #19359b; outline-offset: 2px; }
+    .rij { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; margin-top: 32px; } .rij.vol { grid-template-columns: minmax(0, 1fr); } body[data-w="390"] .rij { grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr)); }
+    figure { min-width: 0; } figcaption { min-height: 88px; } body[data-w="390"] figcaption { min-height: 112px; } figcaption p { font-size: .9375rem; margin-top: 4px; } .frame { position: relative; overflow: hidden; margin: 0 -8px; background: #fff; border-radius: 32px; height: 480px; } iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; } figure button { margin-top: 8px; padding: 0 16px; border: 1px solid rgba(22,23,24,.16); }
+    .t { overflow-x: auto; margin-top: 24px; } table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9375rem; } th, td { text-align: left; vertical-align: top; padding: 12px 24px 12px 0; border-bottom: 1px solid rgba(22,23,24,.1); } th { font-weight: 500; } a { color: #19359b; text-underline-offset: 3px; }
+    @media (max-width: 860px) { main { padding: 40px 24px 128px; } .rij, body[data-w="390"] .rij { grid-template-columns: minmax(0, 1fr); } figcaption, body[data-w="390"] figcaption { min-height: 0; margin-bottom: 16px; } }
+  </style>
+</head>
+<body data-w="1440">
+  <main>
+    <h1>Expertise en contact, naast elkaar</h1>
+    <p class="intro">Elke card hieronder is de echte site met één variant. Er is nog niets gekozen: de homepage toont nog je huidige cards.</p>
+    <div class="bar" role="group" aria-label="Schermgrootte"><button type="button" data-w="1440" aria-pressed="true">Desktop</button><button type="button" data-w="390" aria-pressed="false">Mobiel</button></div>
+    <section><h2>Design systems &amp; accessibility</h2><p>De tekst staat nu overal op volle sterkte. Er vervaagt niets meer over elkaar.</p><div class="rij">
+      <figure class="v" data-only=".xp--a" data-q="systems=field&icons=glass"><figcaption><h3>Component met contrast en focus <em>Mijn voorkeur</em></h3><p>Een echt invoerveld. De rand haalt eerst 1.4:1 en zakt voor de controle, daarna klopt hij en verschijnt de focus.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--a" data-q="systems=letters&icons=glass"><figcaption><h3>Verbeterde Aa</h3><p>Hetzelfde idee als nu, op een rustig stuk van de foto, met het gemeten contrast ernaast.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--a" data-q="icons="><figcaption><h3>Huidige versie</h3><p>Ter vergelijking.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+    </div></section>
+    <section><h2>Concept &amp; interactive prototyping</h2><p>De getekende lijnen worden de interface zelf. Daarna één handeling: de tijd verslepen van 25 naar 45 minuten.</p><div class="rij">
+      <figure class="v" data-only=".xp--b" data-q="proto=timer&icons=glass"><figcaption><h3>Wireframe wordt timer <em>Mijn voorkeur</em></h3><p>Tekenen, invullen, verslepen, rust. In totaal 6,4 seconden.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--b" data-q="icons="><figcaption><h3>Huidige versie</h3><p>Ter vergelijking.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+    </div></section>
+    <section><h2>Product &amp; business</h2><p>Zelfde tekening. De twee lijnen komen nu in één beweging samen, iets dikker, met grotere labels.</p><div class="rij vol">
+      <figure class="v" data-only=".xp--c" data-q="meet=fine&icons=glass"><figcaption><h3>Verfijnd <em>Mijn voorkeur</em></h3><p>Labels schuiven open op volle sterkte.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--c" data-q="icons="><figcaption><h3>Huidige versie</h3><p>Ter vergelijking.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+    </div></section>
+    <section><h2>Iconen</h2><p>Zelfde plaats linksboven. Variant B gebruikt exact de maten van de icoontegels in je AI-sectie: 48 px, hoek 16 px, icoon 24 px, lijn 1.5 px.</p><div class="rij">
+      <figure class="v" data-only=".xp--a" data-q="icons=loose&systems=field"><figcaption><h3>A, los icoon</h3><p>Drie volle iconen, afgesteld op hetzelfde visuele gewicht.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--a" data-q="icons=glass&systems=field"><figcaption><h3>B, glazen tegel <em>Mijn voorkeur</em></h3><p>Het glas van je tags, de vorm van je AI-tegels.</p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--b" data-q="icons=loose&proto=timer"><figcaption><h3>A op de donkere foto</h3><p></p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".xp--b" data-q="icons=glass&proto=timer"><figcaption><h3>B op de donkere foto <em>Mijn voorkeur</em></h3><p></p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+    </div></section>
+    <section><h2>Contact</h2><p>Het vogeltje landt op de tak, rust daar ongeveer vier seconden, vliegt naar Mail me en blijft daar zitten.</p><div class="rij vol">
+      <figure class="v" data-only=".footer__card" data-q="twig=1.12"><figcaption><h3>Tak 12% groter</h3><p></p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+      <figure class="v" data-only=".footer__card" data-q="twig=1"><figcaption><h3>Tak zoals nu</h3><p></p></figcaption><div class="frame"></div><button type="button">Speel opnieuw</button></figure>
+    </div></section>
+    <section><h2>Waar de homepage nu niet gelijk loopt</h2><p>Gemeten op 1440 px. Hier is nog niets aan veranderd.</p><div class="t"><table>
+      <tr><th>Onderdeel</th><th>Nu</th><th>Voorstel</th></tr>
+      <tr><td>Hoeken van cards</td><td>Projecten 20 px, alle andere cards 28 px</td><td>Overal 28 px, later samen met de projecten</td></tr>
+      <tr><td>Iconen</td><td>Expertise: vol, 28 px, los. AI: lijn 1.5 px, 24 px, in een tegel van 48 px</td><td>Eén familie: variant B</td></tr>
+      <tr><td>Lijndikte</td><td>1.16, 1.5, 1.56 en 1.67 px</td><td>1.5 px</td></tr>
+      <tr><td>Glas</td><td>Vervaging van 10, 12 en 14 px, dekking tussen 16 en 70%</td><td>Twee soorten: licht en donker, telkens 10 px</td></tr>
+      <tr><td>Tags</td><td>Projecten 12.5 px medium met schaduw, Expertise 12 px gewoon zonder schaduw</td><td>Eén tag, zonder schaduw</td></tr>
+      <tr><td>Schaduw</td><td>Tags van projecten hebben een zwevende schaduw, de cards zijn vlak</td><td>Vlak</td></tr>
+      <tr><td>Tekst</td><td>Rond de 25 maten, waaronder 15, 15.2, 16, 17.3, 17.6 en 18.4 px</td><td>Terug naar ongeveer 9 maten</td></tr>
+      <tr><td>Binnenruimte</td><td>Expertise en contact 48 px, About 32 px</td><td>48 px voor grote cards, 32 px voor kleine. Dit mag zo blijven</td></tr>
+      <tr><td>Hover</td><td>Kleur in 0.25, 0.3 of 0.4 s, beweging in 0.3 tot 0.5 s</td><td>Kleur 0.3 s, beweging 0.5 s</td></tr>
+    </table></div></section>
+    <section><h2>Alles samen op de homepage</h2><p><a href="/?systems=field&amp;proto=timer&amp;meet=fine&amp;icons=glass&amp;twig=1.12#expertise">Open de homepage met al mijn voorkeuren</a></p></section>
+  </main>
+  <script>
+    /* a frame is only loaded when it comes near, and starts once it is really in view */
+    const figs = [...document.querySelectorAll('.v')], small = matchMedia('(max-width: 860px)').matches;
+    const size = f => { const i = f.querySelector('iframe'); if (!i || !f.wide) return; const box = f.querySelector('.frame'); box.style.maxWidth = f.wide + 'px'; const k = Math.min(1, box.clientWidth / f.wide); i.style.transform = 'scale(' + k + ')'; box.style.height = f.high * k + 'px'; };
+    const load = f => { const w = +document.body.dataset.w, i = document.createElement('iframe'); i.title = f.querySelector('h3').textContent; i.width = w; i.height = f.dataset.only === '.footer__card' ? 900 : 860; i.src = '/index.html?' + f.dataset.q + '&only=' + encodeURIComponent(f.dataset.only); f.querySelector('.frame').replaceChildren(i); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.querySelector('iframe')) load(e.target); if (!e.isIntersecting) e.target.querySelector('.frame').replaceChildren(); }), { rootMargin: '0px 0px -20% 0px' });
+    figs.forEach(f => { io.observe(f); f.querySelector('button').onclick = () => load(f); });
+    addEventListener('message', e => { if (e.origin !== location.origin || !e.data.card) return; const f = figs.find(f => f.querySelector('iframe')?.contentWindow === e.source); if (f) { f.high = e.data.card; f.wide = e.data.wide; size(f); } });
+    addEventListener('resize', () => figs.forEach(size));
+    const pick = w => { document.body.dataset.w = w; document.querySelectorAll('.bar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w)); figs.forEach(f => { if (f.querySelector('iframe')) load(f); }); };
+    document.querySelectorAll('.bar button').forEach(b => { b.onclick = () => pick(b.dataset.w); }); if (small) pick('390');
+  </script>
+</body>
+</html>

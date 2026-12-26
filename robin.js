@@ -10,14 +10,13 @@
   'use strict';
   const calmer = matchMedia('(prefers-reduced-motion: reduce)'), mail = document.querySelector('.footer__card--branch .btn');
   if (!mail || calmer.matches) return;
-  const linkedin = mail.nextElementSibling;
 
   /* where it may land: the top edge of an element, x from 0 to 1 along it. The last one is where it wants to end */
   const PERCHES = [
     ['#work .section-label .rule', .8], ['#work .card--c', .66], ['#work .card--wide', .8],
     ['#expertise .section-label .rule', .72], ['#expertise .xp--c', .8], ['#about .section-label .rule', .8], ['#about .ai__points > :last-child', .72],
   ].map(([s, x]) => ({ el: document.querySelector(s), x })).filter(p => p.el);
-  const MAIL = { el: mail, x: .5, button: true }, OTHER = { el: linkedin, x: .5, button: true };
+  const MAIL = { el: mail, x: .5, button: true };
   const twig = document.querySelector('.footer__branch'), BRANCH = { el: twig, at: () => twig.perch?.() };
   PERCHES.push(MAIL);
 
@@ -263,7 +262,7 @@
     const hero = () => document.querySelector('.hero__scene [data-layer="robin"]') || document.querySelector('.hero__scene');
     const spot = p => { if (p.at) return p.at(); const r = p.el.getBoundingClientRect(); return { x: r.left + scrollX + r.width * p.x, y: r.top + scrollY - (p.button ? 1.8 : 1) }; };
     /* its place may move, a button that is hovered for example */
-    let on = null, goal = null, here = { x: 0, y: 0 }, yaw = 0, act = null, clock = 0, pace = 1, shown = false, stay = 0, wish = null, wishAt = 0;
+    let on = null, goal = null, here = { x: 0, y: 0 }, yaw = 0, act = null, clock = 0, pace = 1, shown = false, stay = 0;
     let rest = 3, breaths = 0, b = 0, next = 1.6, hops = rnd(30, 50), key = '0|0|0|0', near = false, lastHop = 0;
   /* every gesture is a row of moments: seconds, head (up is positive), knees, tail, feathers. In between it moves on smoothly, and it always ends at rest */
   const GESTURES = {
@@ -281,7 +280,7 @@
   const now_ = () => { let a = [0], i = 0; if (!doing) return [0, 0, 0, 0, 0]; while (i < doing.length && doing[i][0] < since) a = doing[i++]; if (i === doing.length) { doing = null; return [0, 0, 0, 0, 0]; } const f = st(a[0], doing[i][0], since); return [0, 1, 2, 3, 4].map(n => mix(a[n] || 0, doing[i][n] || 0, f)); };
     const tell = detail => dispatchEvent(new CustomEvent('robin', { detail }));
     let from = null, target = null, left = true, down = true, last_ = null;                  // the spots a flight was planned between, and whether its feet let go and touched
-    const land = () => { const moved = on !== goal; act = null; on = goal; s.canvas.style.visibility = 'hidden'; shown = !!on; s.bird.style.visibility = shown ? '' : 'hidden'; if (on) { here = spot(on); s.sit(here.x, here.y, yaw); next = .9; if (moved) stay = on === BRANCH ? rnd(3.2, 5) : rnd(26, 44); tell({ load: +(on === BRANCH) }); } };
+    const land = () => { const moved = on !== goal; act = null; on = goal; s.canvas.style.visibility = 'hidden'; shown = !!on; s.bird.style.visibility = shown ? '' : 'hidden'; if (on) { here = spot(on); s.sit(here.x, here.y, yaw); next = .9; if (moved) stay = on === BRANCH ? rnd(3.6, 4.6) : 0; tell({ load: +(on === BRANCH) }); } };
     const go = move => { act = move; clock = .04; left = move.off < 0; down = false; last_ = null; doing = null; breaths = b = 0; if (key !== '0|0|0|0') { key = '0|0|0|0'; s.paint(0, 0, 0); } s.show(act.pose(clock)); s.bird.style.visibility = 'hidden'; };
     const vanish = () => { act = null; on = goal = null; shown = false; s.bird.style.visibility = s.canvas.style.visibility = 'hidden'; tell({ load: 0 }); };
     const flyTo = p => {
@@ -295,7 +294,7 @@
           a = innerWidth > 900 && Math.abs(side > 0 ? innerWidth - to.x : to.x) < over ? { x: side > 0 ? innerWidth + 10 : -10, y: to.y - 110, air: true } : { x: cl(to.x - side * 120, 30, innerWidth - 30), y: below && y < v * .7 ? scrollY - 30 : y > v * .5 ? scrollY + v + 40 : scrollY - 30, air: true };
         }
       } else { if (!seen) return vanish(); to = { x: a.x + (a.x > innerWidth / 2 ? -1 : 1) * 200, y: scrollY - 70, air: true }; }
-      const move = s.route(a, to, air ? last_.yaw : yaw); pace = cl(move.time / 1.05, 1, 1.55);
+      const move = s.route(a, to, air ? last_.yaw : yaw); pace = cl(move.time / 1.3, 1, 1.25);
       from = a.air ? null : { p: on, ...a }; target = p ? { p, ...to } : null;
       if (on === BRANCH && a.air) tell({ load: 0 });
       goal = p; yaw = move.yaw; go(move);
@@ -309,45 +308,46 @@
     const sees = p => { const y = later(p); return y > .1 && y < .92 && inView(p, .04, .98); };
     const choose = () => {
       const h = hero(); if (h && h.getBoundingClientRect().bottom > 0) return null;         // the one in the hero is still in sight
-      if (inView(MAIL, .1, .97)) {                                                            // first the branch, a little later the button, and now and then back up
-        if (wish) return wish;
-        if (!inView(BRANCH, .08, .92)) return MAIL;
-        if (on !== BRANCH && on !== MAIL && on !== OTHER) return BRANCH;
-        return stay > 0 ? on === OTHER ? MAIL : on : on === BRANCH ? MAIL : BRANCH;
+      if (inView(MAIL, .1, .97)) {                                                            // first the branch, a rest, then the button. There it stays, whatever you point at
+        if (on === MAIL || !BRANCH.at() || on !== BRANCH && !inView(BRANCH, .08, .92)) return MAIL;
+        return on === BRANCH && stay <= 0 ? MAIL : BRANCH;
       }
-      if (on === BRANCH && inView(BRANCH, -.02, 1.02)) return on;
-      if (on && on !== OTHER && inView(on, -.02, 1.02)) return on;                             // it does not hop along, it stays where it is
-      let best = on === OTHER ? MAIL : on, d = 9;
+      if (on === BRANCH && BRANCH.at() && inView(BRANCH, -.02, 1.02)) return on;
+      if (on && inView(on, -.02, 1.02)) return on;                             // it does not hop along, it stays where it is
+      let best = on, d = 9;
       for (const p of PERCHES) if (inView(p, .08, .92)) { const y = later(p), e = Math.abs(y - .5) + (shown ? Math.abs(spot(p).y - here.y) / innerHeight * .5 : 0); if (y < .14 || y > .88) continue; if (e < d) { d = e; best = p; } }
       return best;
     };
 
     let raf = 0, last = 0, y0 = scrollY, speed = 0, drift = 0, idle = 0, paused = false, quiet = 0, came = -1e9;
     const PAUSE = .8, BETWEEN = 12000;                                                         // seconds you stand still before it comes, and the least time between two visits
-    const ends = p => p === MAIL || p === BRANCH || p === OTHER;
+    const ends = p => p === MAIL || p === BRANCH;
     const frame = now => {
       raf = requestAnimationFrame(frame);
       const gap = now - last; if (gap < 9) return;
       last = now; const dt = Math.min(gap / 1000, .05);
       drift = mix(drift, (scrollY - y0) / dt, .2); if (Math.abs(drift) < 4) drift = 0; speed = Math.abs(drift); y0 = scrollY; quiet = speed ? 0 : quiet + dt;
       if (act) {
-        clock += dt * pace;
+        clock += dt * (down ? .6 : pace);                                                    // once it stands it takes its time to fold its wings
         /* a perch can move: the twig swings and a button lifts. It leaves from where its feet are now, and it lands where the perch is by then */
         const pose = act.pose(clock); if (!pose) return land();
-        for (const [e, w] of [[from, 1 - st(act.off, act.off + .16, clock)], [target, st(act.touch - .45, act.touch - .05, clock)]]) if (e && w) { const n = spot(e.p); if (n) { pose.x += (n.x - e.x) * w; pose.y += (n.y - e.y) * w; } }
+        for (const [e, w, tight] of [[from, 1 - st(act.off, act.off + .16, clock), 1], [target, st(0, act.touch * .8, clock), st(act.touch - .3, act.touch, clock)]]) if (e) {
+          const n = spot(e.p) || e, X = n.x - e.x, Y = n.y - e.y, k = (d, o) => o + cl((d - o) * Math.min(1, dt * 7), -dt * 900, dt * 900);          // a page that changes shape is followed softly, and exactly only at the touch
+          e.X = k(X, e.X ?? X); e.Y = k(Y, e.Y ?? Y); pose.x += mix(e.X, X, tight) * w; pose.y += mix(e.Y, Y, tight) * w;
+        }
         if (!left && clock >= act.off) { left = true; if (on === BRANCH) tell({ load: 0, push: 16 }); }                        // the jump pushes the twig down, then it springs up
         if (!down && clock >= act.touch) { down = true; if (goal === BRANCH) tell({ load: 1, push: 34 }); }                    // the moment its feet touch
         s.show(pose); last_ = { x: pose.x, y: pose.y, yaw: pose.yaw }; tell(pose.open > .3 ? { x: pose.x, y: pose.y } : {});
         if (goal && !down && !inView(goal, -.05, 1.05) && (pose.y < scrollY - 20 || pose.y > scrollY + innerHeight + 70)) return vanish();          // you have scrolled on: it does not chase you
         return;
       }
-      const p = choose(), pending = wish && now < wishAt;
-      if (p !== on && !pending && (!p ? speed < 900 : p === wish || sees(p) && (ends(p) ? quiet > .3 : quiet > PAUSE && now - came > BETWEEN))) { if (p) came = now; return flyTo(p); }
+      const p = choose();
+      if (p !== on && (!p ? speed < 900 : sees(p) && (ends(p) ? quiet > .3 : quiet > PAUSE && now - came > BETWEEN))) { if (p) came = now; return flyTo(p); }
       const visible = shown && on && inView(on, -.1, 1.1);
       if (!visible) { if ((idle += dt) > .8 && speed < 1 && p === on) { cancelAnimationFrame(raf); raf = 0; } return; }
-      idle = 0; if (!near) stay -= dt;
-      const at = spot(on); if (Math.abs(at.x - here.x) > .05 || Math.abs(at.y - here.y) > .05) { here = at; s.sit(here.x, here.y, yaw); }
-      if ((hops -= dt) <= 0 && !doing) return hop();
+      idle = 0; stay -= dt;
+      const at = spot(on); if (at && (Math.abs(at.x - here.x) > .05 || Math.abs(at.y - here.y) > .05)) { here = at; s.sit(here.x, here.y, yaw); }
+      if (!ends(on) && (hops -= dt) <= 0 && !doing) return hop();
       if (near && !doing) { begin('first'); doing = [[.14, 12], [.9, 12], [1.1]]; } else if (doing) since += dt; else if ((next -= dt) <= 0) { begin(pick()); next = rnd(1.4, 4.2); }
       if (breaths > 0) { b += dt / 2.7; if (b >= breaths) { breaths = b = 0; rest = rnd(3, 7); } } else if ((rest -= dt) <= 0) breaths = 2 + (Math.random() * 3 | 0);
       const [, head, knees, lift, puff] = now_(), deg = Math.round(head) || 0, dip = Math.round(knees), tail = Math.round(lift / 2) * 2 || 0, br = Math.round(Math.max(puff, breaths ? Math.pow(Math.sin(b * Math.PI), 2) : 0) * 6) / 6, k = deg + '|' + br + '|' + tail + '|' + dip;
@@ -355,14 +355,9 @@
     };
     const wake = () => { if (!raf && !document.hidden && !calmer.matches && !paused) { idle = 0; last = performance.now(); raf = requestAnimationFrame(frame); } };
 
-    /* it notices you: it looks up when the cursor comes close, flutters up when you touch it, and hops along to the button you point at */
-    const notice = e => { if (!shown || act) return near = false; const d = Math.hypot(e.pageX - here.x, e.pageY - here.y + 20); near = d < 110; if (d < 34) hop(); };
-    addEventListener('pointermove', notice, { passive: true }); addEventListener('pointerdown', notice, { passive: true });
-    if (matchMedia('(hover: hover)').matches) {
-      linkedin.addEventListener('pointerenter', () => { wish = OTHER; wishAt = performance.now() + 140; wake(); });
-      linkedin.addEventListener('pointerleave', () => { wish = null; if (on === OTHER) { wish = OTHER; wishAt = 0; setTimeout(() => { if (!linkedin.matches(':hover')) wish = null; }, 1600); } });
-      mail.addEventListener('pointerenter', () => { wish = null; if (on === MAIL) hop(); else if (on === BRANCH) stay = 0; });
-    }
+    /* it notices you: it looks up when the cursor comes close. Pointing never makes it move to another place */
+    const notice = e => { if (!shown || act) return near = false; const d = Math.hypot(e.pageX - here.x, e.pageY - here.y + 20); near = d < 110; };
+    addEventListener('pointermove', notice, { passive: true });
     addEventListener('scroll', wake, { passive: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); });
     new ResizeObserver(() => { sky.style.height = document.body.offsetHeight + 'px'; if (dpr !== (devicePixelRatio || 1)) { act = null; make(); key = '0|0|0|0'; if (on) land(); } wake(); }).observe(document.body);

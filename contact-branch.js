@@ -56,10 +56,11 @@
     const img = await file(map.src);
     /* a leaf is about as long as the robin. Wide: it hangs in the top right corner. Narrow: it takes the room between the title and the text */
     let w, top = 0;
-    if (wide) w = 408 * cl(W / 1328, .74, 1.1);
+    const grow = +document.documentElement.dataset.twig || 1;
+    if (wide) w = 408 * cl(W / 1328, .74, 1.1) * grow;
     else {
       const from = card.querySelector('.footer__title'), a = from.offsetTop + from.offsetHeight, b = row.offsetTop;
-      w = Math.min(190 * Math.min(W / 342, 1.4), Math.max(0, b - a + 8) * img.width / img.height);
+      w = Math.min(190 * Math.min(W / 342, 1.4) * grow, Math.max(0, b - a + 8) * img.width / img.height);
       top = a + (b - a - w * img.height / img.width) / 2 - 2;
       cell = Math.min(cell, 2);                                            // small leaves need finer dots on a phone
     }

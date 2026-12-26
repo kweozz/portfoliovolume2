@@ -120,7 +120,7 @@
     };
     rough(1);
     const busy = new Map(), play = (card, wait) => {
-      busy.set(card, performance.now() + wait + 4600);
+      busy.set(card, performance.now() + wait + (+card.dataset.ms || 4600));
       setTimeout(() => { card.classList.add('is-on'); if (card.querySelector('.demo--sketch')) straighten(); }, wait);
     };
     const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); play(e.target.closest('.xp'), 400 + i * 500); }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
