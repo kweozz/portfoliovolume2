@@ -98,134 +98,6 @@
     kick();
   }
 
-  /* The marble shader: only the footer uses it now */
-  /* Footer: the same ice as one still frame, drawn once when it comes near */
-  const still = document.querySelector('canvas[data-marble-still]');
-  if (still) {
-    const sio = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      sio.disconnect();
-      initMarble(still, true);
-    }, { rootMargin: '600px 0px' });
-    sio.observe(still);
-  }
-
-  function initMarble(canvas, frozen = false) {
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-    if (!gl) { canvas.remove(); return; }
-
-    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    const fs = `precision mediump float;
-      uniform vec2 r; uniform float t; uniform vec2 m; uniform float mi;
-      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
-        return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
-      float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);
-        for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.03;a*=.5;}return v;}
-      float rid(vec2 p){return 1.-abs(2.*fbm(p)-1.);}           /* ridged noise: sharp ice folds */
-      void main(){
-        vec2 uv=gl_FragCoord.xy/r;
-        vec2 p=(gl_FragCoord.xy-.5*r)/r.y*1.3;
-        vec2 d=p-m; float L=exp(-dot(d,d)*5.)*mi;               /* cursor acts like a soft lens */
-        p-=d*L*.3;
-        float T=t*.03;
-        vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
-        vec2 w=vec2(fbm(p+2.4*q+vec2(1.7,9.2)+T),fbm(p+2.4*q+vec2(8.3,2.8)-T*.7));
-        float f=fbm(p+2.*w);
-        vec2 ip=p*1.1+w*1.6;
-        float A=rid(ip), B=rid(ip+vec2(.012,.018));
-        float edge=pow(A,14.);                                   /* bright ribbon edges */
-        float sheet=smoothstep(.62,.95,A);                       /* translucent ice sheets */
-        float relief=clamp((A-B)*9.,-1.,1.);                     /* light from the top left */
-        float crack=pow(rid(p*3.2+w*2.5+3.1),38.)*smoothstep(.4,.8,f);
-        vec2 g=p*18.+w*2., gi=floor(g), gf=fract(g);
-        float bub=step(.94,h(gi))*(1.-smoothstep(.04,.09,length(gf-(.2+.6*vec2(h(gi+3.1),h(gi+7.7))))))*smoothstep(.45,.75,f);
-        /* palette from the ice close-ups: night navy, deep teal, steel blue, ice white */
-        vec3 night=vec3(.015,.03,.045), deep=vec3(.035,.11,.15), teal=vec3(.08,.26,.32), steel=vec3(.42,.58,.67), ice=vec3(.86,.93,.97);
-        vec3 c=mix(night,deep,smoothstep(.2,.8,f));
-        c=mix(c,teal,smoothstep(.45,.95,length(w)-.15)*.6);
-        c=mix(c,steel,smoothstep(.55,.92,fbm(p*.7+q*1.4))*smoothstep(.25,.95,uv.x)*.5); /* lighter ice drifts in from the right, text side stays dark */
-        float zone=smoothstep(.36,.62,fbm(p*.45+q*.8+3.7))*mix(.35,1.,smoothstep(.15,.75,uv.x)); /* ice only in calm patches, quieter behind the text */
-        c=mix(c,steel,sheet*.28*zone);
-        c+=relief*.05*zone;
-        c=mix(c,ice,pow(A,18.)*.62*zone);
-        c=mix(c,ice,crack*.12*zone);
-        float spec=step(.978,h(gi+11.))*(1.-smoothstep(.015,.045,length(gf-(.2+.6*vec2(h(gi+5.3),h(gi+9.1))))));
-        c=mix(c,ice,(spec*.4+bub*.1)*zone);                              /* tiny suspended specks, like the photos */
-        c+=steel*L*.08;
-        c+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
-        gl_FragColor=vec4(c,1.);
-      }`;
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'a');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uM = gl.getUniformLocation(prog, 'm'), uMI = gl.getUniformLocation(prog, 'mi');
-
-    const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 1); // soft image: 1x is plenty and keeps the GPU cool
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uR, canvas.width, canvas.height);
-      if (frozen) drawStill();
-    };
-    function drawStill() {
-      gl.uniform1f(uT, 95); gl.uniform2f(uM, 0, 0); gl.uniform1f(uMI, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      canvas.classList.add('is-drawn');
-    }
-    resize();
-    new ResizeObserver(resize).observe(canvas);
-    if (frozen) return;
-
-    let mx = 0, my = 0, cx = 0, cy = 0, mi = 0, ci = 0, visible = true, raf = 0;
-    const start = performance.now() - 40000; // start mid-flow, not at a blank state
-    const host = canvas.parentElement;
-    if (finePointer) host.addEventListener('pointermove', e => {
-      const r = host.getBoundingClientRect();
-      // same space as the shader's p: centred, scaled by height
-      mx = (e.clientX - r.left - r.width / 2) / r.height * 1.3;
-      my = (r.height / 2 - (e.clientY - r.top)) / r.height * 1.3;
-      mi = 1;
-    });
-    if (finePointer) host.addEventListener('pointerleave', () => { mi = 0; });
-    let paused = false, pausedAt = 0, offset = 0;
-    const frame = now => {
-      cx = lerp(cx, mx, 0.06); cy = lerp(cy, my, 0.06); ci = lerp(ci, mi, 0.03);
-      gl.uniform1f(uT, ((paused ? pausedAt : now) - start - offset) / 1000);
-      gl.uniform2f(uM, cx, cy);
-      gl.uniform1f(uMI, ci);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (visible && !reduced && !paused) raf = requestAnimationFrame(frame);
-    };
-    canvas.setPaused = p => {
-      const now = performance.now();
-      if (p === paused) return;
-      paused = p;
-      if (p) { pausedAt = now; cancelAnimationFrame(raf); }
-      else { offset += now - pausedAt; if (visible) raf = requestAnimationFrame(frame); }
-    };
-    new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible && !paused) raf = requestAnimationFrame(frame);
-    }).observe(canvas);
-    document.addEventListener('visibilitychange', () => {
-      cancelAnimationFrame(raf);
-      if (!document.hidden && visible && !paused) raf = requestAnimationFrame(frame);
-    });
-    requestAnimationFrame(frame); // reduced motion: one static frame
-  }
-
   /* ---------- Expertise: background parallax (only while visible) ---------- */
   const pImgs = [...document.querySelectorAll('img[data-parallax]')];
   if (pImgs.length && !reduced) {
@@ -377,7 +249,10 @@
     const vio = new IntersectionObserver(entries => {
       entries.forEach(({ target: v, isIntersecting }) => {
         if (isIntersecting) {
-          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          if (!v.src && v.dataset.src) {
+            if (reduced) { v.controls = true; v.preload = 'metadata'; }          // less motion: one still, and a play button
+            v.src = v.dataset.src + (reduced ? '#t=1.5' : '');
+          }
           if (!reduced) v.play().catch(() => {});
         } else v.pause();
       });
@@ -447,7 +322,7 @@
       const on = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(on));
       btn.setAttribute('aria-label', `${on ? 'Play' : 'Pause'} ${label}`);
-      if (btn.dataset.motionToggle === 'hero') document.querySelector('.hero__scene')?.setPaused?.(on);
+      if (btn.dataset.motionToggle === 'hero') { document.querySelector('.hero__scene')?.setPaused?.(on); dispatchEvent(new CustomEvent('motion', { detail: on })); }
       if (btn.dataset.motionToggle === 'tools') btn.closest('.bento__tools')?.classList.toggle('is-paused', on);
     });
   });

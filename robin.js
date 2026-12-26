@@ -1,7 +1,8 @@
 /* ===========================================================
    The robin travels along: once it has left the screen with the hero, it turns up again further down.
    It rests on the thin lines beside the section titles and on the edges of a few cards, and ends on the branch of the contact card and the mail button.
-   It only takes off when its place scrolls away, never rests on text and never catches a click.
+   It stays in the background: it never comes while you scroll, only once you have stopped for a moment, and then not again for a while.
+   A place that scrolls away takes it along. On the case pages it is only at the contact card. It never rests on text and never catches a click.
    How it is printed, sits and flies is the same as in hero-particles.js, in page pixels instead of the units of the drawing.
    Less motion asked for: this file does nothing, and contact-branch.js leaves a still robin on the button.
    =========================================================== */
@@ -14,7 +15,7 @@
   /* where it may land: the top edge of an element, x from 0 to 1 along it. The last one is where it wants to end */
   const PERCHES = [
     ['#work .section-label .rule', .8], ['#work .card--c', .66], ['#work .card--wide', .8],
-    ['#expertise .section-label .rule', .72], ['#about .section-label .rule', .8], ['#about .ai__points > :last-child', .72],
+    ['#expertise .section-label .rule', .72], ['#expertise .xp--c', .8], ['#about .section-label .rule', .8], ['#about .ai__points > :last-child', .72],
   ].map(([s, x]) => ({ el: document.querySelector(s), x })).filter(p => p.el);
   const MAIL = { el: mail, x: .5, button: true }, OTHER = { el: linkedin, x: .5, button: true };
   const twig = document.querySelector('.footer__branch'), BRANCH = { el: twig, at: () => twig.perch?.() };
@@ -225,7 +226,7 @@
         if (t < off + T) {
           const s = t - off, q = cl(s * N, 0, list.length - 1.001), o = list[q | 0], e = list[(q | 0) + 1], F = q % 1, x = mix(o.x, e.x, F), y = mix(o.y, e.y, F), b = o.brake, air = jump ? st(.05, .22, s) : 1;
           const slip = [(x - A.x) / SIZE, (y - A.y) / SIZE], gone = jump ? st(26, 52, Math.hypot(...slip)) : 1, near = land ? st(.12, .8, b) : 0;      // the legs stretch until the toes let go
-          return { x, y, yaw: yaw1, ph: mix(o.ph, e.ph, F) + extra * s / T, amp: mix(o.f, 1, b) * (1 - .12 * b), open: mix(.86, 1, o.f), brake: b, pitch: mix(cl(-25 + o.climb * .8, -40, 14), 34, b), trail: mix(mix(26, 44, air), 30, b), spread: Math.max(b, .5 * (1 - air)), slim: air * (1 - b),
+          return { x, y, yaw: jump ? yaw1 : mix(yaw0, yaw1, st(0, .26, s)), ph: mix(o.ph, e.ph, F) + extra * s / T, amp: mix(o.f, 1, b) * (1 - .12 * b), open: mix(.86, 1, o.f), brake: b, pitch: mix(cl(-25 + o.climb * .8, -40, 14), 34, b), trail: mix(mix(26, 44, air), 30, b), spread: Math.max(b, .5 * (1 - air)), slim: air * (1 - b),
             reach: Math.max(jump ? 1 - st(.07, .24, s) : 0, near), swing: near ? -11 : 14 + 30 * gone, down: 1 - gone, slip, give: jump ? 17 * (1 - st(0, .05, s)) : 0 };
         }
         if (!land) return null;
@@ -233,11 +234,11 @@
         const run = TOUCH * s * Math.exp(-s * 23), sink = s * 22 * Math.exp(1 - s * 22), fold = 1 - st(.03, .24, s);
         return { x: B.x + h * run, y: B.y, yaw: yaw1, slip: [h * run / SIZE, 0], ph: Math.PI / 2 + 2.2 * st(0, .26, s), amp: .88, open: fold, brake: 1, pitch: 34 * Math.exp(-s * 15) - 9 * s * 20 * Math.exp(1 - s * 20), trail: 30 * Math.exp(-s * 16) - 13 * s * 18 * Math.exp(1 - s * 18), spread: 1 - st(0, .2, s), give: 15 * sink };
       };
-      return { pose, yaw: yaw1 };
+      return { pose, yaw: yaw1, off: jump ? off : -1, touch: land ? off + T : 99, time: off + T };
     };
     /* a small flutter on the spot: a push, a few beats, a little way up and round, and down on the same toes */
     const HOP = { off: .1, air: .6, high: 30, beats: 6 };
-    const hop = (A, yaw) => ({ yaw, pose: t => {
+    const hop = (A, yaw) => ({ yaw, off: HOP.off, touch: HOP.off + HOP.air, time: HOP.off + HOP.air, pose: t => {
       const h = yaw ? 1 : -1, k = st(0, HOP.off, t), s = t - HOP.off, j = s / HOP.air, e = s - HOP.air;
       if (s < 0) return { x: A.x, y: A.y, yaw, ph: 1.5, amp: 1, open: .8 * st(.05, HOP.off, t), brake: 0, pitch: -9 * k, trail: 14 * k, give: 14 * k };
       if (e < 0) {
@@ -263,7 +264,7 @@
     const spot = p => { if (p.at) return p.at(); const r = p.el.getBoundingClientRect(); return { x: r.left + scrollX + r.width * p.x, y: r.top + scrollY - (p.button ? 1.8 : 1) }; };
     /* its place may move, a button that is hovered for example */
     let on = null, goal = null, here = { x: 0, y: 0 }, yaw = 0, act = null, clock = 0, pace = 1, shown = false, stay = 0, wish = null, wishAt = 0;
-    let rest = 3, breaths = 0, b = 0, next = 1.6, hops = rnd(16, 30), key = '0|0|0|0', near = false, lastHop = 0;
+    let rest = 3, breaths = 0, b = 0, next = 1.6, hops = rnd(30, 50), key = '0|0|0|0', near = false, lastHop = 0;
   /* every gesture is a row of moments: seconds, head (up is positive), knees, tail, feathers. In between it moves on smoothly, and it always ends at rest */
   const GESTURES = {
     look: () => { const a = [12, 9, 13, -7][Math.random() * 4 | 0], b = Math.random() < .5 ? a : a > 0 ? 4 : -2, w = rnd(.5, 1.3), v = w + rnd(.4, 1.1); return [[.13, a], [w, a], [w + .12, b], [v, b], [v + .15]]; },
@@ -278,24 +279,34 @@
   const begin = name => { doing = GESTURES[name](); since = 0; latest = name; };
   const pick = () => { let n = Math.random(); for (const [name, odds] of ODDS) if ((n -= odds) < 0) return name === latest && name !== 'look' ? 'look' : name; return 'look'; };
   const now_ = () => { let a = [0], i = 0; if (!doing) return [0, 0, 0, 0, 0]; while (i < doing.length && doing[i][0] < since) a = doing[i++]; if (i === doing.length) { doing = null; return [0, 0, 0, 0, 0]; } const f = st(a[0], doing[i][0], since); return [0, 1, 2, 3, 4].map(n => mix(a[n] || 0, doing[i][n] || 0, f)); };
-    const weigh = weight => dispatchEvent(new CustomEvent('robin', { detail: { weight } }));
-    const land = () => { const moved = on !== goal; act = null; on = goal; s.canvas.style.visibility = 'hidden'; shown = !!on; s.bird.style.visibility = shown ? '' : 'hidden'; if (on) { here = spot(on); s.sit(here.x, here.y, yaw); next = .9; if (moved) stay = on === BRANCH ? rnd(3.2, 5) : rnd(26, 44); if (on === BRANCH && moved) weigh(26); } };
-    const go = move => { act = move; clock = .04; doing = null; breaths = b = 0; if (key !== '0|0|0|0') { key = '0|0|0|0'; s.paint(0, 0, 0); } s.show(act.pose(clock)); s.bird.style.visibility = 'hidden'; };
+    const tell = detail => dispatchEvent(new CustomEvent('robin', { detail }));
+    let from = null, target = null, left = true, down = true, last_ = null;                  // the spots a flight was planned between, and whether its feet let go and touched
+    const land = () => { const moved = on !== goal; act = null; on = goal; s.canvas.style.visibility = 'hidden'; shown = !!on; s.bird.style.visibility = shown ? '' : 'hidden'; if (on) { here = spot(on); s.sit(here.x, here.y, yaw); next = .9; if (moved) stay = on === BRANCH ? rnd(3.2, 5) : rnd(26, 44); tell({ load: +(on === BRANCH) }); } };
+    const go = move => { act = move; clock = .04; left = move.off < 0; down = false; last_ = null; doing = null; breaths = b = 0; if (key !== '0|0|0|0') { key = '0|0|0|0'; s.paint(0, 0, 0); } s.show(act.pose(clock)); s.bird.style.visibility = 'hidden'; };
+    const vanish = () => { act = null; on = goal = null; shown = false; s.bird.style.visibility = s.canvas.style.visibility = 'hidden'; tell({ load: 0 }); };
     const flyTo = p => {
-      const v = innerHeight, seen = shown && here.y > scrollY - 10 && here.y < scrollY + v + 40;
-      let from = here, to;
+      const v = innerHeight, air = act && last_, now = air ? last_ : here, seen = (shown || air) && now.y > scrollY + 10 && now.y < scrollY + v + 30;
+      let a = air ? { x: last_.x, y: last_.y, air: true } : here, to;
       if (p) {
         to = spot(p);
-        if (!seen) { const below = !on || to.y > here.y; from = { x: cl(to.x + (to.x > innerWidth * .45 ? -1 : 1) * innerWidth * .42, 30, innerWidth - 30), y: below ? scrollY - 50 : scrollY + v + 60, air: true }; }
-      } else { if (!seen) { shown = false; on = null; s.bird.style.visibility = 'hidden'; return; } to = { x: here.x + (here.x > innerWidth / 2 ? -1 : 1) * 260, y: scrollY - 70, air: true }; }
-      const move = s.route(from, to, yaw); pace = cl(Math.hypot(to.x - from.x, to.y - from.y) / 620, 1, 1.7);
-      if (on === BRANCH && seen) weigh(18);
+        /* never a long way: when it was left behind, it comes in over the nearest edge of the screen, close to where it is going */
+        if (!seen) {
+          const y = to.y - scrollY, below = drift ? drift > 0 : y < v / 2, side = to.x > innerWidth / 2 ? 1 : -1, over = Math.min(y, v - y) + 50;
+          a = innerWidth > 900 && Math.abs(side > 0 ? innerWidth - to.x : to.x) < over ? { x: side > 0 ? innerWidth + 10 : -10, y: to.y - 110, air: true } : { x: cl(to.x - side * 120, 30, innerWidth - 30), y: below && y < v * .7 ? scrollY - 30 : y > v * .5 ? scrollY + v + 40 : scrollY - 30, air: true };
+        }
+      } else { if (!seen) return vanish(); to = { x: a.x + (a.x > innerWidth / 2 ? -1 : 1) * 200, y: scrollY - 70, air: true }; }
+      const move = s.route(a, to, air ? last_.yaw : yaw); pace = cl(move.time / 1.05, 1, 1.55);
+      from = a.air ? null : { p: on, ...a }; target = p ? { p, ...to } : null;
+      if (on === BRANCH && a.air) tell({ load: 0 });
       goal = p; yaw = move.yaw; go(move);
     };
-    const hop = () => { if (act || !on || performance.now() - lastHop < 1500) return; lastHop = performance.now(); pace = 1; goal = on; hops = rnd(20, 40); go(s.hop(here, yaw)); };
+    const hop = () => { if (act || !on || performance.now() - lastHop < 1500) return; lastHop = performance.now(); pace = 1; goal = on; hops = rnd(40, 80); from = { p: on, ...here }; target = { p: on, ...here }; go(s.hop(here, yaw)); };
 
     /* which place suits this part of the page */
     const inView = (p, a, b) => { const y = p.at ? ((p.at()?.y ?? -9e4) - scrollY) / innerHeight : p.el.getBoundingClientRect().top / innerHeight; return y > a && y < b; };
+    /* where a place will be on the screen by the time it gets there, if you keep scrolling like this */
+    const later = p => (p.at ? ((p.at()?.y ?? -9e4) - scrollY) : p.el.getBoundingClientRect().top) / innerHeight - cl(drift * .8 / innerHeight, -.8, .8);
+    const sees = p => { const y = later(p); return y > .1 && y < .92 && inView(p, .04, .98); };
     const choose = () => {
       const h = hero(); if (h && h.getBoundingClientRect().bottom > 0) return null;         // the one in the hero is still in sight
       if (inView(MAIL, .1, .97)) {                                                            // first the branch, a little later the button, and now and then back up
@@ -304,28 +315,36 @@
         if (on !== BRANCH && on !== MAIL && on !== OTHER) return BRANCH;
         return stay > 0 ? on === OTHER ? MAIL : on : on === BRANCH ? MAIL : BRANCH;
       }
-      if (on === BRANCH && inView(BRANCH, .13, .95)) return on;
-      if (on && on !== OTHER && inView(on, .13, .95)) return on;
+      if (on === BRANCH && inView(BRANCH, -.02, 1.02)) return on;
+      if (on && on !== OTHER && inView(on, -.02, 1.02)) return on;                             // it does not hop along, it stays where it is
       let best = on === OTHER ? MAIL : on, d = 9;
-      for (const p of PERCHES) if (inView(p, .16, .86)) { const e = Math.abs(p.el.getBoundingClientRect().top / innerHeight - .5); if (e < d) { d = e; best = p; } }
+      for (const p of PERCHES) if (inView(p, .08, .92)) { const y = later(p), e = Math.abs(y - .5) + (shown ? Math.abs(spot(p).y - here.y) / innerHeight * .5 : 0); if (y < .14 || y > .88) continue; if (e < d) { d = e; best = p; } }
       return best;
     };
 
-    let raf = 0, last = 0, y0 = scrollY, speed = 0, idle = 0;
+    let raf = 0, last = 0, y0 = scrollY, speed = 0, drift = 0, idle = 0, paused = false, quiet = 0, came = -1e9;
+    const PAUSE = .8, BETWEEN = 12000;                                                         // seconds you stand still before it comes, and the least time between two visits
+    const ends = p => p === MAIL || p === BRANCH || p === OTHER;
     const frame = now => {
       raf = requestAnimationFrame(frame);
       const gap = now - last; if (gap < 9) return;
       last = now; const dt = Math.min(gap / 1000, .05);
-      speed = mix(speed, Math.abs(scrollY - y0) / dt, .25); y0 = scrollY;
+      drift = mix(drift, (scrollY - y0) / dt, .2); if (Math.abs(drift) < 4) drift = 0; speed = Math.abs(drift); y0 = scrollY; quiet = speed ? 0 : quiet + dt;
       if (act) {
-        const pose = act.pose(clock += dt * pace); if (!pose) return land();
-        s.show(pose); dispatchEvent(new CustomEvent('robin', { detail: pose }));             // the branch feels it pass
+        clock += dt * pace;
+        /* a perch can move: the twig swings and a button lifts. It leaves from where its feet are now, and it lands where the perch is by then */
+        const pose = act.pose(clock); if (!pose) return land();
+        for (const [e, w] of [[from, 1 - st(act.off, act.off + .16, clock)], [target, st(act.touch - .45, act.touch - .05, clock)]]) if (e && w) { const n = spot(e.p); if (n) { pose.x += (n.x - e.x) * w; pose.y += (n.y - e.y) * w; } }
+        if (!left && clock >= act.off) { left = true; if (on === BRANCH) tell({ load: 0, push: 16 }); }                        // the jump pushes the twig down, then it springs up
+        if (!down && clock >= act.touch) { down = true; if (goal === BRANCH) tell({ load: 1, push: 34 }); }                    // the moment its feet touch
+        s.show(pose); last_ = { x: pose.x, y: pose.y, yaw: pose.yaw }; tell(pose.open > .3 ? { x: pose.x, y: pose.y } : {});
+        if (goal && !down && !inView(goal, -.05, 1.05) && (pose.y < scrollY - 20 || pose.y > scrollY + innerHeight + 70)) return vanish();          // you have scrolled on: it does not chase you
         return;
       }
       const p = choose(), pending = wish && now < wishAt;
-      if (p !== on && speed < 1400 && !pending && (!p || p === wish || inView(p, .02, .99))) return flyTo(p);
+      if (p !== on && !pending && (!p ? speed < 900 : p === wish || sees(p) && (ends(p) ? quiet > .3 : quiet > PAUSE && now - came > BETWEEN))) { if (p) came = now; return flyTo(p); }
       const visible = shown && on && inView(on, -.1, 1.1);
-      if (!visible) { if ((idle += dt) > .8 && speed < 1) { cancelAnimationFrame(raf); raf = 0; } return; }
+      if (!visible) { if ((idle += dt) > .8 && speed < 1 && p === on) { cancelAnimationFrame(raf); raf = 0; } return; }
       idle = 0; if (!near) stay -= dt;
       const at = spot(on); if (Math.abs(at.x - here.x) > .05 || Math.abs(at.y - here.y) > .05) { here = at; s.sit(here.x, here.y, yaw); }
       if ((hops -= dt) <= 0 && !doing) return hop();
@@ -334,7 +353,7 @@
       const [, head, knees, lift, puff] = now_(), deg = Math.round(head) || 0, dip = Math.round(knees), tail = Math.round(lift / 2) * 2 || 0, br = Math.round(Math.max(puff, breaths ? Math.pow(Math.sin(b * Math.PI), 2) : 0) * 6) / 6, k = deg + '|' + br + '|' + tail + '|' + dip;
       if (k !== key) { key = k; s.paint(deg, br, tail, dip); }
     };
-    const wake = () => { if (!raf && !document.hidden && !calmer.matches) { idle = 0; last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const wake = () => { if (!raf && !document.hidden && !calmer.matches && !paused) { idle = 0; last = performance.now(); raf = requestAnimationFrame(frame); } };
 
     /* it notices you: it looks up when the cursor comes close, flutters up when you touch it, and hops along to the button you point at */
     const notice = e => { if (!shown || act) return near = false; const d = Math.hypot(e.pageX - here.x, e.pageY - here.y + 20); near = d < 110; if (d < 34) hop(); };
@@ -347,6 +366,7 @@
     addEventListener('scroll', wake, { passive: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); });
     new ResizeObserver(() => { sky.style.height = document.body.offsetHeight + 'px'; if (dpr !== (devicePixelRatio || 1)) { act = null; make(); key = '0|0|0|0'; if (on) land(); } wake(); }).observe(document.body);
+    addEventListener('motion', e => { paused = e.detail; if (paused) { cancelAnimationFrame(raf); raf = 0; if (act) land(); } else wake(); });          // the pause button in the hero stops it too
     calmer.addEventListener('change', () => { const off = calmer.matches; document.documentElement.classList.toggle('has-robin', !off); if (off) { cancelAnimationFrame(raf); raf = 0; act = null; on = goal = null; shown = false; s.bird.style.visibility = s.canvas.style.visibility = 'hidden'; } else wake(); });
     document.documentElement.classList.add('has-robin');
     wake();
