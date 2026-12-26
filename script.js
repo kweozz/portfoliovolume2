@@ -98,19 +98,39 @@
     kick();
   }
 
-  /* ---------- Expertise: the small example plays once when you point at the card, or when it comes into view on a touch screen ---------- */
-  if (!reduced) {
-    const play = card => {
-      if (card.classList.contains('is-playing')) return;
-      card.classList.add('is-playing');
-      setTimeout(() => card.classList.remove('is-playing'), 4900);          // the last frame is how it looks at rest
+  /* ---------- Expertise: one quiet movement per card, once when it comes into view and again when you point at the card ---------- */
+  const demos = [...document.querySelectorAll('.xp:has(.demo)')];
+  if (reduced || !('IntersectionObserver' in window)) demos.forEach(c => c.classList.add('is-on'));
+  else {
+    /* the sketch is drawn by hand first, and then its lines straighten */
+    const lines = [...document.querySelectorAll('.demo--sketch path')].map((el, n) => {
+      const clean = el.getAttribute('d'), length = el.getTotalLength(), steps = Math.max(8, Math.round(length / 3));
+      const points = Array.from({ length: steps + 1 }, (_, i) => {
+        const at = length * i / steps, o = el.getPointAtLength(at), k = at / 13 + n * 7;
+        return [o.x, o.y, Math.sin(k) * 1.7 + Math.sin(k * .43 + 2) * 2.1, Math.cos(k * .9 + 1) * 1.7 + Math.sin(k * .37) * 2.1];
+      });
+      return { el, clean, points };
+    });
+    const rough = v => lines.forEach(({ el, clean, points }) => el.setAttribute('d', v ? 'M' + points.map(([x, y, a, b]) => (x + a * v).toFixed(2) + ' ' + (y + b * v).toFixed(2)).join('L') : clean));
+    let raf = 0;
+    const straighten = () => {
+      cancelAnimationFrame(raf); rough(1); const t0 = performance.now() + 2500;
+      const step = now => { const t = Math.min(1, Math.max(0, (now - t0) / 1600)), v = 1 - t * t * t * (t * (t * 6 - 15) + 10); if (t) rough(t < 1 ? v : 0); if (t < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
     };
-    const cards = document.querySelectorAll('.xp:has(.demo)');
-    if (matchMedia('(hover: hover)').matches) cards.forEach(c => c.addEventListener('pointerenter', () => play(c)));
-    else if ('IntersectionObserver' in window) {
-      const pio = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { pio.unobserve(e.target); play(e.target.closest('.xp')); } }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
-      cards.forEach(c => pio.observe(c.querySelector('.demo')));
-    }
+    rough(1);
+    const busy = new Map(), play = (card, wait) => {
+      busy.set(card, performance.now() + wait + 4600);
+      setTimeout(() => { card.classList.add('is-on'); if (card.querySelector('.demo--sketch')) straighten(); }, wait);
+    };
+    const dio = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => { dio.unobserve(e.target); play(e.target.closest('.xp'), 400 + i * 500); }), { threshold: .9, rootMargin: '0px 0px -10% 0px' });
+    demos.forEach(card => {
+      dio.observe(card.querySelector('.demo'));
+      card.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch' || !card.classList.contains('is-on') || performance.now() < busy.get(card)) return;
+        card.classList.remove('is-on'); play(card, 1150);                       // back to the beginning first, softly
+      });
+    });
   }
 
   /* ---------- Expertise: background parallax (only while visible) ---------- */
