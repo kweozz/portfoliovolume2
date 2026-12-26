@@ -752,6 +752,23 @@ html.lenis, html.lenis body { height: auto; }
   opacity: 0; transition: opacity 1.2s var(--ease-out);
 }
 .footer__shader.is-drawn { opacity: 1; }
+/* the homepage: a light card with a branch, and the hero's robin on the mail button (contact-branch.js) */
+.footer__card--branch { background: #f3f4f6; color: var(--ink); }
+.footer__card--branch .footer__title .muted { color: #7a7e84; }  /* 3.7:1, large type */
+.footer__card--branch .footer__row { row-gap: 64px; }             /* once the buttons wrap, the robin still has air above it */
+.footer__card--branch .footer__row p { color: var(--muted); }
+.footer__card--branch .footer__links .btn--ghost { --b-fg: var(--ink); --b-hover: rgba(22, 23, 24, .04); --b-border: rgba(22, 23, 24, .2); }
+.footer__card--branch .footer__links .btn--ghost .btn__arrow { background: rgba(22, 23, 24, .07); }
+@media (hover: hover) { .footer__card--branch .footer__links .btn--ghost:hover { border-color: rgba(22, 23, 24, .36); } }
+.footer__card--branch > .footer__branch { position: absolute; top: 0; right: 0; z-index: 0; pointer-events: none; }
+.footer__card--branch > .footer__leaf { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
+.footer__robin { position: absolute; pointer-events: none; }
+/* the robin that travels along (robin.js). Where it flies, the still one on the button makes room */
+.robin-sky { position: absolute; top: 0; left: 0; width: 100%; z-index: 5; overflow: hidden; pointer-events: none; }
+.robin-sky canvas { position: absolute; }
+.has-robin .footer__robin { display: none; }
+.footer__branch, .footer__robin { opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.is-drawn .footer__branch, .is-drawn .footer__robin { opacity: 1; }
 .footer__cols {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.3fr;
