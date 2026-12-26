@@ -593,135 +593,37 @@ html:not(.js) .section-label .rule { transform: none; transition: transform 1.6s
   .card--wide .media img { object-fit: contain; }
 }
 
-/* ---------- Expertise (your stone & fluid close-ups, with parallax) ---------- */
-.xp-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gap);
-}
-.xp--a { grid-column: 1 / span 6; }
-.xp--b { grid-column: 7 / span 6; }
-.xp--c { grid-column: 1 / -1; min-height: clamp(300px, 26vw, 380px) !important; }
+/* ---------- Expertise: three equal photo cards, one large white drawing each (your stone & fluid close-ups, with parallax) ---------- */
+.xp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .xp {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  position: relative; isolation: isolate; overflow: hidden;
   clip-path: inset(0 round var(--radius-l));
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: clamp(440px, 44vw, 620px);
+  display: flex; flex-direction: column;
+  min-height: clamp(480px, 42vw, 640px);
   padding: var(--space-md);
   border-radius: var(--radius-l);
-  color: var(--ink);
-  background: var(--surface-2);
+  color: #fff; background: var(--night);
 }
 .xp__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
-.xp__bg img {
-  position: absolute;
-  left: 0; top: -15%;
-  width: 100%; height: 130%;
-  object-fit: cover;
-  will-change: transform;
+.xp__bg img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; will-change: transform; }
+.xp::after {                 /* the lower half gets darker, so the white words stay readable */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 14, 40, .12) 0%, rgba(6, 14, 40, .2) 45%, rgba(6, 14, 40, .72) 74%, rgba(6, 14, 40, .84) 100%);
 }
-.xp::after {                 /* scrim → keeps text ≥ 4.5:1 */
-  content: "";
-  position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit;      /* its own round corners: the card alone does not always clip it while things move */
-  pointer-events: none;
-}
-.xp[data-tone="light"]::after { background: radial-gradient(90% 46% at 28% 84%, rgba(250,253,255,.9) 30%, rgba(250,253,255,0)), linear-gradient(180deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.35) 45%, rgba(255,255,255,.82) 100%); }      /* calm behind the words, where the dark crack runs */
-.xp[data-tone="dark"]::after  { background: linear-gradient(180deg, rgba(4,8,24,.1) 0%, rgba(4,8,24,.55) 100%); }
-.xp[data-tone="mid"]::after   { background: linear-gradient(90deg, rgba(3,30,32,.78) 0%, rgba(3,30,32,.6) 55%, rgba(3,30,32,.55) 100%); }
-.xp[data-tone="dark"], .xp[data-tone="mid"] { color: #fff; }
+.xp__title { margin-bottom: 8px; font-size: var(--fs-h3); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
+@media (min-width: 861px) { .xp__title { min-height: 2.3em; align-content: end; } }          /* one or two lines: the drawings stay level */
+.xp__body { max-width: 40ch; }
+.xp__body p { font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, .86); }
 
-.xp__top { display: flex; }
-.xp__icon {                  /* the tile of the AI icons, in the glass of the tags */
-  display: grid; place-items: center;
-  width: 48px; height: 48px; border-radius: var(--radius-m);
-  background: var(--glass-dark); border: 1px solid var(--glass-dark-line);
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-}
-.xp__icon svg { width: 24px; height: 24px; }
-.xp__title { font-size: var(--fs-h3); font-weight: 400; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px; }
-.xp__body { max-width: 44ch; }
-.xp__body p { font-size: 1rem; line-height: 1.55; }
-.xp__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.xp__tags span {
-  padding: 8px 16px; border-radius: var(--radius-s); font-size: var(--fs-small); font-weight: 500; line-height: 1.5;
-  background: var(--glass-dark);
-  border: 1px solid var(--glass-dark-line);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-.xp[data-tone="light"] :is(.xp__tags span, .xp__icon) { background: var(--glass-light); border-color: var(--glass-light-line); }
-.xp[data-tone="light"] .xp__icon { color: var(--accent); }
+/* The drawing. The markup is how it ends, so it also reads without script or motion; script.js starts it from nothing */
+.glyph { width: min(64%, 240px); aspect-ratio: 1; margin: auto; overflow: visible; pointer-events: none; }
+.glyph :is(.g-block, .g-from, .g-one) { transform-box: fill-box; transform-origin: center; }
+.g-sketch, .g-line { stroke-dasharray: 1; }
+
 @media (max-width: 860px) {
-  .xp--a, .xp--b, .xp--c { grid-column: 1 / -1; }
-  .xp { min-height: 380px; }
-}
-
-/* One small product moment per card. These rules draw how it ends, so it also reads without script or motion.
-   script.js moves it there from the beginning with a few numbers: --real (the material) and the lines */
-.demo { position: relative; align-self: center; margin-block: auto; pointer-events: none; -webkit-user-select: none; user-select: none; }
-
-/* the material: warm, slightly see-through paper that takes a little colour from the photo, with a lighter sheet in it */
-.panel { --real: 1; isolation: isolate; color: var(--ink); font-size: .875rem; line-height: 20px; }
-.panel::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-l);
-  opacity: var(--real);
-  background: linear-gradient(180deg, rgba(251, 250, 247, .84), rgba(248, 247, 243, .74));
-  border: 1px solid rgba(255, 255, 255, .62);
-  box-shadow: 0 24px 48px -24px rgba(12, 22, 44, .34), 0 2px 6px rgba(12, 22, 44, .05);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
-}
-.xp:not([data-tone="light"]) .panel::before { background: linear-gradient(180deg, rgba(252, 249, 243, .9), rgba(249, 246, 239, .82)); }          /* a dark photo needs a little more paper */
-.panel p { margin: 0; }
-.panel__head { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 24px; }
-.panel__head b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
-.panel__head svg { width: 20px; height: 20px; }
-.panel__head.is-low path:first-child, .panel__head:not(.is-low) path:last-child { display: none; }
-.panel__well { margin: 0 8px 8px; border-radius: var(--radius-s); background: rgba(255, 254, 252, calc(.78 * var(--real))); box-shadow: 0 0 0 1px rgba(22, 23, 24, calc(.05 * var(--real))); }
-
-.demo--field { width: 344px; max-width: 100%; padding-top: 4px; }
-.demo--field .panel__head { height: 44px; padding-inline: 32px; }
-.demo--field .panel__well { padding: 24px; }
-.field {
-  display: flex; align-items: center; height: 56px; margin-top: 8px !important; padding-inline: 16px;
-  border: 1.5px solid var(--accent); border-radius: var(--radius-s); background: #fff;
-  box-shadow: 0 0 0 4px rgba(25, 53, 155, .24);
-  font-size: 1.0625rem; line-height: 24px;
-}
-.field i { width: 1.5px; height: 24px; margin-left: 2px; background: var(--accent); }
-
-/* one small screen: still a sketch on the left, already working on the right */
-.demo--proto { display: flex; flex-direction: column; width: 320px; max-width: 100%; aspect-ratio: 4 / 3; }          /* the panel shrinks together with the drawing */
-.demo--proto .panel__head { flex: 0 0 16.667%; height: auto; justify-content: space-between; }
-.demo--proto .panel__well { flex: 1; }
-.demo--proto > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sketch { stroke: #5f6673; stroke-width: 1.75; }
-.sketch path { stroke-dasharray: 1; }
-.p-title { font-size: 16px; font-weight: 500; fill: var(--ink); }
-.p-sub { font-size: 13px; fill: var(--ink-2); }
-.p-label { font-size: 14px; font-weight: 500; fill: #fff; }
-.p-btn { transform-box: fill-box; transform-origin: center; }
-
-.xp--c .xp__body { margin-top: auto; }
-.demo--meet { position: absolute; top: 50%; right: max(var(--space-md), 25% - 244px); width: 480px; height: 240px; margin: 0; padding: 8px; translate: 0 -50%; }          /* its middle is right under the panel above */
-.demo--meet .panel__well { height: 100%; margin: 0; }
-.meet { display: block; width: 100%; height: 100%; }
-.meet__line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; }
-.meet g { stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
-.meet g rect:first-child { fill: #fff; stroke: #d5dbea; stroke-width: 1.5; }
-.meet .meet__one { stroke: #fff; }
-.meet .meet__one rect:first-child { fill: var(--accent); stroke: none; }
-
-@media (max-width: 1100px) { .demo--meet { right: var(--space-md); width: 360px; } }
-@media (min-width: 861px) and (max-width: 1100px) { .xp--c .xp__body { max-width: calc(100% - 392px); } }
-@media (max-width: 860px) {
-  .demo { margin-block: 0; }
-  .demo--meet { position: relative; top: auto; right: auto; width: 100%; max-width: 400px; height: auto; aspect-ratio: 400 / 216; translate: none; }
+  .xp-grid { grid-template-columns: minmax(0, 1fr); }
+  .xp { min-height: 440px; }
+  .glyph { width: 200px; }
 }
 
 /* ---------- Footer / contact ---------- */
